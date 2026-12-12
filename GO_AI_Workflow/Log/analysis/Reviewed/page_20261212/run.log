@@ -1,0 +1,11 @@
+Python 3.11.5, pandas 2.0.3, numpy 1.24.3
+PASS metadata.csv matches page_sha256.txt
+PASS ingame_statistics.h5 matches page_sha256.txt
+Window: 54431 games, 1557 players
+PASS annual WHR: 12 years, 4692 player-years
+Quarterly panel: 15768 active player-quarters, 963 players
+PASS elo_distribution_2010_2021: 48 rows, periods, counts, quantile ordering and gaps
+PASS move_loss_distribution_2010_2021: 96 rows, periods, counts, quantile ordering and gaps
+PASS endgame_loss: 144 rows, periods, counts, quantile ordering and gaps
+PASS full_game_loss: 48 rows, periods, counts, quantile ordering and gaps
+PASS existing table checks

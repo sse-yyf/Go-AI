@@ -1,0 +1,15 @@
+# Raw data lives on Google Drive (see data/metadata/raw_data_manifest.json)
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+
+# Python / Jupyter / R / OS / temp artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+temp/
+.Rhistory
+.Rproj.user/
+.DS_Store
+Thumbs.db

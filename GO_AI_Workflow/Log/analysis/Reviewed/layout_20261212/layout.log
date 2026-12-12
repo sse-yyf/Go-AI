@@ -1,0 +1,12 @@
+PASS data/raw/go_pro/CWI/cwi_games.tgz
+PASS data/raw/go_pro/Shin_2023/shin_2023_main.RData
+scripts 19
+tables 7
+Figures 7
+quality_reports/plans 1
+tables/page_quarterly_elo_calibration.csv 48
+tables/page_quarterly_p90_p50_gaps.csv 96
+PAGE inventory 18
+data/raw 26
+data/interim 3
+data/processed 4

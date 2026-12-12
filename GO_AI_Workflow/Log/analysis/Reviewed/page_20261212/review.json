@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "data/metadata/page_sha256.txt": "72deceafa11e31d698777c62c5f8aabd89b261be81926bd6d02e2d60a70182b7",
+    "data/raw/go_pro/PAGE/metadata.csv": "031cc8aba5512e9ff0e818348e657a0bd871283eed52787abaff517b59d0c4dc",
+    "data/raw/go_pro/PAGE/ingame_statistics.h5": "e4ff0e635ae6fbd2719c2107221a573aa79eec710ff357e30df02c128665595c",
+    "data/processed/go_pro/page_quarterly_activity_2010_2021.csv": "678bd4de7697656bd1deef2036a5e2c1eb5dc7689eab9bb979143cec24612845",
+    "data/processed/go_pro/page_elo_player_game_2010_2021.csv": "f7b0014c7896b9fd9bc9663a32e3992296efbde1997dd7d35209c7e488cd7c52",
+    "data/interim/go_pro/page_player_roster_2010_2021.csv": "e24c2e14b31af1265d1c1335607d6c16bf0099d5f52657330894c32097c6be9b"
+  },
+  "sources": {
+    "scripts/workflow/check_page_tables.py": "2768a35516c08b0337d04e728f8352ff16f99ab9657cdc5240dd123c59df91a6",
+    "scripts/workflow/file_review.py": "e503d79e19dbce9467c5505e7ea7cfe0eb8b7c27a7275cd464e18fb26c1175f5",
+    "scripts/analysis/page_player_roster.py": "7959b45183bb2020287b8b812adb8afa6ab2598e6101327ae725badf3ac12dd4",
+    "scripts/ratings/page_elo.py": "a9cca69fbe8168a2bf76208fe2a5be7a61eea043c379f2119202a2ba175c3976",
+    "scripts/analysis/page_quarterly_activity.py": "dc166395181053c81d2948e6e970427ebc58b20122eac980efd97d17e63d30cf",
+    "scripts/analysis/page_quarterly_elo_distribution.py": "fb6394ad394633c11932aceed15f7207bcec5643880cd6f66d40aa0ed080d649",
+    "scripts/analysis/page_annual_whr_distribution.py": "edeaaec7c3396600f124b380e030aeb7bf228acb5cb0bf8aea542d956bf03d01",
+    "scripts/decisions/page_quarterly_move_loss.py": "827b1c6721f0125bae5e53f89422d24646a4f2cbfb60b6be3bf2698f1260fd62",
+    "scripts/analysis/page_endgame_loss.py": "b0d493fa677c8fa9fe2861e69303e15ebe383873d7624dd7ac2beedd97eebcb1",
+    "scripts/analysis/page_full_game_loss.py": "f02237ffaa1cd28472373934c504401a36604e92635faba050e2b90223b87cb5",
+    "scripts/analysis/plot_page_quarterly_move_loss.py": "4434609850c55d0b315d77cd1bfce4f9f0aeaad15d70f13db85ba966f6cb14c3",
+    "scripts/analysis/plot_page_quarterly_elo.py": "280b928a22661eb9c6df8dead21ba65b2c70c8e606ec5c6174cfeee7de4f0a70"
+  },
+  "outputs": {
+    "tables/page_annual_whr_distribution_2010_2021.csv": "619b280a41fd7c522da624475e2e33640808b40aaa536da791180fad899cedf2",
+    "tables/page_quarterly_elo_distribution_2010_2021.csv": "fbcf4b516eed2292c6546f633d03cf02f27efbbd660f2f292d32bf6166525577",
+    "tables/page_quarterly_move_loss_distribution_2010_2021.csv": "6157c884fd2791ad11b05712f0191707410637006bc4066f61575815112294ad",
+    "tables/page_quarterly_endgame_loss.csv": "c23d7fb0d8fcb9e0efe7e909b81f48609a93b463d449fc29a07405b32fdc4325",
+    "tables/page_quarterly_full_game_loss.csv": "bbffbaeec9e50e3f7ec27c3afe282554215ff94e968f38ea44308dab5c5ab9e1"
+  },
+  "command": "python -B scripts/workflow/check_page_tables.py",
+  "scope": "PAGE 2010 至 2021 年既有描述表的本机复核与首次归档",
+  "reviewed_on": "2026-12-12",
+  "decision": "SNAPSHOT",
+  "exit_code": 0,
+  "logs": {
+    "run.log": "3350cb22f8dcc2d23ce014ecb600c0f81630bd42e38103a0ff28253e266c23a2"
+  },
+  "checks": [
+    "metadata.csv 与 ingame_statistics.h5 的 SHA-256 匹配既有的 PAGE 清单。窗口内 54,431 局，1,557 名棋手。",
+    "从原始黑白双方记录独立复算 12 年 WHR 分位数和样本人数，4,692 条棋手年度记录，均与现表一致。",
+    "季度活跃面板有 963 名棋手和 15,768 条棋手季度记录。48 季的 Elo、布局与中盘、三种官子起点、全局表的覆盖、人数、分位数顺序与分差恒等式通过检查。"
+  ],
+  "limits": "本次只执行检查脚本。保留的分析代码是建档时的版本，缺少历史执行日志，无法据此证明原运行版本。未重算逐手目损或 Elo，未检验因果效应。",
+  "summary": "PAGE 五张既有表已归档。12 年 WHR 分位数复算一致，48 季的覆盖、活跃人数及分差核对通过。"
+}

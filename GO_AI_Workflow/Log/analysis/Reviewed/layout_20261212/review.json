@@ -1,0 +1,73 @@
+{
+  "scope": "核对 GO AI 项目内现有研究文件的位置，补齐来源目录和首批快照遗漏的脚本、图表与方案。",
+  "previous_receipt": "quality_reports/checks/page_20261212.json",
+  "reviewed_on": "2026-12-12",
+  "decision": "SNAPSHOT",
+  "logs": {
+    "layout.log": "e960e7fdedca6175766c7e6161e020febef515c864e277fda39a2b760ee06447",
+    "cwi.log": "6d967405f875ef11dd7b774183a01f729c5949de0addd683ab9343f8c99c6072",
+    "shin.log": "04f1d02a819ff85486835d733ffc52e0a6fcf58455b7952ad351fe1a2ebde9a8",
+    "page.log": "7128d8a2538109eeb070f7c63cafea5b98988bc805cf0a89349232766834a6f3"
+  },
+  "exit_code": 0,
+  "checks": [
+    "原始数据 26 个文件均位于来源子目录。PAGE 的 18 个文件逐项核对文件名，3 个中间文件及 4 个处理后文件均有记录。",
+    "两份移动后的数据与移动前 SHA-256 一致。已保留旧脚本，新版只修改输入路径。CWI 在隔离目录重建的索引与原件逐字节相同，R 4.4.3 成功跑完 Shin 数据覆盖检查。",
+    "首批凭据通过工作副本复验。两批清单合计覆盖现有 19 个脚本、7 张表、7 张图及 1 份研究方案。新增两张表均覆盖 48 季，7 个 PNG 文件均通过格式校验。"
+  ],
+  "limits": "本次核对项目内的文件位置、路径与归档覆盖。PAGE 分卷和推荐着手文件只核对清单中的文件名。图表保留现有版本，未重新估计研究结果。",
+  "summary": "已核对本机文件位置，CWI 和 Shin 数据按来源归位。两批快照已覆盖现有 19 个脚本、7 张表、7 张图和围棋方案。",
+  "command": "Python 3.11 isolated CWI index replay, Rscript scripts/analysis/go_dqi_coverage.R, file_review.py verify analysis page_20261212 --live",
+  "relocations": [
+    {
+      "from": "data/raw/go_pro/cwi_games.tgz",
+      "to": "data/raw/go_pro/CWI/cwi_games.tgz",
+      "sha256_before": "8a747c74412c64f4e8ee16988f1e0a6d97d550d40bd3cb476c832256f828a2ca",
+      "consumer": "scripts/analysis/index_recent_cwi.py"
+    },
+    {
+      "from": "data/raw/go_pro/shin_2023_main.RData",
+      "to": "data/raw/go_pro/Shin_2023/shin_2023_main.RData",
+      "sha256_before": "fc22f0719e45ffdc6039acf07d573295a94c4313ad4fcdd872f0c6a91318a97a",
+      "consumer": "scripts/analysis/go_dqi_coverage.R"
+    }
+  ],
+  "inputs": {
+    "GO_AI_Workflow/Archive/layout_20261212/scripts/analysis/index_recent_cwi.py": "6db86dfb1dccbe777fdddc38d1fad774938bb3b47641749c42e31fc75dd0e591",
+    "GO_AI_Workflow/Archive/layout_20261212/scripts/analysis/go_dqi_coverage.R": "eb5072747345033243a8abbe7c784d0355fe3c51d04ecc1af4c5f203f717fa4e",
+    "data/raw/go_pro/CWI/cwi_games.tgz": "8a747c74412c64f4e8ee16988f1e0a6d97d550d40bd3cb476c832256f828a2ca",
+    "data/raw/go_pro/Shin_2023/shin_2023_main.RData": "fc22f0719e45ffdc6039acf07d573295a94c4313ad4fcdd872f0c6a91318a97a",
+    "data/raw/go_pro/goratings_snapshots/2022-01-01.html": "fff14e8ae2746281bc946d30198a8bd0b07cedcf028867e4a3f1b209a1c3e351",
+    "data/raw/go_pro/goratings_snapshots/2023-01-01.html": "06e7fa4a55e09b0e5e960fd6068f0a735161734ed977ade48c3e257c7f3ada04",
+    "data/raw/go_pro/goratings_snapshots/2024-01-01.html": "1e18d9c2421cc820d7c8f4f40b67d9316bc95fdde4dafe09fbff628ba806e2d5",
+    "data/raw/go_pro/goratings_snapshots/2025-01-01.html": "d6d37ebe482ba5a0714d6dd34dc49322deb892784ae3027f52b7b5771e10f354",
+    "data/raw/go_pro/goratings_snapshots/2026-01-01.html": "f0dd4a4f7e99a0d3c1190f478673f9e469182a5bc830c954e53f658b43b793e1",
+    "data/raw/go_pro/goratings_snapshots/current_retrieved_2026-12-11.html": "5c0d268955c4b46f8b054ed83d0045727575d15d92ba83d2d3dcfa8c28834737",
+    "data/interim/go_pro/cwi_recent_index.jsonl": "17bb0d0992710de1e298a54ee14472bcf64c420700ba712a202d0c7fb30c9bf4",
+    "data/interim/go_pro/page_active_cohort_2013.csv": "a14dfe6cda922465bf60bfefa7d0476415e665fb98c7a0ad9e37f54c1b741a3b",
+    "data/processed/go_pro/page_player_quarter_full_game_loss.csv": "c0dce8ec836379ed3b2fc468cfc9800a2b1884d1d1bc97d2d6e4e9ad80cfa5f6",
+    "data/processed/go_pro/page_player_quarter_move_loss_2010_2021.csv": "a6d62ab6b5f1220473588b0572550772940d438307be19aca66c8d681a2c0f07",
+    "quality_reports/checks/page_20261212.json": "9cc8f128fed3899454584ccbe800dfb658ae9431c1f63e450ace84cacfae0795"
+  },
+  "sources": {
+    "scripts/analysis/index_recent_cwi.py": "4df9c9e9e8717482b6635c9c1a62c3aece4ec9408cd3bc4e5f21873d833efa33",
+    "scripts/analysis/go_dqi_coverage.R": "fe334d209a8c1599d2f0c66c72d373d66330e696f3f51131a65859fa16206231",
+    "scripts/analysis/page_active_cohort.py": "980347e7befbf07c64e334e8075d0f6eb4395e85f28fd6e6a3f67f2a5a6f148e",
+    "scripts/analysis/page_p90_p50_gaps.py": "225939a6b99860b3c785eeb86925e969287701d451ddeb9fa90810a5c0c71813",
+    "scripts/analysis/plot_page_game_counts.py": "48daf103ab052aad6d7ce639165c6d800c8b54e6c1887b6a6f63eb21d5e65a33",
+    "scripts/ingest/fetch_page.py": "7cb612ac1f2e1d402d0b1d28375b5423c9579c43f3d4a1869c54fc29cb524133",
+    "scripts/ratings/page_quarterly_elo_calibration.py": "ac5ad95af6dde000298a5b64e3c8a77b0f387b57fbad7d2293a9489573b391ba",
+    "quality_reports/plans/go_ai_shock_design.md": "957e4b8bbe76424846545f0647af8db82e858dcd2296439a567b91a0816a6238"
+  },
+  "outputs": {
+    "tables/page_quarterly_elo_calibration.csv": "fa969db785c54d060dc4fa2b923a460127f6771ad3c61ee8a8d11b62189350c1",
+    "tables/page_quarterly_p90_p50_gaps.csv": "c596fccb4868d254208e6bb103898b87e05eb4416f550dece991ab1160a74839",
+    "Figures/checks/page_annual_whr_distribution.png": "53123726f99fe8f700ab8c0f602a37da8078b5fa4a73dd308c6564868997d6e7",
+    "Figures/checks/page_player_game_counts_2010_2021.png": "97755e21a50d6c011541b3b9bd7732dbb088b23c67ba546f55a941c521118103",
+    "Figures/checks/page_quarterly_endgame_loss_gap.png": "8d8f2abd254dd8ffead4ba621858fa4aea0059a09e096d4388ca4a469349ea57",
+    "Figures/checks/page_quarterly_full_game_loss.png": "51c3f6b18ab344c64346e231bd2d1bb09fd781337966b9447e298daaa82eb776",
+    "Figures/checks/page_quarterly_move_loss_gap.png": "b0fbfab578c01affa57397f153e0d3826a57a6f871c196d1e4881399123c9626",
+    "Figures/checks/page_quarterly_move_loss_percentiles.png": "200a0f95403052ff8a39d472d001baff9d3bd529e25d83ebf7bb10082e2cd05e",
+    "Figures/checks/page_quarterly_p90_p50_gaps.png": "f06f9e50d9afca2a5a929636841a4ae85c8773eb46910fdb1f7886814741ec75"
+  }
+}
