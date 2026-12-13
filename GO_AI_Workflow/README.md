@@ -37,6 +37,12 @@
 | `quality_reports/checks/<批次>.json` | 本批唯一的正式验收凭据。新运行使用新编号，同批复验沿用原凭据 |
 | `GO_AI_Workflow/Archive/` | 退役脚本、旧方案、旧版正式结果和清理清单。保留原路径、替代版本、原因和哈希 |
 
+### 路线二云端与本地分工
+
+- 26 个原始数据文件（约 32 GB）存放在 Google Drive 的 `My Drive/Projects/GO_AI/data/raw/`，文件哈希与 Drive 标识记录在 [raw_data_manifest.json](../data/metadata/raw_data_manifest.json)。本机工作区保留代码、`data/interim/`、`data/processed/`、分析表、图形与工作流证据。
+- 需读取 `data/raw/` 的重计算任务在 Google Colab 通过 [colab_runner.ipynb](../notebooks/colab_runner.ipynb) 执行，运行 [colab_link_data.py](../scripts/workflow/colab_link_data.py) 将云盘原始文件软链接至 `data/raw/` 并把 `.h5` 文件缓存到 Colab 本地 SSD。
+- 仓库根目录的 [.gitattributes](../.gitattributes) 启用 `* -text` 规则以保留跨平台原始字节。历史归档复验在 Windows 和 Colab 均使用 `file_review.py verify <阶段> <批次>`，云盘挂载后的实时数据核对使用 [verify_raw_manifest.py](../scripts/workflow/verify_raw_manifest.py) 和 [check_page_tables.py](../scripts/workflow/check_page_tables.py)。
+
 ## 本机运行
 
 围棋数据从 [PAGE 校验清单](../data/metadata/page_sha256.txt)开始核对。重建时先生成[棋手名单](../scripts/analysis/page_player_roster.py)和[逐局记录](../scripts/ratings/page_elo.py)。[年度 WHR](../scripts/analysis/page_annual_whr_distribution.py)直接读取逐局记录。季度分析先生成[活跃面板](../scripts/analysis/page_quarterly_activity.py)，再按任务运行[布局与中盘](../scripts/decisions/page_quarterly_move_loss.py)、[全局](../scripts/analysis/page_full_game_loss.py)或[官子](../scripts/analysis/page_endgame_loss.py)。官子绘图还用到布局与中盘的季度表。局内图复用季度 Elo 绘图模块里的事件日期，保留该依赖即可。

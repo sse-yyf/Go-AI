@@ -1,0 +1,2 @@
+# Preserve exact raw bytes across Windows and Linux/Colab for SHA-256 workflow integrity
+* -text

@@ -1,0 +1,40 @@
+{
+  "scope": "按研究者确认的框架修订围棋实证设计，核对方案、样本证据和项目记忆。",
+  "previous_receipt": "quality_reports/checks/schedule_20261213.json",
+  "reviewed_on": "2026-12-13",
+  "decision": "ACCEPTED",
+  "exit_code": 0,
+  "outputs": {
+    "quality_reports/plans/go_ai_shock_design.md": "70ac6243741c898f510e86fada6c44a7c93ff94ce88f75cc5c69fd76751d4025",
+    "PROJECT_MEMORY.md": "406a8276d48715f2b53edde786ad385338873fc42ce9ddb4c47b485378c9fca9"
+  },
+  "logs": {
+    "checks.log": "be69468e03172aeac2ff5e2da0b333759b0aeefa2b38c8397a7d9a9048b29172",
+    "verify.log": "d2d4577825c8a64711e76f3b2d7c0c92d23cc37a2254475150b31c0e0e2fb278"
+  },
+  "checks": [
+    "旧版方案与前次归档逐字节相同。新版七节的本地链接、公式定界符和核心规格检查通过。",
+    "核对 12 年赛历、54,431 局、四档重复交手覆盖和 249 人基准分组。",
+    "初次标点检查误将 Markdown 表格右对齐语法识别为修辞符号。修正检查后通过，详见 verify.log。"
+  ],
+  "limits": "本次验收范围为设计修订与样本数字核对。模拟、分层模型、分样本协方差及追赶回归尚待执行。",
+  "summary": "已更新围棋实证设计，核对年度样本、重复交手范围和基准分组。新模型待估计。",
+  "command": "Python 3.11 document and schedule cross-check, followed by file_review.py file and verify",
+  "inputs": {
+    "GO_AI_Workflow/Archive/design_20261213/quality_reports/plans/go_ai_shock_design.md": "957e4b8bbe76424846545f0647af8db82e858dcd2296439a567b91a0816a6238",
+    "GO_AI_Workflow/Archive/design_20261213/PROJECT_MEMORY.md": "535470c86af713a6cc6d745a7b27466af5f750222a6795f4def5583736af7354",
+    "quality_reports/checks/schedule_20261213.json": "d8107e01db25295e16baa513f36668ff57b207cbdd7845778c610d5b9726d747",
+    "quality_reports/checks/page_20261212.json": "9cc8f128fed3899454584ccbe800dfb658ae9431c1f63e450ace84cacfae0795",
+    "tables/page_schedule_support.csv": "8be137220467ee82a0f81b850102c0bf7de27bf1aadbb6affee31dbac5cd2036",
+    "data/interim/go_pro/page_active_cohort_2013.csv": "a14dfe6cda922465bf60bfefa7d0476415e665fb98c7a0ad9e37f54c1b741a3b"
+  },
+  "sources": {
+    "scripts/workflow/file_review.py": "e503d79e19dbce9467c5505e7ea7cfe0eb8b7c27a7275cd464e18fb26c1175f5",
+    "scripts/analysis/page_schedule_support.py": "95aa2b3d55fc2598d3c6c3e93124a744b4abf15b18b4214061295cbd672b2f76"
+  },
+  "run_id": "design_20261213",
+  "stage": "analysis",
+  "archive": "GO_AI_Workflow/Log/analysis/Reviewed/design_20261213",
+  "review_sha256": "5c215fe2a7786ceec234c8fffb86aaf382ea31fdbcb8a0926b7575e7a80857f9",
+  "archive_verified": true
+}

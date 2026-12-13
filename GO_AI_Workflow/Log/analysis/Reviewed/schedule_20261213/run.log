@@ -1,0 +1,6 @@
+Python 3.11.5 pandas 2.0.3 columns ['gameid', 'year', 'month', 'day', 'black_player', 'white_player', 'event', 'komi', 'rule']
+pair_365 common cells 313 pairs 313 players 144
+same_color_komi_rule_365 common cells 136 pairs 113 players 81
+same_color_komi_rule_distinct_event_365 common cells 118 pairs 98 players 78
+same_color_komi_rule_distinct_event_180 common cells 66 pairs 60 players 58
+PASS 54431 games 24 rows

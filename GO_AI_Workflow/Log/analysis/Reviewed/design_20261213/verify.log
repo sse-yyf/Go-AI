@@ -1,0 +1,5 @@
+PASS quality_reports\plans\go_ai_shock_design.md local references 19
+PASS PROJECT_MEMORY.md local references 4
+PASS GO_AI_Workflow\CURRENT_STATUS.md local references 14
+PASS version history, section and equation checks
+PASS annual coverage, repeated matches and 2013 cohort

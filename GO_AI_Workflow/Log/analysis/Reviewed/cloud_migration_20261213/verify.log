@@ -1,0 +1,5 @@
+Verified page_20261212 (SNAPSHOT)
+Verified layout_20261212 (SNAPSHOT)
+Verified schedule_20261213 (ACCEPTED)
+Verified design_20261213 (ACCEPTED)
+DERIVED_FILES_INTACT=7: data/interim/go_pro/cwi_recent_index.jsonl, data/interim/go_pro/page_active_cohort_2013.csv, data/interim/go_pro/page_player_roster_2010_2021.csv, data/processed/go_pro/page_elo_player_game_2010_2021.csv, data/processed/go_pro/page_player_quarter_full_game_loss.csv, data/processed/go_pro/page_player_quarter_move_loss_2010_2021.csv, data/processed/go_pro/page_quarterly_activity_2010_2021.csv

@@ -1,0 +1,42 @@
+{
+  "scope": "路线二云端迁移收尾：修复 Git 跨平台换行符、在 Colab 完成 26 个原始文件 SHA-256 核验后清理本机 data/raw/ 副本，并同步最新批次至 GitHub。",
+  "previous_receipt": "quality_reports/checks/design_20261213.json",
+  "command": "Remove 26 local data/raw/ files listed in raw_data_manifest.json after Colab 26/26 SHA-256 PASS, then run file_review.py archive checks",
+  "inputs": {
+    "data/metadata/page_sha256.txt": "72deceafa11e31d698777c62c5f8aabd89b261be81926bd6d02e2d60a70182b7",
+    "quality_reports/checks/design_20261213.json": "901526dae42ef99ae51dcb7f7f3947437d6624d22b97afd6b0f099d2b6a14c24",
+    "quality_reports/checks/layout_20261212.json": "1a3e5f21019f5985f83cd698f2a27bfe665ee578907b61637c3d4748745943b1"
+  },
+  "sources": {
+    ".gitignore": "e105a38f44dd93f4d90276c8c732c3cf07d46c4e2f30b5e983d3898617fb39e4",
+    ".gitattributes": "c89e1ce1c9a414b1474e334a172961fa938e1f15dacd35076c37eaa09d264137",
+    "scripts/workflow/verify_raw_manifest.py": "3ecd0e0349f50388d55077febe15cc5dfae2af1ef2e95b57c061106a2f3aeeeb",
+    "scripts/workflow/colab_link_data.py": "857bb05f2900859daa307b5e63b0041aa29b8adffed554fcb20ee1886d8b148e",
+    "scripts/workflow/upload_raw_to_gdrive.py": "157778dfb22e9be6d11b49d1b50e2b87afeda040752b9c97619bf8b1f93567a6",
+    "notebooks/colab_runner.ipynb": "d8c6994bfceac9b997d09b7e88cf348a0e16231ac064e70ec524405308e602db",
+    "GO_AI_Workflow/README.md": "9f3c4179e4e29856b6388cef1aa6a3bbb3b4112437bbe9154c68b5e474af5e49"
+  },
+  "outputs": {
+    "data/metadata/raw_data_manifest.json": "7074fdd8602a8e4d6d15c7e1440e4d4a7254c57d1f9964f51bfe66728db65bc3"
+  },
+  "logs": {
+    "cleanup.log": "55df26e488b1cf54e456c8ddaeb022789808d0a199970a86eab3fcb9ba1d15bc",
+    "verify.log": "181e6939b57e534b19a4ddbfe3ae290eaf9eddeeba61d1426c533b4969f84cd0"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-13",
+  "decision": "ACCEPTED",
+  "checks": [
+    "Colab 实测 verify_raw_manifest.py 通过全部 26 个云端原始文件 SHA-256 校验（PASS: 26/26 files verified），check_page_tables.py 通过 12 年 WHR 与 48 季描述表核对。",
+    "已按 raw_data_manifest.json 精准删除本机 data/raw/ 下的 26 个原始文件（释放 33,512,608,760 字节，约 31.21 GiB）及空子目录，保留三组 .gitkeep 目录占位与 7 个 interim/processed 派生文件。",
+    "已配置 .gitattributes（* -text）与本机 core.autocrlf=false 保留跨平台原始字节，并更新 colab_runner.ipynb 复验命令与工作流文档。",
+    "page_20261212、layout_20261212、schedule_20261213 与 design_20261213 四份既有凭据复验通过。"
+  ],
+  "limits": "本机不再保留 data/raw/ 原始大文件，后续涉及原始棋谱或逐手数据的重算及实时校验须在 Colab 挂载云盘执行。",
+  "summary": "完成路线二迁移：修复 Git 换行符并清理本机 32 GB 原始数据副本，全部 26 个文件已在云端通过 SHA-256 校验。",
+  "run_id": "cloud_migration_20261213",
+  "stage": "analysis",
+  "archive": "GO_AI_Workflow/Log/analysis/Reviewed/cloud_migration_20261213",
+  "review_sha256": "67fc86fc5b536eedf987fc3232e75fdfd92fbe6a353d348cac554566f95f27e4",
+  "archive_verified": true
+}

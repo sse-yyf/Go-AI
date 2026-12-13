@@ -1,0 +1,27 @@
+{
+  "scope": "独立设计讨论中的赛程可行性核对。仅读取日期、双方姓名、赛事、贴目、规则和对局编号。",
+  "command": "python -B scripts/analysis/page_schedule_support.py",
+  "outputs": {
+    "tables/page_schedule_support.csv": "8be137220467ee82a0f81b850102c0bf7de27bf1aadbb6affee31dbac5cd2036"
+  },
+  "logs": {
+    "run.log": "eb55d5951cc3d9c7f8a4c41d8afb7f2ddf4e8e8a8e590a50aefa60e56ed895c6",
+    "verify.log": "1666d85342a06f9f97910e8025df199aa2eefffed5a0df94ce37687a37f15ca0"
+  },
+  "decision": "ACCEPTED",
+  "exit_code": 0,
+  "reviewed_on": "2026-12-13",
+  "checks": [
+    "用对局自连接和 SciPy 连通分量独立核对重复交手条件及 12 个年度的活跃样本覆盖。",
+    "2013 至 2015 和 2019 至 2021 各期均需在不同日期重复交手。锁定相同执色、贴目、规则，各期两局赛事名不同、间隔至多 365 天时，有 118 个共同条件组合，涉及 98 对棋手，78 人。180 天时为 60 对，58 人。",
+    "年内最少五局的棋手构成的最大连通分量在 11 年覆盖全体。2016 年覆盖 456 人中的 449 人。"
+  ],
+  "limits": "只检查赛程可行性，未读取赛果和评分。重复交手筛选使用全库窗口内的对局，未叠加年度活跃条件。赛事名称不同无法保证赛程预先确定。主设计待讨论。",
+  "summary": "已核对 12 年赛程连通性与重复交手覆盖。两期均满足同执色、贴目、规则且一年内跨赛事重复交手的有 98 对。",
+  "inputs": {
+    "data/raw/go_pro/PAGE/metadata.csv": "031cc8aba5512e9ff0e818348e657a0bd871283eed52787abaff517b59d0c4dc"
+  },
+  "sources": {
+    "scripts/analysis/page_schedule_support.py": "95aa2b3d55fc2598d3c6c3e93124a744b4abf15b18b4214061295cbd672b2f76"
+  }
+}
