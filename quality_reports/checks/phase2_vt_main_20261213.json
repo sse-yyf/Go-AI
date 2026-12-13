@@ -1,0 +1,40 @@
+{
+  "scope": "阶段二批次 2B（主分析二）：基于 108,862 条逐棋手对局决策明细，本机运行年度整局拆分样本目损协方差 V_t、分块拆分、事件重抽样推断与多口径稳健性检验。",
+  "previous_receipt": "quality_reports/checks/phase1_bt_sim_20261213.json",
+  "command": "python -B scripts/decisions/page_annual_split_covariance.py",
+  "inputs": {
+    "data/processed/go_pro/page_player_game_decisions_2010_2021.csv": "cfe90ac4bdc856dcf1bb4a8e5b21154fae2dc206656f8ff3a0ba3c5225defd40",
+    "data/processed/go_pro/page_game_master_2010_2021.csv": "11dc39b4452c2006fe06ef72637b8dff429a03267e05f4323aa50cde8f1a71f9",
+    "data/interim/go_pro/page_active_cohort_2013.csv": "a14dfe6cda922465bf60bfefa7d0476415e665fb98c7a0ad9e37f54c1b741a3b",
+    "data/metadata/phase1_processed_sha256.json": "4ccb66a8cfb545f0a5b29302bfc2932775bb7fa5d44b5c91bc718926d3c78805"
+  },
+  "sources": {
+    "scripts/decisions/page_annual_split_covariance.py": "b14dda7653957ed3ae5a196f5f5c327e01bdb696bfba2087a42ef53565d2f2de",
+    "quality_reports/specs/go_phase2_main_models.md": "25de1a742df186e2f6790a68d276ab0d1eea6313ed59768356f7f21fb1cf6790"
+  },
+  "outputs": {
+    "tables/page_annual_vt_estimates.csv": "8b8e55aaa02022f2fc7dfc238be8385d0c8d7a33db31f6aac2faaf57adda9202",
+    "tables/page_annual_vt_contrasts.csv": "ae5256cf2e35660c1ae289b01ac7c336401ffc0a3834dc8036465807b4bed5df",
+    "Figures/checks/page_annual_vt_main.png": "2e11a0e8b63b75d9ca7300575e5ee9f29d92750b03b2fa0054b9f087735822e4"
+  },
+  "logs": {
+    "run.log": "62f77e05a6338cb4ef2bbedeead987038cf7a4a4bbc314f5a89357cecf90edf3",
+    "local_check.log": "bfac4311e31dc5104e7428c5db67b5572c435450302dbd2723451c9f982949e1"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-13",
+  "decision": "ACCEPTED",
+  "checks": [
+    "输出 estimates 624 行、contrasts 98 行及诊断图 page_annual_vt_main.png。全、布局、中盘 100% 年度点估计均落在修正后 95% 事件自助法区间内，解析 V_t 与 200 次随机整局拆分均值一致。",
+    "主样本平均目损在布局阶段由 0.468 明显降至 0.340（-0.128 目/手，95% 区间 [-0.133, -0.122]），中盘微降 -0.024，全局几乎持平（-0.010），官子 181 手起上升 +0.101。",
+    "开放样本中，全局 V_t 由 0.0145 升至 0.0282（+0.0138，事件区间 [-0.0078, 0.0260]，棋手区间 [0.0080, 0.0190]），布局 V_t 由 0.0019 升至 0.0057，赛事块与半年拆分结果高度一致，未显示开放分布方差收窄。",
+    "2013 年固定队列中，全局与中盘 V_t 由 0.0110 略降为 0.0092（-0.0018，95% 区间 [-0.0174, 0.0149]），提示开放样本方差上升与入样构成有关。"
+  ],
+  "limits": "官子阶段（151、181、201 手起）受部分局末少数手数与小赛事极端波动影响，事件自助法方差区间较宽（例如 181 手起变化区间 [-0.874, 0.862]），未作图展示并仅作辅助阶段解释。",
+  "summary": "主分析二 V_t 通过验收：布局均值大降 -0.128 目/手，但开放样本稳健目损方差 V_t 未见收窄，固定队列近似持平。",
+  "run_id": "phase2_vt_main_20261213",
+  "stage": "analysis",
+  "archive": "GO_AI_Workflow/Log/analysis/Reviewed/phase2_vt_main_20261213",
+  "review_sha256": "d88baff2217daae5c0906844f26d701343d67e3f257182aa501a265b97b64f63",
+  "archive_verified": true
+}

@@ -2,11 +2,11 @@
 
 ## 最近一次复核
 
-<!-- latest-review --> 2026-12-13 · ACCEPTED · 批次 1B 通过：完成先验预测检查与七组真实赛历分层 BT 模拟，420 次拟合零发散并准确恢复差距变化方向与幅度。 [验收凭据](../quality_reports/checks/phase1_bt_sim_20261213.json)
+<!-- latest-review --> 2026-12-13 · ACCEPTED · 主分析二 V_t 通过验收：布局均值大降 -0.128 目/手，但开放样本稳健目损方差 V_t 未见收窄，固定队列近似持平。 [验收凭据](../quality_reports/checks/phase2_vt_main_20261213.json)
 
 ## 当前进度与边界
 
-- 围棋阶段一前置审计（[1A 凭据](../quality_reports/checks/phase1_audit_20261213.json)）与七组真实赛历分层 Bradley-Terry 模拟（[1B 凭据](../quality_reports/checks/phase1_bt_sim_20261213.json)）已通过验收，即将进入第二阶段年度主模型（$D_t$ 与 $V_t$）估计。[赛程凭据](../quality_reports/checks/schedule_20261213.json) · [文件整理凭据](../quality_reports/checks/layout_20261212.json)
+- 围棋阶段一（[1A 凭据](../quality_reports/checks/phase1_audit_20261213.json) · [1B 凭据](../quality_reports/checks/phase1_bt_sim_20261213.json)）与阶段二主分析二（年度目损协方差 $V_t$，[2B 凭据](../quality_reports/checks/phase2_vt_main_20261213.json)）均已通过验收。主分析一（年度分层 BT 模型 $D_t$，[BT 主脚本](../scripts/ratings/page_annual_bt_main.py)）已就绪，待在 Colab 第 8 单元执行。[技术规格](../quality_reports/specs/go_phase2_main_models.md)
 - 围棋使用 PAGE 的 2010 至 2021 年窗口。已有[季度全局目损](../tables/page_quarterly_full_game_loss.csv)、[布局与中盘](../tables/page_quarterly_move_loss_distribution_2010_2021.csv)、[官子](../tables/page_quarterly_endgame_loss.csv)及[年度 WHR](../tables/page_annual_whr_distribution_2010_2021.csv)描述结果。[PAGE 复核凭据](../quality_reports/checks/page_20261212.json)
 - 围棋 26 个与麻将 26 个全部 52 个原始文件，以及 3,499 个麻将历史派生文件均已迁移至 Google Drive（清单见[原始数据清单](../data/metadata/raw_data_manifest.json) · [麻将派生清单](../data/metadata/mahjong_imported_derived_manifest.json)），本机保留代码、派生面板（含新增[逐局主表](../data/processed/go_pro/page_game_master_2010_2021.csv)与[六阶段决策表](../data/processed/go_pro/page_player_game_decisions_2010_2021.csv)）、图表及凭据，重计算在 [Colab Notebook](../notebooks/colab_runner.ipynb) 运行。2021 年后的围棋对局尚未并入主样本。
 - 年度 Elo 分析与两张季度 Elo 单项图已按要求清理。保留逐局数据、季度分析及目损绘图依赖。[云端迁移凭据](../quality_reports/checks/cloud_migration_20261213.json)
