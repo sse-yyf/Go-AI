@@ -1,0 +1,44 @@
+{
+  "scope": "阶段一批次 1A：在 Colab 执行 PAGE 样本筛选审计、网络与跨国桥接核对、分样本有效局数检查并生成逐局与逐棋手决策主表。",
+  "previous_receipt": "quality_reports/checks/cloud_migration_20261213.json",
+  "command": "python -B scripts/analysis/page_phase1_audit_and_build.py (Colab)",
+  "inputs": {
+    "data/metadata/raw_data_manifest.json": "b07abe0b45de3696783638e945ec67d55ca2eea47e3e53621206ea8264c9f9ae",
+    "data/metadata/page_sha256.txt": "72deceafa11e31d698777c62c5f8aabd89b261be81926bd6d02e2d60a70182b7",
+    "data/interim/go_pro/page_player_roster_2010_2021.csv": "e24c2e14b31af1265d1c1335607d6c16bf0099d5f52657330894c32097c6be9b",
+    "data/processed/go_pro/page_quarterly_activity_2010_2021.csv": "678bd4de7697656bd1deef2036a5e2c1eb5dc7689eab9bb979143cec24612845",
+    "data/processed/go_pro/page_player_quarter_full_game_loss.csv": "c0dce8ec836379ed3b2fc468cfc9800a2b1884d1d1bc97d2d6e4e9ad80cfa5f6",
+    "data/processed/go_pro/page_player_quarter_move_loss_2010_2021.csv": "a6d62ab6b5f1220473588b0572550772940d438307be19aca66c8d681a2c0f07"
+  },
+  "sources": {
+    "scripts/analysis/page_phase1_audit_and_build.py": "7949193e719a544dff14cf4168e74ada80b9c8b030f39c51006dcea446d40299",
+    "quality_reports/specs/go_phase1_audit_and_bt_sim.md": "63987b1a42dd8732b54adbbfca917b453102f562d20d0d117e563b77feac16e9"
+  },
+  "outputs": {
+    "tables/page_sample_audit_2010_2021.csv": "b87cc6cb770f61a394b376e15a3148d2369c1683a9deb3256b2c5c892526e597",
+    "tables/page_annual_network_audit_2010_2021.csv": "cbe1f831b81feb5b04a728027a7f5eded9e6cb25841d00afda2fdd699434fd44",
+    "tables/page_annual_composition_2010_2021.csv": "126d93a6a35c9bdac8931a3fea1c0a7a980f0ed049fd683f9224598128518634",
+    "tables/page_split_sample_support_2010_2021.csv": "8c8de09d9b04535b216c3f4583b6d67cadca105cd431d69e8cd0f0f9f0aa8065",
+    "data/metadata/phase1_processed_sha256.json": "4ccb66a8cfb545f0a5b29302bfc2932775bb7fa5d44b5c91bc718926d3c78805"
+  },
+  "logs": {
+    "run.log": "06f1021311c38618b9ab6fec75ef8c523127f789a1cee4356f425c811690a3e4",
+    "local_check.log": "7251e1ad0f9af4fbf04bfea98620212529d37a931afa7b895bfc9052e06c2c72"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-13",
+  "decision": "ACCEPTED",
+  "checks": [
+    "Colab 实测 2010 至 2021 年 54,431 局全数通过五项清洗检查，标准规则贴目组合 rule0_komi6.5 占 62.21%，k=5 年度最大连通分量覆盖 253/253 至 499/499 人（2016 年为 449/456 人）。",
+    "在 ingame_statistics.h5 检测到 lostwinrate（与 lostscore 样本相关系数 0.9987），6 个阶段全部通过逐局黑白手数恒等式校验。",
+    "本机独立回读 108,862 条逐棋手对局决策明细，聚合后与既有全局及布局中盘季度表在 1e-6 容差内完全一致。",
+    "分样本支持度核对通过：全局、布局与中盘在 12 年间均有 253 至 499 名活跃棋手满足至少 2 局有效记录，官子 181 手起也有 251 至 494 人。"
+  ],
+  "limits": "两份大型派生主表（约 42 MB）以哈希清单 phase1_processed_sha256.json 登记归档，未复制副本进 Log/files 目录。",
+  "summary": "批次 1A 通过：完成 12 年样本审计、连通桥接与分样本支持核对，生成逐局及六阶段决策主表并与既有季度表校验一致。",
+  "run_id": "phase1_audit_20261213",
+  "stage": "analysis",
+  "archive": "GO_AI_Workflow/Log/analysis/Reviewed/phase1_audit_20261213",
+  "review_sha256": "7b817437358ff45fd58e27f30c87310f44532279f06f461c3e11fc34a3c91b6a",
+  "archive_verified": true
+}

@@ -1,0 +1,15 @@
+PASS master: 54431 games, clean=54431, unique gameid=True
+PASS player_game_decisions: 108862 rows, finite full_mean_loss & full_mean_wr_loss
+PASS independent local re-check vs page_player_quarter_full_game_loss.csv (atol=1e-6)
+PASS independent local re-check vs page_player_quarter_move_loss_2010_2021.csv (atol=1e-6)
+PASS audit tables shapes: audit=13, net=36, comp=12, support=72
+Split-sample support (2010-2021):
+             min_ge2  max_ge2  min_overlap  min_h1_h2  min_reach
+stage                                                           
+full             253      499          253        232   1.000000
+opening          253      499          253        232   1.000000
+middle           253      499          253        232   0.998944
+endgame_151      253      498          253        232   0.867268
+endgame_181      251      494          251        217   0.689402
+endgame_201      248      488          248        211   0.550659
+Wrote data/metadata/phase1_processed_sha256.json

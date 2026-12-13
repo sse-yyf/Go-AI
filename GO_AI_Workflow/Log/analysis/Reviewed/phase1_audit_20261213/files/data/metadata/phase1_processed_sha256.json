@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch": "phase1_audit_20261213",
+  "files": {
+    "data/processed/go_pro/page_game_master_2010_2021.csv": {
+      "rows": 54431,
+      "size_bytes": 10463794,
+      "sha256": "11dc39b4452c2006fe06ef72637b8dff429a03267e05f4323aa50cde8f1a71f9"
+    },
+    "data/processed/go_pro/page_player_game_decisions_2010_2021.csv": {
+      "rows": 108862,
+      "size_bytes": 33571578,
+      "sha256": "cfe90ac4bdc856dcf1bb4a8e5b21154fae2dc206656f8ff3a0ba3c5225defd40"
+    }
+  }
+}

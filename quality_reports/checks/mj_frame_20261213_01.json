@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "explorations/mahjong_sample_frame/sources.json": "bf1ee628cb94da96f07e9064d0276989b39e93e69bf4445f26ca241fe2254949"
+  },
+  "scope": "仅核对两套麻将数据的赛程覆盖、同桌键和示例队列可见性。未提取胜负、积分、动作或模型结果。",
+  "command": "Set PYTHONPATH to ../Mahjong Luck and Learning/.vendor then python -B explorations/mahjong_sample_frame/coverage.py '../Mahjong Luck and Learning/data' --freeze followed by the same command without --freeze. External inputs are read only.",
+  "sources": {
+    "explorations/mahjong_sample_frame/coverage.py": "7e59f47e2f513878b5d3f2e0e585b545b2e4ed42c88f92ce3ed060ddf67e5466",
+    "explorations/mahjong_sample_frame/sources.json": "bf1ee628cb94da96f07e9064d0276989b39e93e69bf4445f26ca241fe2254949"
+  },
+  "outputs": {
+    "explorations/mahjong_sample_frame/frame.json": "242b847d5878ce82feca42b9e1625032ebdd00a68c8605c0d5017d9b460cce1e"
+  },
+  "exit_code": 0,
+  "limits": [
+    "仅限所列赛程及派生表，不验证所有原始牌谱、平台覆盖率、身份稳定性或决策质量。2025 年天凤和 2026 赛季联赛未覆盖全年或全季。",
+    "样本门槛仅为说明选择风险，不冻结实证口径。外部文件留在原项目，归档只存其哈希清单，历史 verify 不重新访问外部项目。"
+  ],
+  "summary": "已核对 M.League 和天凤赛程、同桌键及示例队列覆盖。尚未估计实力或 AI 效应。",
+  "logs": {
+    "run.log": "c23566e636ed10f5ff24df45e328a4eab0eda13b5a613e4ddc38e36776307309"
+  },
+  "reviewed_on": "2026-12-13",
+  "checks": [
+    "Python 3.11.5, DuckDB 2.0.1. Deterministic schedule counts only. No sampling or engine.",
+    "外部库只读，运行前后比对 35 个输入 SHA-256。赛程表回读核对 2018 至 2025 赛季常规赛 1600 场、54 人、全勤赛季交集 15 人，各场 4 名不同选手。",
+    "天凤派生表逐年核对 log_id 唯一、时间匹配和每桌 4 个不同座位，逐年用 PyArrow 23.0.1 页脚复核行数。2010 至 2024 年 2318275 场，年度表均标为四人凤凰桌半庄。",
+    "示例以 2018 年第三季度至 2019 年第二季度出场至少 100 场筛得 1447 个名字，2024 年有 344 个再现，当年至少 50 场有 262 个。剔除空名和 NoName，按原名计数。"
+  ],
+  "decision": "ACCEPTED",
+  "run_id": "mj_frame_20261213_01",
+  "stage": "ingest",
+  "archive": "GO_AI_Workflow/Log/ingest/Reviewed/mj_frame_20261213_01",
+  "review_sha256": "cc89ae5540140df6191b760ffa9a4b2f644c09cbafc764cdde0c178c0a1424db",
+  "archive_verified": true
+}

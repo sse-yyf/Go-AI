@@ -7,7 +7,7 @@
 | 要查的内容 | 入口 |
 |---|---|
 | 研究问题、样本选择和解释边界 | [项目记忆](PROJECT_MEMORY.md) |
-| 研究设计和指标定义 | [独立方案](quality_reports/plans/) · [技术规格](quality_reports/specs/) |
+| 研究设计和指标定义 | [围棋实证设计](quality_reports/plans/go_ai_shock_design.md) · [麻将实证设计](quality_reports/plans/mahjong_ai_shock_design.md) · [技术规格](quality_reports/specs/) |
 | 原始资料与派生数据 | [来源和校验清单](data/metadata/) · [数据目录](data/) |
 | 实现与交付 | [脚本](scripts/) · [分析表](tables/) · [图形](Figures/) · [论文](manuscript/) |
 | 复核与历史版本 | [验收凭据](quality_reports/checks/) · [运行证据](GO_AI_Workflow/Log/) · [历史归档](GO_AI_Workflow/Archive/) |

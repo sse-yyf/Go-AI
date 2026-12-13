@@ -309,16 +309,16 @@
     "data/raw/mahjong_amateur/tenhou/source_databases/tenhou-original-xml/2024.db": {
       "size_bytes": 1654026240,
       "sha256": "e81a4efab8e3f1484e6c3edb727a5af7b69ee09d5b8c32893b8c7ecc21047dcc",
-      "drive_file_id": null,
-      "drive_parent_id": null,
-      "uploaded_at": null
+      "drive_file_id": "11srgZwAxOXXkTBOPxf7_DOowRVZsx6Kc",
+      "drive_parent_id": "1Xq_vrH4jAPDLmtuqqg9qHiuVxmTBttaP",
+      "uploaded_at": "2026-12-09T14:18:01.676Z"
     },
     "data/raw/mahjong_amateur/tenhou/source_databases/tenhou-original-xml/2025.db": {
       "size_bytes": 1256550400,
       "sha256": "43f695461a697f32dfd949249f020696a9766efd8363fa99c7fa219665f18392",
-      "drive_file_id": null,
-      "drive_parent_id": null,
-      "uploaded_at": null
+      "drive_file_id": "18j0jqPG7IRbTafHU1R9fJOV2ir63bQCp",
+      "drive_parent_id": "1Xq_vrH4jAPDLmtuqqg9qHiuVxmTBttaP",
+      "uploaded_at": "2026-12-09T14:19:08.955Z"
     },
     "data/raw/mahjong_pro/mleague/DB_CHANGELOG.md": {
       "size_bytes": 20161,

@@ -1,0 +1,17 @@
+Audit complete: raw=54431, clean=54431, excluded=0, c_star_share=0.6221
+Network k=5 LCC coverage min/max: 253/253 to 499/499
+HDF5 'data' columns and dtypes:
+  - gameid: int64
+  - move: int64
+  - lostwinrate: float64
+  - lostscore: float64
+  - uncertainty: float64
+  - winrate: float64
+  - score: float64
+Detected winrate loss column 'lostwinrate' (sample corr with lostscore = 0.9987)
+PASS exact move-count identities across all 6 stages and 54,431 games
+PASS consistency check vs page_player_quarter_full_game_loss.csv
+PASS consistency check vs page_player_quarter_move_loss_2010_2021.csv
+PASS Phase 1A complete: 54431 games, 108862 player-game rows
+
+exit_code=0

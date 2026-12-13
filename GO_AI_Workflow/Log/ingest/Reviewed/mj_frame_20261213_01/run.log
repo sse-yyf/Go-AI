@@ -1,0 +1,4 @@
+3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)] duckdb 2.0.1
+Verified 35 source hashes, regular-season entries and annual log and seat keys
+{'players': 54, 'all_eight': 15} 1447 [{'year': 2020, 'names': 2995, 'at_least_50': 2233, 'early_seen': 928, 'early_50': 764}, {'year': 2021, 'names': 2727, 'at_least_50': 1953, 'early_seen': 661, 'early_50': 510}, {'year': 2022, 'names': 2493, 'at_least_50': 1755, 'early_seen': 498, 'early_50': 378}, {'year': 2023, 'names': 2390, 'at_least_50': 1697, 'early_seen': 400, 'early_50': 295}, {'year': 2024, 'names': 2426, 'at_least_50': 1759, 'early_seen': 344, 'early_50': 262}]
+exit_code=0

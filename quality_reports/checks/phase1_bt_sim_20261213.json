@@ -1,0 +1,37 @@
+{
+  "scope": "阶段一批次 1B：基于真实赛历运行先验预测检查与七组分层 Bradley-Terry 模拟（每组 5 次重复，共 420 次年度 MCMC）。",
+  "previous_receipt": "quality_reports/checks/phase1_audit_20261213.json",
+  "command": "python -u -B scripts/ratings/page_bt_simulation.py --checkpoint-dir /content/drive/MyDrive/Projects/GO_AI/runs/phase1_bt_sim_20261213/tables (Colab)",
+  "inputs": {
+    "data/processed/go_pro/page_game_master_2010_2021.csv": "11dc39b4452c2006fe06ef72637b8dff429a03267e05f4323aa50cde8f1a71f9",
+    "data/metadata/phase1_processed_sha256.json": "4ccb66a8cfb545f0a5b29302bfc2932775bb7fa5d44b5c91bc718926d3c78805"
+  },
+  "sources": {
+    "scripts/ratings/page_bt_simulation.py": "d81bbb906d9b0ccf841c343e24730d15b96eaac39c141b6bea868847678ff135",
+    "quality_reports/specs/go_phase1_audit_and_bt_sim.md": "63987b1a42dd8732b54adbbfca917b453102f562d20d0d117e563b77feac16e9"
+  },
+  "outputs": {
+    "tables/page_bt_prior_predictive.csv": "6b22f0762dcff58db73dbb0780b15949ff03c8a8e8af39ed42cc8a8a9507178d",
+    "tables/page_bt_sim_annual_detail.csv": "8cc3ffa4415f55292a1a88e1395378526eb335b786c3a29953d25034fa7b484a",
+    "tables/page_bt_sim_summary.csv": "5d8e68187590d735574eafad85449adcea9bbdda79bafe9d8318d5169810aefd"
+  },
+  "logs": {
+    "run.log": "498b7cb2e613026a3265ebe65338910bb219a0d1c28eb25e00b194bc18ba43f1",
+    "local_check.log": "ba5cae9591169e18be4fa4deec124e5f4f6e63534c8ea3a37a1f4d869448635a"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-13",
+  "decision": "ACCEPTED",
+  "checks": [
+    "2015 年赛程先验预测检查中，sigma_prior_scale=1.0 的先验 D_t 中位数为 18.34 个百分点，极端胜率平均占比 5.69%，未预设近乎必胜参数。",
+    "7 组真实赛历模拟共 420 次年度拟合（35 次重复汇总）全部 0 次发散，明细表与汇总表在本机复算完全一致。",
+    "恒定差距 18.0（真值变化 0.00）、收窄 3.0（-3.00）、扩大 3.0（+3.00）的估计变化均值分别为 -0.40、-3.10、+2.56 个百分点，95% 区间覆盖率均为 100%，偏态与状态波动情景覆盖率均为 80%。"
+  ],
+  "limits": "模拟采用双链 400 次预热加 400 次采样，全 420 次拟合中最差单棋手 R-hat 为 1.029（略高于 1.02）。第二阶段真实数据主估计将提升为 4 条链各 1000 次预热加 1000 次采样。",
+  "summary": "批次 1B 通过：完成先验预测检查与七组真实赛历分层 BT 模拟，420 次拟合零发散并准确恢复差距变化方向与幅度。",
+  "run_id": "phase1_bt_sim_20261213",
+  "stage": "analysis",
+  "archive": "GO_AI_Workflow/Log/analysis/Reviewed/phase1_bt_sim_20261213",
+  "review_sha256": "c4042cb616ad902395ac4d3fe4c79d7bf4926a8dfeb1441224a1f9b7709d0dd2",
+  "archive_verified": true
+}

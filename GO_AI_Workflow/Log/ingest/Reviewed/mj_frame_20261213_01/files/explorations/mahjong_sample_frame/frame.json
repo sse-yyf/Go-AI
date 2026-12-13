@@ -1,0 +1,247 @@
+{
+  "regular": [
+    {
+      "y": 2018,
+      "first_day": "2018-10-01",
+      "last_day": "2019-02-12",
+      "games": 140,
+      "players": 21
+    },
+    {
+      "y": 2019,
+      "first_day": "2019-09-30",
+      "last_day": "2020-03-09",
+      "games": 180,
+      "players": 29
+    },
+    {
+      "y": 2020,
+      "first_day": "2020-10-05",
+      "last_day": "2021-03-12",
+      "games": 180,
+      "players": 30
+    },
+    {
+      "y": 2021,
+      "first_day": "2021-10-04",
+      "last_day": "2022-03-11",
+      "games": 180,
+      "players": 32
+    },
+    {
+      "y": 2022,
+      "first_day": "2022-10-03",
+      "last_day": "2023-03-21",
+      "games": 188,
+      "players": 32
+    },
+    {
+      "y": 2023,
+      "first_day": "2023-09-18",
+      "last_day": "2024-03-29",
+      "games": 216,
+      "players": 36
+    },
+    {
+      "y": 2024,
+      "first_day": "2024-09-16",
+      "last_day": "2025-03-28",
+      "games": 216,
+      "players": 36
+    },
+    {
+      "y": 2025,
+      "first_day": "2025-09-15",
+      "last_day": "2026-03-27",
+      "games": 300,
+      "players": 40
+    },
+    {
+      "y": 2026,
+      "first_day": "2026-09-14",
+      "last_day": "2026-12-01",
+      "games": 176,
+      "players": 40
+    }
+  ],
+  "league_2018_to_2025": {
+    "players": 54,
+    "all_eight": 15
+  },
+  "phoenix": [
+    {
+      "year": 2009,
+      "first_time": "2009-02-20T11:10",
+      "last_time": "2009-12-31T23:54",
+      "games": 7186,
+      "distinct_logs": 7186,
+      "target": 7186
+    },
+    {
+      "year": 2010,
+      "first_time": "2010-01-01T00:16",
+      "last_time": "2010-12-31T23:53",
+      "games": 70549,
+      "distinct_logs": 70549,
+      "target": 70549
+    },
+    {
+      "year": 2011,
+      "first_time": "2011-01-01T00:03",
+      "last_time": "2011-12-31T23:51",
+      "games": 101461,
+      "distinct_logs": 101461,
+      "target": 101461
+    },
+    {
+      "year": 2012,
+      "first_time": "2012-01-01T00:06",
+      "last_time": "2012-12-31T23:55",
+      "games": 117689,
+      "distinct_logs": 117689,
+      "target": 117689
+    },
+    {
+      "year": 2013,
+      "first_time": "2013-01-01T00:00",
+      "last_time": "2013-12-31T23:53",
+      "games": 132329,
+      "distinct_logs": 132329,
+      "target": 132329
+    },
+    {
+      "year": 2014,
+      "first_time": "2014-01-01T00:00",
+      "last_time": "2014-12-31T23:56",
+      "games": 141818,
+      "distinct_logs": 141818,
+      "target": 141818
+    },
+    {
+      "year": 2015,
+      "first_time": "2015-01-01T00:01",
+      "last_time": "2015-12-31T23:57",
+      "games": 152816,
+      "distinct_logs": 152816,
+      "target": 152816
+    },
+    {
+      "year": 2016,
+      "first_time": "2016-01-01T00:00",
+      "last_time": "2016-12-31T23:57",
+      "games": 159914,
+      "distinct_logs": 159914,
+      "target": 159914
+    },
+    {
+      "year": 2017,
+      "first_time": "2017-01-01T00:00",
+      "last_time": "2017-12-31T23:59",
+      "games": 169454,
+      "distinct_logs": 169454,
+      "target": 169454
+    },
+    {
+      "year": 2018,
+      "first_time": "2018-01-01T00:02",
+      "last_time": "2018-12-31T23:56",
+      "games": 173557,
+      "distinct_logs": 173557,
+      "target": 173557
+    },
+    {
+      "year": 2019,
+      "first_time": "2019-01-01T00:01",
+      "last_time": "2019-12-31T23:56",
+      "games": 171649,
+      "distinct_logs": 171649,
+      "target": 171649
+    },
+    {
+      "year": 2020,
+      "first_time": "2020-01-01T00:00",
+      "last_time": "2020-12-31T23:51",
+      "games": 218858,
+      "distinct_logs": 218858,
+      "target": 218858
+    },
+    {
+      "year": 2021,
+      "first_time": "2021-01-01T00:00",
+      "last_time": "2021-12-31T23:57",
+      "games": 187327,
+      "distinct_logs": 187327,
+      "target": 187327
+    },
+    {
+      "year": 2022,
+      "first_time": "2022-01-01T00:01",
+      "last_time": "2022-12-31T23:55",
+      "games": 167640,
+      "distinct_logs": 167640,
+      "target": 167640
+    },
+    {
+      "year": 2023,
+      "first_time": "2023-01-01T00:00",
+      "last_time": "2023-12-31T23:55",
+      "games": 168789,
+      "distinct_logs": 168789,
+      "target": 168789
+    },
+    {
+      "year": 2024,
+      "first_time": "2024-01-01T00:01",
+      "last_time": "2024-12-31T23:58",
+      "games": 184425,
+      "distinct_logs": 184425,
+      "target": 184425
+    },
+    {
+      "year": 2025,
+      "first_time": "2025-01-01T00:01",
+      "last_time": "2025-10-16T11:32",
+      "games": 139885,
+      "distinct_logs": 139885,
+      "target": 139885
+    }
+  ],
+  "names_100_games_2018Q3_to_2019Q2": 1447,
+  "illustration": [
+    {
+      "year": 2020,
+      "names": 2995,
+      "at_least_50": 2233,
+      "early_seen": 928,
+      "early_50": 764
+    },
+    {
+      "year": 2021,
+      "names": 2727,
+      "at_least_50": 1953,
+      "early_seen": 661,
+      "early_50": 510
+    },
+    {
+      "year": 2022,
+      "names": 2493,
+      "at_least_50": 1755,
+      "early_seen": 498,
+      "early_50": 378
+    },
+    {
+      "year": 2023,
+      "names": 2390,
+      "at_least_50": 1697,
+      "early_seen": 400,
+      "early_50": 295
+    },
+    {
+      "year": 2024,
+      "names": 2426,
+      "at_least_50": 1759,
+      "early_seen": 344,
+      "early_50": 262
+    }
+  ]
+}
