@@ -327,9 +327,9 @@ def build_player_game_decisions(
     game_id_set = set(games_idx.index.tolist())
 
     # Vectorized accumulators indexed by [gameid, color] where color: 0=black, 1=white
-    stage_moves = {name: np.zeros((max_gid + 1, 2), dtype=np.int32) for name, _, _ in STAGES}
+    stage_moves = {name: np.zeros((max_gid + 1, 2), dtype=np.int64) for name, _, _ in STAGES}
     stage_loss_sum = {name: np.zeros((max_gid + 1, 2), dtype=np.float64) for name, _, _ in STAGES}
-    stage_blunder5 = {name: np.zeros((max_gid + 1, 2), dtype=np.int32) for name, _, _ in STAGES}
+    stage_blunder5 = {name: np.zeros((max_gid + 1, 2), dtype=np.int64) for name, _, _ in STAGES}
 
     with pd.HDFStore(raw_dir / "ingame_statistics.h5", mode="r") as store:
         wr_mode, wr_col, wr_scale = detect_winrate_mode(store)
@@ -349,7 +349,7 @@ def build_player_game_decisions(
             loss = -sub["lostscore"].to_numpy(dtype=np.float64)
             assert np.isfinite(loss).all(), "Non-finite lostscore encountered"
             color = (mv + 1) % 2  # Odd move -> black (0); even move -> white (1)
-            blunder = (loss >= 5.0).astype(np.int32)
+            blunder = (loss >= 5.0).astype(np.int64)
             wr_loss = (-sub[wr_col].to_numpy(dtype=np.float64) * wr_scale) if stage_wr_sum is not None else None
 
             for name, lo, hi in STAGES:
@@ -431,8 +431,8 @@ def build_player_game_decisions(
     )
     full_q_sorted = full_q.sort_values(keys_q).reset_index(drop=True)
     assert rebuilt_full[keys_q].equals(full_q_sorted[keys_q])
-    assert rebuilt_full["valid_games"].equals(full_q_sorted["valid_games"])
-    assert rebuilt_full["valid_moves"].equals(full_q_sorted["valid_moves"])
+    assert rebuilt_full["valid_games"].astype(np.int64).equals(full_q_sorted["valid_games"].astype(np.int64))
+    assert rebuilt_full["valid_moves"].astype(np.int64).equals(full_q_sorted["valid_moves"].astype(np.int64))
     np.testing.assert_allclose(rebuilt_full["mean_loss_per_move"], full_q_sorted["mean_loss_per_move"], atol=1e-6, rtol=0)
     print("PASS consistency check vs page_player_quarter_full_game_loss.csv")
 
@@ -446,10 +446,10 @@ def build_player_game_decisions(
             mean_loss_per_move=(f"{stage}_mean_loss", "mean"),
         )
         merged = sub_om[keys_q].merge(agg_om, on=keys_q, how="left")
-        merged["valid_games"] = merged["valid_games"].fillna(0).astype(int)
-        merged["valid_moves"] = merged["valid_moves"].fillna(0).astype(int)
-        assert merged["valid_games"].equals(sub_om["valid_games"])
-        assert merged["valid_moves"].equals(sub_om["valid_moves"])
+        merged["valid_games"] = merged["valid_games"].fillna(0).astype(np.int64)
+        merged["valid_moves"] = merged["valid_moves"].fillna(0).astype(np.int64)
+        assert merged["valid_games"].astype(np.int64).equals(sub_om["valid_games"].astype(np.int64))
+        assert merged["valid_moves"].astype(np.int64).equals(sub_om["valid_moves"].astype(np.int64))
         np.testing.assert_allclose(
             merged["mean_loss_per_move"].to_numpy(),
             sub_om["mean_loss_per_move"].to_numpy(),
