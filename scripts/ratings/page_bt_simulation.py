@@ -397,6 +397,7 @@ def main() -> int:
 
             rep_years: dict[int, dict] = {}
             for y in years_to_run:
+                t_year = time.time()
                 sched = sched_map[y]
                 g_idx = np.array([p_global[p] for p in sched["players"]], dtype=np.int32)
                 theta_y = theta_global[g_idx].copy()
@@ -459,6 +460,12 @@ def main() -> int:
                 }
                 detail_rows.append(row)
                 rep_years[y] = {"true_dt": true_dt, **fit}
+                print(
+                    f"  [{scen} rep {rep}/{reps} y={y}] true={true_dt:.2f} "
+                    f"est={fit['d_med']:.2f} rhat={fit['max_rhat']:.3f} "
+                    f"div={fit['divergences']} ({time.time() - t_year:.1f}s)",
+                    flush=True,
+                )
 
             # Period contrast Delta_D = mean(2019-2021) - mean(2010-2015) when full window ran
             if not args.smoke_test:
@@ -492,6 +499,15 @@ def main() -> int:
                 )
             elapsed = time.time() - t_start
             print(f"[{scen} rep {rep}/{reps}] elapsed={elapsed:.1f}s", flush=True)
+            pd.DataFrame(detail_rows).to_csv(
+                args.tables_dir / "page_bt_sim_annual_detail.csv",
+                index=False, encoding="utf-8-sig", float_format="%.6f",
+            )
+            if summary_rows:
+                pd.DataFrame(summary_rows).to_csv(
+                    args.tables_dir / "page_bt_sim_summary.csv",
+                    index=False, encoding="utf-8-sig", float_format="%.6f",
+                )
 
     detail_df = pd.DataFrame(detail_rows)
     detail_df.to_csv(args.tables_dir / "page_bt_sim_annual_detail.csv", index=False, encoding="utf-8-sig", float_format="%.6f")
