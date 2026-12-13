@@ -42,6 +42,7 @@
 
 - 26 个原始数据文件（约 32 GB）存放在 Google Drive 的 `My Drive/Projects/GO_AI/data/raw/`，文件哈希与 Drive 标识记录在 [raw_data_manifest.json](../data/metadata/raw_data_manifest.json)。本机工作区保留代码、`data/interim/`、`data/processed/`、分析表、图形与工作流证据。
 - 需读取 `data/raw/` 的重计算任务在 Google Colab 通过 [colab_runner.ipynb](../notebooks/colab_runner.ipynb) 执行，运行 [colab_link_data.py](../scripts/workflow/colab_link_data.py) 将云盘原始文件软链接至 `data/raw/` 并把 `.h5` 文件缓存到 Colab 本地 SSD。
+- 每次更新 [colab_runner.ipynb](../notebooks/colab_runner.ipynb)（或新增 Colab 笔记本）并同步到 Google Drive 时，必须在每个单元首行标明从 1 开始的连续序号（`[Cell 1]`、`[Cell 2]` 等），新增、删除或重排单元后同步重排全部序号，并在长耗时单元中采用实时行缓冲输出，同步写入 Colab 界面与 `My Drive/Projects/GO_AI/runs/<批次>/run.log`。
 - 仓库根目录的 [.gitattributes](../.gitattributes) 启用 `* -text` 规则以保留跨平台原始字节。历史归档复验在 Windows 和 Colab 均使用 `file_review.py verify <阶段> <批次>`，云盘挂载后的实时数据核对使用 [verify_raw_manifest.py](../scripts/workflow/verify_raw_manifest.py) 和 [check_page_tables.py](../scripts/workflow/check_page_tables.py)。
 
 ## 运行与协作流程
