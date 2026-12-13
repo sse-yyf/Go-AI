@@ -1,6 +1,6 @@
-# GO AI 本机研究工作流
+# GO AI 研究工作流
 
-在项目根目录执行脚本，先读[当前状态](CURRENT_STATUS.md)，再打开本次任务的方案和验收凭据。计算、检查、归档均在本机完成。脚本直接使用项目中的正式路径，运行日志进入本机待审目录，省去 MONA 上传、服务器执行和结果回传。
+在项目根目录执行脚本，先读[当前状态](CURRENT_STATUS.md)，再打开本次任务的方案和验收凭据。项目采用本地与云端协同的路线二架构：代码、16 MB 派生面板（`data/interim/`、`data/processed/`）、分析表、图形与工作流证据保存在本机并通过 GitHub 同步，约 32 GB 原始数据存放在 Google Drive（`My Drive/Projects/GO_AI/data/raw/`），读取原始棋谱或需要高算力的任务在 Google Colab 执行。脚本统一使用项目相对路径，运行日志进入待审目录并按本规范完成复核与归档。
 
 ## 文档分工
 
@@ -22,12 +22,13 @@
 
 | 正式路径 | 内容 |
 |---|---|
-| `data/raw/<样本>/<来源>/` | 按取得时的内容保存原始赛果、棋谱、牌谱、许可及分卷。新版本另存 |
+| `data/raw/<样本>/<来源>/` | 围棋 26 个原始文件（约 32 GB）存放在 Google Drive 的 `My Drive/Projects/GO_AI/data/raw/`，本机仅保留 `.gitkeep` 占位，Colab 运行时通过软链接挂载。新版本另存 |
 | `data/metadata/` | 来源、取得日期、使用条件、字段字典、覆盖范围、AI 时间线和源文件哈希 |
 | `data/interim/<样本>/` | 清洗结果、名单、身份映射和解析记录 |
 | `data/processed/<样本>/` | 可复用的评分、棋手时期面板和决策指标。分片、断点和恢复材料置于对应任务的 `temp/<任务>/` |
 | `scripts/ingest/`、`scripts/clean/` | 获取、解析和清洗 |
 | `scripts/ratings/`、`scripts/decisions/`、`scripts/analysis/` | 评分、局内决策、实证和绘图。工具脚本放在 `scripts/workflow/` |
+| `notebooks/` | Colab 云端运行入口（[colab_runner.ipynb](../notebooks/colab_runner.ipynb)） |
 | `explorations/<任务>/` | 临时实验和候选输出，按任务隔离 |
 | `tables/`、`Figures/checks/`、`Figures/final/` | 正式分析表、诊断图、论文图。沿用稳定文件名 |
 | `manuscript/`、`Preambles/` | 论文与附录、共用 LaTeX 设置 |
@@ -43,12 +44,19 @@
 - 需读取 `data/raw/` 的重计算任务在 Google Colab 通过 [colab_runner.ipynb](../notebooks/colab_runner.ipynb) 执行，运行 [colab_link_data.py](../scripts/workflow/colab_link_data.py) 将云盘原始文件软链接至 `data/raw/` 并把 `.h5` 文件缓存到 Colab 本地 SSD。
 - 仓库根目录的 [.gitattributes](../.gitattributes) 启用 `* -text` 规则以保留跨平台原始字节。历史归档复验在 Windows 和 Colab 均使用 `file_review.py verify <阶段> <批次>`，云盘挂载后的实时数据核对使用 [verify_raw_manifest.py](../scripts/workflow/verify_raw_manifest.py) 和 [check_page_tables.py](../scripts/workflow/check_page_tables.py)。
 
-## 本机运行
+## 运行与协作流程
 
-围棋数据从 [PAGE 校验清单](../data/metadata/page_sha256.txt)开始核对。重建时先生成[棋手名单](../scripts/analysis/page_player_roster.py)和[逐局记录](../scripts/ratings/page_elo.py)。[年度 WHR](../scripts/analysis/page_annual_whr_distribution.py)直接读取逐局记录。季度分析先生成[活跃面板](../scripts/analysis/page_quarterly_activity.py)，再按任务运行[布局与中盘](../scripts/decisions/page_quarterly_move_loss.py)、[全局](../scripts/analysis/page_full_game_loss.py)或[官子](../scripts/analysis/page_endgame_loss.py)。官子绘图还用到布局与中盘的季度表。局内图复用季度 Elo 绘图模块里的事件日期，保留该依赖即可。
+### 运行分工
+
+- **本机轻量运行**：仅读取 `data/interim/`、`data/processed/` 或 `tables/` 的回归、画图、描述核对、文档整理和归档验收，直接在本机项目根目录执行。
+- **Colab 重计算运行**：涉及 `data/raw/`（如逐手 HDF5 或完整赛果）或耗时计算时，先在本机改好代码并推送 GitHub，然后在 Colab 打开 [colab_runner.ipynb](../notebooks/colab_runner.ipynb) 拉取 `main` 分支，运行 [colab_link_data.py](../scripts/workflow/colab_link_data.py) 将 Drive 原始文件软链接进 `data/raw/` 并把所需的 `.h5` 缓存至 Colab 本地 SSD。在 Colab 运行脚本并保存日志与退出码，将生成的表、图、派生面板与日志同步至 `My Drive/Projects/GO_AI/runs/` 或提交回 GitHub，随后按本规范完成 `file_review.py` 归档验收。
+
+### 依赖顺序与执行步骤
+
+围棋数据从 [PAGE 校验清单](../data/metadata/page_sha256.txt)和[原始数据清单](../data/metadata/raw_data_manifest.json)开始核对。重建时先生成[棋手名单](../scripts/analysis/page_player_roster.py)和[逐局记录](../scripts/ratings/page_elo.py)。[年度 WHR](../scripts/analysis/page_annual_whr_distribution.py)直接读取逐局记录。季度分析先生成[活跃面板](../scripts/analysis/page_quarterly_activity.py)，再按任务运行[布局与中盘](../scripts/decisions/page_quarterly_move_loss.py)、[全局](../scripts/analysis/page_full_game_loss.py)或[官子](../scripts/analysis/page_endgame_loss.py)。官子绘图还用到布局与中盘的季度表。局内图复用季度 Elo 绘图模块里的事件日期，保留该依赖即可。
 
 1. 查明本次范围、前置批次和依赖。记录入口、顺序、预计产物、成功条件和已知限制。阶段取 `ingest`、`clean`、`ratings`、`decisions` 或 `analysis`。批次号全项目唯一，用小写英文、数字、下划线和连字符，例如 `page_whr_20261212_01`。
-2. 运行前冻结输入、主脚本、辅助脚本、配置和所用方案的 SHA-256。记录解释器、关键包、随机种子及适用的引擎、权重与搜索参数。原始大文件在正式位置核对哈希。对耗时任务先检查本机可用内存、磁盘和并发，记录已提交进度。每个目标同时只允许一个写入者。复用断点先核对输入、代码、配置和已写分块。
+2. 运行前冻结输入、主脚本、辅助脚本、配置和所用方案的 SHA-256。记录解释器、关键包、随机种子及适用的引擎、权重与搜索参数。在 Colab 读取云盘原始大文件前先通过 [verify_raw_manifest.py](../scripts/workflow/verify_raw_manifest.py) 核对哈希。对耗时任务先检查本机或 Colab 运行时的内存、磁盘空间（含本地 SSD 缓存空间）和并发限制，记录已提交进度。每个目标同时只允许一个写入者。复用断点先核对输入、代码、配置和已写分块。
 3. 从根目录运行本批所需的完整脚本。将标准输出和错误流写进本批目录，立即记录退出码。已有脚本直接写正式路径时，先保全待替换的旧版及哈希，或在隔离目录复现。新脚本先写临时位置，回读通过后再替换正式文件。失败时保全日志、恢复材料和上次通过验收的版本。
 4. 检查终态、脚本版本以及输出能否回读。核对日期、唯一键、重复与缺失、样本量和单位。检查分位数顺序、两段分差之和、图表与底表一致性。围棋需核对黑白方、手数、符号与有效手，麻将需核对同桌标识、名次、结算和决策时可见信息。结果解释注明样本、时段及适用的不确定性。
 5. **每批审核结束后，按清单原样归档，回读归档文件复核 SHA-256，随后写入验收凭据并更新 CURRENT_STATUS。** 检查新链接，替换已过时的进度、边界和研究决定。记录局部完成或失败的范围和原因。归档目录表示已经审核，是否成功以凭据判定为准。
@@ -105,7 +113,7 @@ python -B scripts/workflow/file_review.py verify analysis $run --live
 
 `file` 核对冻结的输入、源文件、输出与日志，复制脚本和小型结果，原样移入 Reviewed，复验后生成凭据，并替换状态页中 `<!-- latest-review -->` 所在的一行。保留这个标记。工具记录审核者给出的判定。执行者负责复核研究内容、更新其余状态段落，并串行办理归档。
 
-历史复验只读归档和凭据。加 `--live` 可同时比较当前输入、脚本与产物。工作副本更新后可能与历史哈希不同。首批复核可直接运行
+历史复验只读归档和凭据。在本机对常规真实文件运行 `--live` 可同时比较当前输入、脚本与产物。由于 `file_review.py` 在 `--live` 模式下会拒绝指向仓库根目录之外（例如 Colab 上的 `/content/drive/...` 或 `/content/local_cache/...`）的软链接，在 Colab 上只运行不带 `--live` 的归档复验，实时数据核对改用 [verify_raw_manifest.py](../scripts/workflow/verify_raw_manifest.py) 和 [check_page_tables.py](../scripts/workflow/check_page_tables.py)。工作副本更新后可能与历史哈希不同。首批复核可直接运行
 
 ```powershell
 python -B scripts/workflow/file_review.py verify analysis page_20261212
