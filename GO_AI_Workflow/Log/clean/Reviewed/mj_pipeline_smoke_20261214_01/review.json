@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "quality_reports/plans/mahjong_ai_shock_design.md": "1c4a4644073193a71703cb47d19b9777d8429f17e217a8438fec419b8e3913a0",
+    "data/metadata/raw_data_manifest.json": "b07abe0b45de3696783638e945ec67d55ca2eea47e3e53621206ea8264c9f9ae",
+    "explorations/mahjong_sample_frame/frame.json": "242b847d5878ce82feca42b9e1625032ebdd00a68c8605c0d5017d9b460cce1e",
+    "scripts/workflow/MAHJONG_COLAB.md": "2470235797d2a9eaa259833ced1fcbd6da602d0bbb8b8cd44cc27691571acc42"
+  },
+  "command": "Python 3.11 with PYTHONPATH set to ../Mahjong Luck and Learning/.vendor and one BLAS thread. python -B -m unittest -v scripts.clean.test_mj_panel scripts.ratings.test_mj_strength scripts.decisions.test_mj_replay scripts.workflow.test_mahjong_pipeline",
+  "scope": "麻将三个阶段本机合成测试与脚本交付，不含真实数据实证验收。",
+  "sources": {
+    "scripts/clean/mahjong_history.py": "c51e68567d05833ddb868c60a97ae417489b9eb5199f4cc84b688bf88018efb8",
+    "scripts/clean/mahjong_panel.py": "b24ad31f74785b337092f28f5db5276c9f85286a7348cc69792d316e605ca60f",
+    "scripts/clean/mj_panel.py": "4ba2ccfd6aa7372af2ee5214f342ac119921963190962f5e93fda656b806c3c2",
+    "scripts/clean/test_mj_panel.py": "4c9143b37558b57e57fb4883bad6a00664b62718399fe8352f209bdf4b2bdfc8",
+    "scripts/decisions/mahjong_replay.py": "92437c3e89c8427b01e998dee02a37be0e6d1d81083d4dad377b36c644891c97",
+    "scripts/decisions/mj_adapters.py": "de4b38b71a37ba63012a5cac871b5c0a4d78a387ac2de5090536164c9a56c894",
+    "scripts/decisions/mj_replay.py": "7b5c593dc2d38d31870314ce341521c0faf42a613092c618624eb484b14ff82c",
+    "scripts/decisions/mj_shanten.py": "0691e31b1f99f3082f411fbf739b9f90f4fd3c2931b93d2c26fac642fcd67ab3",
+    "scripts/decisions/test_mj_replay.py": "377c2354b6ea52201f141f515c136176682b33fccd18cd8e9c6003a8e08155d3",
+    "scripts/ratings/mahjong_periods.py": "0fecf49456168d504f86f8d58b32f54674535b64ad6c41bf09d9f63802e1591c",
+    "scripts/ratings/mj_strength.py": "e21d8bdcab4ab8c278c20417093c1137a53da5f40eefafb6e4bd6c96ee6765a4",
+    "scripts/ratings/test_mj_strength.py": "86a9888aa5fd0410b5105aadd4fbac4ad2794fa0314bd5dc2cb3feba998d19ba",
+    "scripts/analysis/mahjong_event.py": "9d3ed4de33555b956a4e439720a922cc08c56045d193187d3fe120c1af033c09",
+    "scripts/workflow/mahjong_collect.py": "e335a0bf6a68a8af0751b2fae3957e88d2f7eefd0bf043b0e39954db69eb741f",
+    "scripts/workflow/mj_runtime.py": "6768c9d113c73aeaa66a29231dd90542a014a6c494f8432261938c5bfd583c66",
+    "scripts/workflow/requirements_mahjong.txt": "e14e1245074857d4736b9c9cd684a1bed32381c098ef032c6d75c9bdc50e6dc8",
+    "scripts/workflow/test_mahjong_pipeline.py": "a4c961b291d02c693d0db991137d9d0ea31aa8139a055096ae0aee4064699c36",
+    "scripts/workflow/verify_raw_manifest.py": "3ecd0e0349f50388d55077febe15cc5dfae2af1ef2e95b57c061106a2f3aeeeb"
+  },
+  "limits": [
+    "仅验收脚本和合成测试。未处理云端真实比赛记录，未估计研究结果，未提交或推送。真实牌谱损耗、性能、覆盖率和内存需求尚待试跑。",
+    "天凤仅有四人凤凰桌半庄。候选门槛、采样量及推断配置见运行说明。"
+  ],
+  "checks": [
+    "本机 Python 3.11.5，NumPy 1.24.3，SciPy 1.11.1，DuckDB 2.0.1，PyArrow 23.0.1，lxml 4.9.3，mahjong 2.3.0。合成测试共 30 项通过。",
+    "流式解析、四席与结算、双响、立直供托、负分和并列名次、异常排除、可观测经验及样本损耗。",
+    "合成赛程上最小二乘与整桌排名模型各分半 500 次，检查稀疏解、周重抽、三种模拟、玩家与配对固定效应 Logit 方向。",
+    "四年合成 SQLite 联测，完成多进程重放、截断校验、损失计算、断点重建、参数及哈希冲突拒绝和汇总表回读。联赛用合成 DuckDB 分别检查解析和重放。",
+    "另在原始 M.League 数据库上只读 DESCRIBE 三条 SQL，确认整数标志转布尔后均可绑定。"
+  ],
+  "summary": "麻将阶段一至三脚本通过 30 项本机合成测试。尚未在 Colab 试跑或估计真实样本。",
+  "exit_code": 0,
+  "decision": "ACCEPTED",
+  "logs": {
+    "run.log": "21010d91b3481be5859f47531c83e5ab8c9e968e26300a8d90ee10f654459355"
+  },
+  "outputs": {
+    "scripts/workflow/MAHJONG_COLAB.md": "2470235797d2a9eaa259833ced1fcbd6da602d0bbb8b8cd44cc27691571acc42"
+  },
+  "reviewed_on": "2026-12-14"
+}
