@@ -1,0 +1,39 @@
+{
+  "scope": "PAGE 2010 至 2021 年度分层 Bradley-Terry 竞争实力差距主模型（12 规格、80/20 时序留出与诊断图）",
+  "command": "Colab Cell 8: python -u -B scripts/ratings/page_annual_bt_main.py --checkpoint-dir /content/drive/MyDrive/Projects/GO_AI/runs/phase2_bt_main_20261213, followed by local plot: python -B scripts/ratings/plot_page_annual_bt.py",
+  "inputs": {
+    "data/processed/go_pro/page_game_master_2010_2021.csv": "11dc39b4452c2006fe06ef72637b8dff429a03267e05f4323aa50cde8f1a71f9",
+    "data/interim/go_pro/page_player_roster_2010_2021.csv": "e24c2e14b31af1265d1c1335607d6c16bf0099d5f52657330894c32097c6be9b",
+    "data/interim/go_pro/page_active_cohort_2013.csv": "a14dfe6cda922465bf60bfefa7d0476415e665fb98c7a0ad9e37f54c1b741a3b",
+    "quality_reports/specs/go_phase2_main_models.md": "25de1a742df186e2f6790a68d276ab0d1eea6313ed59768356f7f21fb1cf6790"
+  },
+  "sources": {
+    "scripts/ratings/page_annual_bt_main.py": "5d76b9c97f36a4c2d4fdafbb9407a1c06beb9f6bbdece6f73033f8aabf44a7ef",
+    "scripts/ratings/plot_page_annual_bt.py": "2f97eba2eb076acb3fa7963d31f811e16935c5450ca37de88e9748bf0ab7c296"
+  },
+  "outputs": {
+    "tables/page_annual_bt_estimates.csv": "0f55e633d4deb0f0c0b06b09019eb8fc40a69510431e55d6b4c7395e2d2dd227",
+    "tables/page_annual_bt_holdout.csv": "4f81716e26f22b2e6dd919d242d86cc44a9e8206d0f63b8da71accbd88e5e4a4",
+    "tables/page_annual_bt_contrasts.csv": "84b0cc96d5721c22f102ad1fdda0c8ba685fa87466e7c9fad37ccd569a567e01",
+    "Figures/checks/page_annual_bt_main.png": "b3d848f5abcb1f5e920eaf1bdead263c126cb25e6761136f8f1489e52c0d08e2"
+  },
+  "logs": {
+    "run.log": "8936de47cdc3de26d445de17f6d1437312931d020461e0049cd5e6deaf7044ce"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-14",
+  "checks": [
+    "Colab GPU 运行完成 12 规格 × 12 年（144 组）及 12 年 80/20 时序留出拟合，总耗时 4807.7s，exit_code=0，本地与 Drive 4 份产出及日志 SHA-256 完全一致。",
+    "全部 156 次 NUTS 采样均收敛且零发散：estimates 表 max_rhat=1.009591（0 行超过 1.01）、min_ess=487.50、总 divergences=0、核心列零缺失且无区间逆序；holdout 表 max_rhat=1.006195、总 divergences=0。",
+    "12 年 80/20 时序留出样本的 BT 模型 Brier 分数（0.2320 至 0.2466）与对数损失（0.6557 至 0.6864）每年均优于边际基线（约 0.250 和 0.693）。",
+    "主规格 main_k5 年度 D_t 从前期（2010 至 2015 年）均值 15.80 升至扩散期（2016 至 2018 年）18.04 与后期（2019 至 2021 年）22.52 百分点，Delta_D=+6.68（95% CrI [+5.22, +8.18]，prob_delta_lt_0=0.0000）。",
+    "全部 15 个主规格与稳健性口径（含共同棋手、2013 固定队列、2015 年龄经验标化、k>=3 与 k>=10、三种先验与 t 分布、剔除国际赛、分三国国内赛、连续赛事系列、仅联赛）Delta_D 均显著为正（+3.80 至 +7.65 百分点），且已目视复核诊断图 Figures/checks/page_annual_bt_main.png。"
+  ],
+  "limits": [
+    "80/20 时序留出校准斜率从 2010 至 2015 年均值约 1.13 降至 2019 至 2021 年均值约 0.70（2017 至 2021 年持续低于 0.82），同期留出 Brier 分数近似持平（前期约 0.238，后期约 0.239），需阶段三固定对手连胜率与季度追赶检验区分真正稳定扩大与年内漂移或赛程结构变化。",
+    "2013 至 2015 年对比 2010 至 2012 年的前期伪变化为 +1.82 百分点（95% CrI [-0.16, +3.86]），2020 至 2021 年跨国对局占比受疫情降至约 7.3% 至 9.3%，但仅看 2019 年（+6.38）及剔除国际赛（+7.32）依然显著上升。",
+    "144 份原始后验抽样 .npz 文件保留于 Google Drive 目录 My Drive/Projects/GO_AI/runs/phase2_bt_main_20261213/draws/，未进入 Git 仓库。"
+  ],
+  "decision": "ACCEPTED",
+  "summary": "主分析一年度分层 BT 模型 D_t 通过验收：144 组全收敛零发散，全 15 口径后期 D_t 均显著扩大（主规格 +6.68 百分点），留出校准斜率后期下降待阶段三核验。"
+}
