@@ -1,0 +1,61 @@
+{
+  "inputs": {
+    "quality_reports/plans/go_ai_shock_design.md": "70ac6243741c898f510e86fada6c44a7c93ff94ce88f75cc5c69fd76751d4025",
+    "data/processed/go_pro/page_game_master_2010_2021.csv": "11dc39b4452c2006fe06ef72637b8dff429a03267e05f4323aa50cde8f1a71f9",
+    "data/processed/go_pro/page_player_game_decisions_2010_2021.csv": "cfe90ac4bdc856dcf1bb4a8e5b21154fae2dc206656f8ff3a0ba3c5225defd40",
+    "data/processed/go_pro/page_elo_player_game_2010_2021.csv": "f7b0014c7896b9fd9bc9663a32e3992296efbde1997dd7d35209c7e488cd7c52",
+    "data/interim/go_pro/page_active_cohort_2013.csv": "a14dfe6cda922465bf60bfefa7d0476415e665fb98c7a0ad9e37f54c1b741a3b"
+  },
+  "scope": "本机检验 PAGE 同一对手的胜者一致率及 2013 固定队列逐季追赶。前置为阶段一逐局面板及既有逐局评级。核对共同配对、季度参照、组间胜负和损失单位。",
+  "command": "python -B scripts/analysis/page_phase3.py",
+  "sources": {
+    "scripts/analysis/page_phase3.py": "30fc7cb6dfe771ac3c98a98b9734992dfe3b0366c09118ee4e5d9ead6389f45a",
+    "scripts/analysis/page_phase3_catchup.py": "b98d0cce06bd6a94a59a29ad0fa2a21720e7926142eedb7c0fc31e99aa11386a",
+    "scripts/analysis/page_phase3_headtohead.py": "60905cae3bb0e7119f593c55fbfdf4e6898d0a0a3ebc024c1336b37d7382a105",
+    "scripts/analysis/page_phase3_repeat.py": "57fc490dc7c20579396a7de421d48546ca19ef483415bf0ff87d29d9d9e35922",
+    "scripts/analysis/plot_page_phase3.py": "4fa8caf9baef110e993d7d34c04bb03089056747cdd9b72cf9fd67c2bdbaf79a"
+  },
+  "protocol": "先核对黑白双方及有效手，后估计重复交手和季度回归。回读 12 张 CSV 和 3 张 PNG 后正式发布。固定 Elo 的 K 为 20。无按局留出模型预测，不重估年度 BT。",
+  "limits": [
+    "重复交手只覆盖频繁相遇者。PAGE 无法确认对阵是否赛前锁定。联赛常规轮次代理在主时段只剩两对，仅作描述。其他时段有两条无共同支持，一条配对方差非正，保留缺失区间。",
+    "缺失赛事轮次的 64 局单列一类。主季度模型对有记录的棋手季度等权。两组出赛率在事前已有差异，调整不能恢复退出者的表现。年龄交互采用 20 岁及以下、21 至 30、31 至 40 和 41 岁及以上。",
+    "同盘机制和替代口径属辅助分析，跨结果未做多重检验校正。时间变化不能识别 AI 采用的因果效应。",
+    "仅使用现有本机面板。年度 BT 只有按年汇总的留出结果，未完成同一批对局的留出预测校准。更换 Elo 的 K 并从 1950 年重算需要完整历史赛果，本批未运行。"
+  ],
+  "decision": "ACCEPTED",
+  "outputs": {
+    "Figures/checks/page_phase3_catchup.png": "162d392fd10f30c3c2574dca2f924b136047e105e0952ff10d802a275df183f1",
+    "Figures/checks/page_phase3_headtohead.png": "577fab1707798efb2c805a077d2c82971575f953330b6ce89e604efb27e0ca50",
+    "Figures/checks/page_phase3_repeat.png": "0d02e2c5065ac76e432b2d36a85ca8c68f54d099e506d1237a3a7218cbf57270",
+    "tables/page_phase3_catchup_contrasts.csv": "42cf6ac1cde5c2b87dfc3916e518a5fed43df1e2dd564d23df65243da27cf39d",
+    "tables/page_phase3_catchup_tests.csv": "92464fa6c7c9702bea1afdb1c7f27b2a00c476c3957905d62b700df8592c0fdb",
+    "tables/page_phase3_catchup.csv": "173e293193c394d01abb7d632056bf00f9ad94e9502eb995990db1a50a82680b",
+    "tables/page_phase3_headtohead_contrasts.csv": "50bec651e794e0e90224113ab6f89ac92900a3909f748c3beaaba7339a9d0b39",
+    "tables/page_phase3_headtohead_support.csv": "b20efec030b0991ea8c7acde8acddda2e44a8320c380431a17bac2d3c83b3df3",
+    "tables/page_phase3_headtohead.csv": "e1967549cf77c439f48799e0ce98be428b16b07b45fc91fd9e9f792c6e30a6b2",
+    "tables/page_phase3_levels.csv": "6d5492ce8114682c03f93c37ff51216bc67bc3ee27fea520fd6b9b5852c42d2c",
+    "tables/page_phase3_repeat_cells.csv": "8b8e3016b500728f4b1968dc84811de7c8321d7c7482a9fd43b97f15d0a86aeb",
+    "tables/page_phase3_repeat_loo.csv": "0c021e81521fbaff24d8163fd04a7140a118693b4aa7878d8bdc7bb056f393d8",
+    "tables/page_phase3_repeat_matches.csv": "59cf8b2321b9bf4a83434370dea69797b361305ad4e836badd8c60de0babd6c0",
+    "tables/page_phase3_repeat.csv": "3a82330116d881820b785ee4da68937f0c827d7ccabaa8fb77b56b9590c9e993",
+    "tables/page_phase3_selection.csv": "69b207353d7559ca2e649aa4cf1e60141be2a17141bb9003879e40f2a9dca902"
+  },
+  "summary": "围棋阶段三本机检验完成。98 对棋手的胜者一致率下降 1.54 个百分点，区间含零。固定队列的全局目损和直接交手胜率均未显示明确追赶。",
+  "exit_code": 0,
+  "reviewed_on": "2026-12-14",
+  "checks": [
+    "输入含 54,431 局和 108,862 条棋手对局。核对双方身份、执色、胜负、时间、六阶段有效手数及空值。使用已验收的目损符号，保留负值，未出赛时目损缺失。",
+    "在 2013 至 2015 和 2019 至 2021 年间，依次复现 313、113、98 和 60 对。主规格覆盖 78 人、118 个共同单元，分别有 462 和 491 个两局组合。重建单元及棋手对等权均值，胜者一致率由 56.60% 降至 55.06%，变化的 95% 区间为负 11.07 至正 8.00 个百分点。",
+    "核对 90 项比较、8,722 个主规格两局组合、9,633 条共同单元记录和 5,813 条逐人剔除记录。主比较逐人剔除估计从负 4.04 到正 0.49 个百分点。180 天以内估计为正 1.33 个百分点。",
+    "2013 年末 249 人的分组与既有名单完全一致。原最低 63 人和最高 62 人构成 4,000 个棋手季度，3,102 个有对局，中盘有 3,101 个。分别用 3 局、10 局、累计 50 局和提前一年基准重建 305、169、210 和 221 人队列。",
+    "逐季保留 2014Q1 至 2021Q4 共 32 季，单独以 2015Q4 为参照。核对 61 组模型和 122 个线性组合，验证同盘中盘减布局、出赛率和补充时段对比。补充对比为 2019 至 2021 年与 2014 至 2015 年估计系数的等权季均值之差。",
+    "全局目损差变化每手负 0.01242 目，按棋手聚类标准误 0.02929。考虑任一共同棋手与棋手及赛事双向相关时 CR0 标准误分别为 0.02974 和 0.02869。共同出赛与按 2013 年年龄、年末 Elo 及两年对局频率标准化后的描述变化分别为负 0.00136 和负 0.00716 目。",
+    "全局、布局、中盘和出赛率的事前联合检验 p 值依次为 0.1121、0.2317、0.2196、0.00543。独立虚拟变量回归核对这四项末季及补充比较系数、标准误和事前检验。分组内按整条棋手历史重抽 999 次，种子 20261214，按原样本聚类标准误缩放最大绝对偏差，每个主要结果单独作同时置信带。",
+    "直接交手共 794 局，原低分组胜 236 局。赛事轮次模型有效 752 局，配对模型有效 485 局，均有 31 个可识别的非参照季。两种调整的等权季度胜率变化为负 0.76 和负 2.26 个百分点。独立复算两个规格的系数与双向聚类标准误。",
+    "正式运行和 python -B scripts/analysis/page_phase3.py --check-only 均以 0 退出。复跑逐表核对 12 张 CSV，复核三幅中文图的刻度、区间、参照季与数据来源。"
+  ],
+  "logs": {
+    "run.log": "1894b53b890a2ee8b262971ef7724d08c4dafe620e85fb5c4a2f1abf0855a1af",
+    "replay.log": "3b5d96d69a76426be444ced085271817c7562806ddf2a84e25ec6a3850bf09a7"
+  }
+}

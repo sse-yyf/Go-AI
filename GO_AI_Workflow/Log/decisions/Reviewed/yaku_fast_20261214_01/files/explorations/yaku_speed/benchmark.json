@@ -1,0 +1,112 @@
+{
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.10.19",
+  "torch": "2.5.1",
+  "out_root": "explorations\\yaku_speed\\temp\\review_01",
+  "release_coverage_sha256": "a839050163823d785b54dc6aabf23447c9ab26b72d6ccf8c6225ef4841c7c16d",
+  "pyarrow": "23.0.1",
+  "numpy": "2.0.1",
+  "cuda": "11.8",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "mode": "pilot",
+  "batch_size": 128,
+  "chunk_games": 16,
+  "workers": 2,
+  "graphs": true,
+  "target_rounds": 26326450,
+  "target_games": 2465346,
+  "pilot_sha256": "de5a9ab787e82d21059de3b170d8164289d1e57e7108c377f1dc0932d3119f90",
+  "weights_sha256": "a2319d69648f6d60b3a7269934f1377dee6f35fecfe17a192f2640ee88a18de3",
+  "tests": {
+    "fp16": {
+      "precision": "fp16",
+      "fused_rmsnorm": true,
+      "errors": {
+        "probabilities": 1645600,
+        "metadata_columns_equal": 11,
+        "max_abs": 0.0010098367929458618,
+        "mean_abs": 5.127840333868005e-06,
+        "p999_abs": 0.000210687518119812,
+        "above_1e_4": 13482,
+        "max_limit": 0.003,
+        "mean_limit": 2e-05
+      },
+      "verified_restart": true,
+      "cold_pilot_seconds": 6.360073200019542,
+      "pilot_sha256": "11ea208c1d1ca145fed68545249c6cb5909b4587385aa145026786d56e909d37",
+      "warm_repeated_pilot": {
+        "seconds": 23.882481500011636,
+        "games": 1000,
+        "rows": 550392,
+        "rounds": 10606,
+        "rows_per_second": 23045.846387433896,
+        "games_per_second": 41.871695786700926,
+        "rounds_per_second": 444.09120551375,
+        "required_rounds_per_second": 304.7042824074074,
+        "projected_hours_by_round": 16.46711911198015,
+        "projected_hours_by_game": 16.355161176702136,
+        "ideal_parallel_workers_24h": 1,
+        "unique_games": 68,
+        "repeated_inputs": true,
+        "local_storage": true,
+        "bytes": 87784736
+      }
+    },
+    "fp32": {
+      "precision": "fp32",
+      "fused_rmsnorm": true,
+      "errors": {
+        "probabilities": 1645600,
+        "metadata_columns_equal": 11,
+        "max_abs": 2.115964889526367e-06,
+        "mean_abs": 1.0146791666548065e-08,
+        "p999_abs": 4.76837158203125e-07,
+        "above_1e_4": 0,
+        "max_limit": 0.0001,
+        "mean_limit": 1e-06
+      },
+      "verified_restart": true,
+      "cold_pilot_seconds": 4.838735099998303,
+      "pilot_sha256": "0cafb2779e0e0fb01a21e5d5aa25679d62c94d4aa23fd28acd8f871147a3ab0e",
+      "warm_repeated_pilot": {
+        "seconds": 64.4935409000027,
+        "games": 1000,
+        "rows": 550392,
+        "rounds": 10606,
+        "rows_per_second": 8534.063912747222,
+        "games_per_second": 15.505428699449158,
+        "rounds_per_second": 164.45057678635777,
+        "required_rounds_per_second": 304.7042824074074,
+        "projected_hours_by_round": 44.46869643563591,
+        "projected_hours_by_game": 44.166359189905016,
+        "ideal_parallel_workers_24h": 2,
+        "unique_games": 68,
+        "repeated_inputs": true,
+        "local_storage": true,
+        "bytes": 87774972
+      }
+    }
+  },
+  "original_pilot": {
+    "seconds": 26.617353899986483,
+    "games": 68,
+    "rows": 37400,
+    "rounds": 721,
+    "rows_per_second": 1405.0983482628974,
+    "games_per_second": 2.5547242695689043,
+    "rounds_per_second": 27.087591152340885,
+    "required_rounds_per_second": 304.7042824074074,
+    "projected_hours_by_round": 269.97242894910585,
+    "projected_hours_by_game": 268.05958728723886,
+    "ideal_parallel_workers_24h": 12
+  },
+  "encoder": {
+    "rows": 37400,
+    "events": 139641,
+    "exact": true,
+    "single_process_seconds": 0.8048816999944393,
+    "truncation_checks": 540,
+    "hidden_hand_swaps": 4
+  },
+  "job_wall_seconds": 136.66553550001117
+}

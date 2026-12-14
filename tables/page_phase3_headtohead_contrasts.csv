@@ -1,0 +1,3 @@
+spec,identifiable,effect_pp,se_pp,ci_low_pp,ci_high_pp,pre_quarters,pre_games,pre_low_wins,pre_low_losses,late_quarters,late_games,late_low_wins,late_low_losses
+series_round,True,-0.759486277919,5.96455212824,-12.7032958875,11.1843233317,8,273,83,190,12,216,67,149
+pair_fe,True,-2.25653553723,8.69677534801,-19.8200296071,15.3069585326,8,273,83,190,12,216,67,149

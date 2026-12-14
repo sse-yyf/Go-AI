@@ -1,0 +1,41 @@
+{
+  "scope": "核对天凤 V2.2 加速版 Colab 笔记本、原版试跑一致性及本机连续分片速度。",
+  "command": "$run=\"yaku_fast_20261214_01\"\n$dir=\"GO_AI_Workflow/Log/Incoming/$run\"\n$env:TMPDIR=(Resolve-Path 'explorations/yaku_speed/temp').Path\n$env:OMP_NUM_THREADS='1'\n$env:OPENBLAS_NUM_THREADS='1'\n$env:MKL_NUM_THREADS='1'\npython -B 'scripts/workflow/build_yaku_fast_notebook.py' --archive 'explorations/yaku_speed/temp/yaku_colab.zip' --runtime 'explorations/yaku_speed/temp/production_test_01' *> \"$dir/run.log\"\nif ($LASTEXITCODE -ne 0) {throw 'Notebook staging failed'}\n& \"$HOME/AppData/Local/anaconda3/envs/ai_study/python.exe\" -u -B 'explorations/yaku_speed/temp/production_test_01/colab/yaku_fast_job.py' --out 'explorations/yaku_speed/temp/review_01' --report 'explorations/yaku_speed/benchmark.json' --precision both --stress-parts 2 *>> \"$dir/run.log\"\n$rc=$LASTEXITCODE\nAdd-Content -LiteralPath \"$dir/run.log\" -Value \"exit_code=$rc\" -Encoding UTF8\nGet-Content -LiteralPath \"$dir/run.log\" -Tail 6\nexit $rc",
+  "inputs": {
+    "data/metadata/mahjong_yaku_v22_manifest.json": "6047cca553f68d8f3a82cb4238af6ea21a5016585f414c8261222415db2f8c00",
+    "data/metadata/raw_data_manifest.json": "b07abe0b45de3696783638e945ec67d55ca2eea47e3e53621206ea8264c9f9ae",
+    "explorations/yaku_speed/temp/yaku_colab.zip": "f19dca6ee09c765099fc1c3146c362ec82e01f6d56bb2a00fcf363ce09a3fc2e"
+  },
+  "sources": {
+    "scripts/decisions/yaku_fast_encoder.py": "10d7c6384b0a15b52f7f058b1f81d69ef5c051e3ea9448e34e459918b924a973",
+    "scripts/decisions/yaku_fast_engine.py": "da69aae5ead86519940d8309578d2396184981d031a70c2ff712445d981b001b",
+    "scripts/decisions/yaku_fast_model.py": "8a0bb18698cddb839111814465ed6b82725df72757395d72a96a141a34b54b2e",
+    "scripts/decisions/yaku_fast_norm.py": "ff9974c1c5dfe787d2d0e395fc86d9c46df5314602f4f7d031aa73f47e13ffcf",
+    "scripts/decisions/yaku_fast_run.py": "e35bba2ec9887a6a1d9b3831403736dbaec5f9a745690d749f7306804a36ed53",
+    "scripts/decisions/yaku_fast_job.py": "e113d9047d5632e0f36e681975bf38463b5a4b926a4ffc7e8cdabb624002710d",
+    "scripts/workflow/build_yaku_fast_notebook.py": "a2f8a7195bb17d8cee2dcadd094118fe4d9df75484c90622bd957ed1e917099e",
+    "scripts/workflow/verify_raw_manifest.py": "3ecd0e0349f50388d55077febe15cc5dfae2af1ef2e95b57c061106a2f3aeeeb"
+  },
+  "outputs": {
+    "notebooks/yaku_predict_fast.ipynb": "679eeb6a85ca346c79e287158e34c2d906c0cab591eb9720526c5720cb64f7f4",
+    "explorations/yaku_speed/benchmark.json": "b8c2978a8bc2e4b140da0e82785be039f432d30cc70926e7f727654a03f3e107"
+  },
+  "logs": {
+    "run.log": "d245ae53b5e20810b6dc783224a6efa7f2ec456f60568be5210d916fa00267d7"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-14",
+  "checks": [
+    "原始 yaku_colab.zip 的 SHA-256 与模型清单一致。核对了冻结权重、pilot.db、17 份年度库的预期哈希及笔记本内置脚本。6 个单元编号连续，代码编译和 nbformat 校验通过，实际执行了笔记本内的加速包。",
+    "同一 68 场 721 局的 37,400 行中，139,641 个事件、各座次事件前缀、手牌、座次、分数和局面特征与原版一致。首局通过 540 项截断检查和 4 项对手起手牌互换检查。",
+    "每种精度的 11 列元数据与原版逐行相同，比较了每种精度的 1,645,600 个概率。两份试跑结果的 SHA-256 回读、断点复用以及行数、列类型核对通过。",
+    "fp16 最大绝对误差 0.0010098368，平均 5.1278403e-06，达到或超过 0.0001 的概率值有 13,482 个。连续两片共 550,392 行耗时 23.882 秒，每秒 444.09 局。按 26,326,450 局折算 16.47 小时。",
+    "fp32 最大绝对误差 2.1159649e-06，平均 1.0146792e-08，达到或超过 0.0001 的概率值有 0 个。连续两片共 550,392 行耗时 64.494 秒，每秒 164.45 局。按 26,326,450 局折算 44.47 小时。"
+  ],
+  "limits": [
+    "本机 RTX 4070 Laptop 预热后重复使用 68 场试跑输入，计时包含 SQLite 取数、编码、推理、Parquet 压缩、本机复制和哈希回读。未计每年首次复制、执行中断及最终合并核对。没有运行真实年度库、Colab T4 或 Drive 分片写入。",
+    "混合精度单独评估，未达到原版最大绝对误差 0.0001 的要求。其试跑阈值为最大绝对误差 0.003、平均绝对误差 0.00002。年度任务需明确选定精度。"
+  ],
+  "decision": "ACCEPTED",
+  "summary": "天凤役种预测加速版通过本机 68 场复核。混合精度在 RTX 4070 Laptop 上重复试跑每秒约 444 局。严格 FP32 通过原误差标准。T4 全库耗时待测。"
+}

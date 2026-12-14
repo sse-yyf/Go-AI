@@ -1,0 +1,143 @@
+yaku_predict_fast.ipynb embeds 094e3eefb656b09f4f8833144b5393822036a03c49c1187571f4c95ffb9c1420, 6 cells, all code cells compiled
+Validated notebook and extracted both packages f19dca6ee09c765099fc1c3146c362ec82e01f6d56bb2a00fcf363ce09a3fc2e 094e3eefb656b09f4f8833144b5393822036a03c49c1187571f4c95ffb9c1420
+{'platform': 'Windows-10-10.0.26100-SP0', 'python': '3.10.19', 'torch': '2.5.1', 'out_root': 'explorations\\yaku_speed\\temp\\review_01', 'release_coverage_sha256': 'a839050163823d785b54dc6aabf23447c9ab26b72d6ccf8c6225ef4841c7c16d', 'pyarrow': '23.0.1', 'numpy': '2.0.1', 'cuda': '11.8', 'gpu': 'NVIDIA GeForce RTX 4070 Laptop GPU', 'mode': 'pilot', 'batch_size': 128, 'chunk_games': 16, 'workers': 2, 'graphs': True, 'target_rounds': 26326450, 'target_games': 2465346, 'pilot_sha256': 'de5a9ab787e82d21059de3b170d8164289d1e57e7108c377f1dc0932d3119f90', 'weights_sha256': 'a2319d69648f6d60b3a7269934f1377dee6f35fecfe17a192f2640ee88a18de3', 'tests': {}}
+Auditing fp16, 68 pilot games. Fused RMSNorm = True
+Running the unmodified V2.2 predictor for all pilot rows
+Original pilot, local SSD {'seconds': 26.617353899986483, 'games': 68, 'rows': 37400, 'rounds': 721, 'rows_per_second': 1405.0983482628974, 'games_per_second': 2.5547242695689043, 'rounds_per_second': 27.087591152340885, 'required_rounds_per_second': 304.7042824074074, 'projected_hours_by_round': 269.97242894910585, 'projected_hours_by_game': 268.05958728723886, 'ideal_parallel_workers_24h': 12}
+Exact encoder checks {'rows': 37400, 'events': 139641, 'exact': True, 'single_process_seconds': 0.8048816999944393, 'truncation_checks': 540, 'hidden_hand_swaps': 4}
+pilot.db fp16 shard 0/1 checking input SHA-256
+68 input matches
+0 verified, 1 to compute
+part_0000000.parquet 68 games 37400 rows native max error 0.0001493387336730656 SHA-256 verified
+{
+  "games": 68,
+  "rounds": 721,
+  "rows": 37400,
+  "bytes": 5962418,
+  "new_games": 68,
+  "new_rounds": 721,
+  "new_rows": 37400,
+  "new_bytes": 5962418,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp16",
+  "output_dir": "explorations\\yaku_speed\\temp\\review_01\\trials\\70ccc73de3e14621bd77f42d55a500a7\\fp16\\pilot",
+  "previous_parts": 0,
+  "new_parts": 1,
+  "input_games": 68,
+  "xml_errors": 0,
+  "native_max_abs_error": 0.0001493387336730656,
+  "native_tolerance": 0.003,
+  "seconds": 6.434246699995128,
+  "new_seconds": 6.360073200019542,
+  "games_per_second": 10.69170084391341,
+  "rows_per_second": 5880.435464152375
+}
+All pilot probability differences {'probabilities': 1645600, 'metadata_columns_equal': 11, 'max_abs': 0.0010098367929458618, 'mean_abs': 5.127840333868005e-06, 'p999_abs': 0.000210687518119812, 'above_1e_4': 13482, 'max_limit': 0.003, 'mean_limit': 2e-05}
+pilot.db fp16 shard 0/1 checking input SHA-256
+68 input matches
+1 verified, 0 to compute
+{
+  "games": 68,
+  "rounds": 721,
+  "rows": 37400,
+  "bytes": 5962418,
+  "new_games": 0,
+  "new_rounds": 0,
+  "new_rows": 0,
+  "new_bytes": 0,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp16",
+  "output_dir": "explorations\\yaku_speed\\temp\\review_01\\trials\\70ccc73de3e14621bd77f42d55a500a7\\fp16\\pilot",
+  "previous_parts": 1,
+  "new_parts": 0,
+  "input_games": 68,
+  "xml_errors": 0,
+  "native_max_abs_error": 0.0001493387336730656,
+  "native_tolerance": 0.003,
+  "seconds": 0.10756150001543574,
+  "new_seconds": 0.0,
+  "games_per_second": null,
+  "rows_per_second": null
+}
+repeat_0.parquet 432/500 input games 237714 rows
+repeat_0.parquet 500 games 275114 rows native max error 0.0001493387336730656 SHA-256 verified
+repeat_1.parquet 432/500 input games 237878 rows
+repeat_1.parquet 500 games 275278 rows native max error 0.00011984477233883961 SHA-256 verified
+Stress test on repeated pilot games only, local SSD {'seconds': 23.882481500011636, 'games': 1000, 'rows': 550392, 'rounds': 10606, 'rows_per_second': 23045.846387433896, 'games_per_second': 41.871695786700926, 'rounds_per_second': 444.09120551375, 'required_rounds_per_second': 304.7042824074074, 'projected_hours_by_round': 16.46711911198015, 'projected_hours_by_game': 16.355161176702136, 'ideal_parallel_workers_24h': 1, 'unique_games': 68, 'repeated_inputs': True, 'local_storage': True, 'bytes': 87784736}
+Auditing fp32, 68 pilot games. Fused RMSNorm = True
+pilot.db fp32 shard 0/1 checking input SHA-256
+68 input matches
+0 verified, 1 to compute
+part_0000000.parquet 68 games 37400 rows native max error 8.910541534346006e-07 SHA-256 verified
+{
+  "games": 68,
+  "rounds": 721,
+  "rows": 37400,
+  "bytes": 5961922,
+  "new_games": 68,
+  "new_rounds": 721,
+  "new_rows": 37400,
+  "new_bytes": 5961922,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp32",
+  "output_dir": "explorations\\yaku_speed\\temp\\review_01\\trials\\70ccc73de3e14621bd77f42d55a500a7\\fp32\\pilot",
+  "previous_parts": 0,
+  "new_parts": 1,
+  "input_games": 68,
+  "xml_errors": 0,
+  "native_max_abs_error": 8.910541534346006e-07,
+  "native_tolerance": 0.0001,
+  "seconds": 4.917129600013141,
+  "new_seconds": 4.838735099998303,
+  "games_per_second": 14.053259497512864,
+  "rows_per_second": 7729.292723632075
+}
+All pilot probability differences {'probabilities': 1645600, 'metadata_columns_equal': 11, 'max_abs': 2.115964889526367e-06, 'mean_abs': 1.0146791666548065e-08, 'p999_abs': 4.76837158203125e-07, 'above_1e_4': 0, 'max_limit': 0.0001, 'mean_limit': 1e-06}
+pilot.db fp32 shard 0/1 checking input SHA-256
+68 input matches
+1 verified, 0 to compute
+{
+  "games": 68,
+  "rounds": 721,
+  "rows": 37400,
+  "bytes": 5961922,
+  "new_games": 0,
+  "new_rounds": 0,
+  "new_rows": 0,
+  "new_bytes": 0,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp32",
+  "output_dir": "explorations\\yaku_speed\\temp\\review_01\\trials\\70ccc73de3e14621bd77f42d55a500a7\\fp32\\pilot",
+  "previous_parts": 1,
+  "new_parts": 0,
+  "input_games": 68,
+  "xml_errors": 0,
+  "native_max_abs_error": 8.910541534346006e-07,
+  "native_tolerance": 0.0001,
+  "seconds": 0.11096859999815933,
+  "new_seconds": 0.0,
+  "games_per_second": null,
+  "rows_per_second": null
+}
+repeat_0.parquet 176/500 input games 97953 rows
+repeat_0.parquet 352/500 input games 193604 rows
+repeat_0.parquet 500 games 275114 rows native max error 8.910541534346006e-07 SHA-256 verified
+repeat_1.parquet 160/500 input games 88278 rows
+repeat_1.parquet 320/500 input games 176000 rows
+repeat_1.parquet 480/500 input games 264211 rows
+repeat_1.parquet 500 games 275278 rows native max error 6.35070800836246e-07 SHA-256 verified
+Stress test on repeated pilot games only, local SSD {'seconds': 64.4935409000027, 'games': 1000, 'rows': 550392, 'rounds': 10606, 'rows_per_second': 8534.063912747222, 'games_per_second': 15.505428699449158, 'rounds_per_second': 164.45057678635777, 'required_rounds_per_second': 304.7042824074074, 'projected_hours_by_round': 44.46869643563591, 'projected_hours_by_game': 44.166359189905016, 'ideal_parallel_workers_24h': 2, 'unique_games': 68, 'repeated_inputs': True, 'local_storage': True, 'bytes': 87774972}
+Verified report explorations\yaku_speed\benchmark.json
+exit_code=0
