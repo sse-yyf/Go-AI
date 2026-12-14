@@ -2,7 +2,7 @@
   "platform": "Windows-10-10.0.26100-SP0",
   "python": "3.10.19",
   "torch": "2.5.1",
-  "out_root": "explorations\\yaku_speed\\temp\\review_01",
+  "out_root": "explorations\\yaku_speed\\temp\\review_02",
   "release_coverage_sha256": "a839050163823d785b54dc6aabf23447c9ab26b72d6ccf8c6225ef4841c7c16d",
   "pyarrow": "23.0.1",
   "numpy": "2.0.1",
@@ -32,24 +32,24 @@
         "mean_limit": 2e-05
       },
       "verified_restart": true,
-      "cold_pilot_seconds": 6.360073200019542,
+      "cold_pilot_seconds": 5.486658299982082,
       "pilot_sha256": "11ea208c1d1ca145fed68545249c6cb5909b4587385aa145026786d56e909d37",
       "warm_repeated_pilot": {
-        "seconds": 23.882481500011636,
-        "games": 1000,
-        "rows": 550392,
-        "rounds": 10606,
-        "rows_per_second": 23045.846387433896,
-        "games_per_second": 41.871695786700926,
-        "rounds_per_second": 444.09120551375,
+        "seconds": 12.22549589999835,
+        "games": 500,
+        "rows": 275114,
+        "rounds": 5303,
+        "rows_per_second": 22503.299845696823,
+        "games_per_second": 40.89813649195756,
+        "rounds_per_second": 433.76563563370183,
         "required_rounds_per_second": 304.7042824074074,
-        "projected_hours_by_round": 16.46711911198015,
-        "projected_hours_by_game": 16.355161176702136,
+        "projected_hours_by_round": 16.859110489686735,
+        "projected_hours_by_game": 16.74448745282074,
         "ideal_parallel_workers_24h": 1,
         "unique_games": 68,
         "repeated_inputs": true,
         "local_storage": true,
-        "bytes": 87784736
+        "bytes": 43872219
       }
     },
     "fp32": {
@@ -66,47 +66,47 @@
         "mean_limit": 1e-06
       },
       "verified_restart": true,
-      "cold_pilot_seconds": 4.838735099998303,
+      "cold_pilot_seconds": 4.8488770999829285,
       "pilot_sha256": "0cafb2779e0e0fb01a21e5d5aa25679d62c94d4aa23fd28acd8f871147a3ab0e",
       "warm_repeated_pilot": {
-        "seconds": 64.4935409000027,
-        "games": 1000,
-        "rows": 550392,
-        "rounds": 10606,
-        "rows_per_second": 8534.063912747222,
-        "games_per_second": 15.505428699449158,
-        "rounds_per_second": 164.45057678635777,
+        "seconds": 30.828546900011133,
+        "games": 500,
+        "rows": 275114,
+        "rounds": 5303,
+        "rows_per_second": 8924.001539621728,
+        "games_per_second": 16.218733942332502,
+        "rounds_per_second": 172.01589219237852,
         "required_rounds_per_second": 304.7042824074074,
-        "projected_hours_by_round": 44.46869643563591,
-        "projected_hours_by_game": 44.166359189905016,
+        "projected_hours_by_round": 42.512948568724106,
+        "projected_hours_by_game": 42.223908214308246,
         "ideal_parallel_workers_24h": 2,
         "unique_games": 68,
         "repeated_inputs": true,
         "local_storage": true,
-        "bytes": 87774972
+        "bytes": 43867146
       }
     }
   },
   "original_pilot": {
-    "seconds": 26.617353899986483,
+    "seconds": 27.08713759999955,
     "games": 68,
     "rows": 37400,
     "rounds": 721,
-    "rows_per_second": 1405.0983482628974,
-    "games_per_second": 2.5547242695689043,
-    "rounds_per_second": 27.087591152340885,
+    "rows_per_second": 1380.7291324868752,
+    "games_per_second": 2.510416604521591,
+    "rounds_per_second": 26.617799586177462,
     "required_rounds_per_second": 304.7042824074074,
-    "projected_hours_by_round": 269.97242894910585,
-    "projected_hours_by_game": 268.05958728723886,
+    "projected_hours_by_round": 274.73731455906466,
+    "projected_hours_by_game": 272.79071214709353,
     "ideal_parallel_workers_24h": 12
   },
   "encoder": {
     "rows": 37400,
     "events": 139641,
     "exact": true,
-    "single_process_seconds": 0.8048816999944393,
+    "single_process_seconds": 0.8392537999898195,
     "truncation_checks": 540,
     "hidden_hand_swaps": 4
   },
-  "job_wall_seconds": 136.66553550001117
+  "job_wall_seconds": 90.81929119999404
 }

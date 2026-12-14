@@ -1,0 +1,46 @@
+{
+  "scope": "修复天凤坏谱重放隔离与年末局数核账，重新构建加速版 Colab 笔记本并复核 68 场试跑一致性。",
+  "previous_receipt": "quality_reports/checks/yaku_fast_20261214_01.json",
+  "command": "$run='yaku_fast_20261214_02'\n$dir=\"GO_AI_Workflow/Log/Incoming/$run\"\n$env:TMPDIR=(Resolve-Path 'explorations/yaku_speed/temp').Path\n$env:OMP_NUM_THREADS='1'\n$env:OPENBLAS_NUM_THREADS='1'\n$env:MKL_NUM_THREADS='1'\npython -B 'scripts/workflow/build_yaku_fast_notebook.py' --archive 'explorations/yaku_speed/temp/yaku_colab.zip' --runtime 'explorations/yaku_speed/temp/production_test_02' *> \"$dir/run.log\"\n& \"$HOME/AppData/Local/anaconda3/envs/ai_study/python.exe\" -u -B 'explorations/yaku_speed/temp/production_test_02/colab/yaku_fast_job.py' --out 'explorations/yaku_speed/temp/review_02' --report 'explorations/yaku_speed/benchmark.json' --precision both --stress-parts 1 *>> \"$dir/run.log\"",
+  "inputs": {
+    "data/metadata/mahjong_yaku_v22_manifest.json": "6047cca553f68d8f3a82cb4238af6ea21a5016585f414c8261222415db2f8c00",
+    "data/metadata/raw_data_manifest.json": "b07abe0b45de3696783638e945ec67d55ca2eea47e3e53621206ea8264c9f9ae",
+    "explorations/yaku_speed/temp/yaku_colab.zip": "f19dca6ee09c765099fc1c3146c362ec82e01f6d56bb2a00fcf363ce09a3fc2e"
+  },
+  "sources": {
+    "scripts/decisions/yaku_fast_encoder.py": "10d7c6384b0a15b52f7f058b1f81d69ef5c051e3ea9448e34e459918b924a973",
+    "scripts/decisions/yaku_fast_engine.py": "da69aae5ead86519940d8309578d2396184981d031a70c2ff712445d981b001b",
+    "scripts/decisions/yaku_fast_model.py": "8a0bb18698cddb839111814465ed6b82725df72757395d72a96a141a34b54b2e",
+    "scripts/decisions/yaku_fast_norm.py": "ff9974c1c5dfe787d2d0e395fc86d9c46df5314602f4f7d031aa73f47e13ffcf",
+    "scripts/decisions/yaku_fast_run.py": "e82e2c4b3dbc0d6310be7a212479b42c094f7068d94ec86df72a18c0e754d87a",
+    "scripts/decisions/yaku_fast_job.py": "e113d9047d5632e0f36e681975bf38463b5a4b926a4ffc7e8cdabb624002710d",
+    "scripts/workflow/build_yaku_fast_notebook.py": "a2f8a7195bb17d8cee2dcadd094118fe4d9df75484c90622bd957ed1e917099e",
+    "scripts/workflow/verify_raw_manifest.py": "3ecd0e0349f50388d55077febe15cc5dfae2af1ef2e95b57c061106a2f3aeeeb"
+  },
+  "outputs": {
+    "notebooks/yaku_predict_fast.ipynb": "f6a05c9adc2cdcf25df94d72eda57ecf421cd65444e3748eaa4b6d3e44d1b25f",
+    "explorations/yaku_speed/benchmark.json": "127bf0756fea74d28c35cc859273c7d9c6be691c05bd002bdae451885b0463e3"
+  },
+  "logs": {
+    "run.log": "0a255ca43ce7d9be1aa8610589b9f161d629da77b582f61056e1681992dc4f08"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-14",
+  "checks": [
+    "在真实 2010.db 坏谱 2010022802gm-00a9-0000-7e62f873 上完成 4 项回归验证：年度模式下确认原版编码器同样报 ReplayError 后仅跳过该 1 场（6 局）并保留邻近 2 场；试跑模式仍立即报错；若伪造加速版失败而原版通过则不吞错；_coverage 按有效场局加 replay_errors 精确对账 70,549 场与 759,046 局。",
+    "重建 notebooks/yaku_predict_fast.ipynb（内嵌包 SHA-256 8bc30dc3...，6 单元均已编译与 nbformat 校验）并通过完整 68 场（721 局、37,400 行、540 项截断与 4 项互换）一致性核对。",
+    "fp16 最大绝对误差 0.0010098，平均 5.1278e-06，13,482 个概率达到或超过 0.0001；本机 RTX 4070 Laptop 重复 500 场耗时 12.225s（433.8 局/秒）。",
+    "fp32 最大绝对误差 2.1160e-06，平均 1.0147e-08，0 个概率达到或超过 0.0001；本机重复 500 场耗时 30.829s（172.0 局/秒）。"
+  ],
+  "limits": [
+    "回归测试针对 2010.db 真实坏谱单独运行，完整 17 年（2010 至 2025 年）其余年度库尚未在云端全量扫完，待 Colab L4 重新执行。",
+    "因修改 yaku_fast_run.py 导致分片指纹 code_sha256 更新，需清理此前 L4 旧版约 5 分钟的 fp16 分片后重跑。"
+  ],
+  "decision": "ACCEPTED",
+  "summary": "修复天凤坏谱跨编码器隔离与年末局数核账，重建笔记本并通过 2010 坏谱回归及 68 场双精度试跑复核。",
+  "run_id": "yaku_fast_20261214_02",
+  "stage": "decisions",
+  "archive": "GO_AI_Workflow/Log/decisions/Reviewed/yaku_fast_20261214_02",
+  "review_sha256": "c5aa03c235ed9d5a3ba0c50d3d9ae813658f3b689baa74a0b4a5c333b94dbbbf",
+  "archive_verified": true
+}

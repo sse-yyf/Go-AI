@@ -38,24 +38,50 @@ def encoder_pool(workers):
     return ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn"))
 
 
+def _original_rejects(blob):
+    """Verify whether the unmodified V2.2 encoder also rejects this game."""
+    tree = ET.fromstring(gzip.decompress(blob))
+    n_rounds = sum(1 for node in tree if node.tag == "INIT")
+    dummy = np.zeros(44, dtype=np.uint8)
+    try:
+        replay = list(original.rounds(blob))
+        if not replay:
+            return True, n_rounds, "ValueError: No rounds"
+        for _, events in replay:
+            for seat in range(4):
+                api.encode_kyoku_viewpoint(events, seat, dummy)
+    except Exception as err:
+        return True, n_rounds, f"{type(err).__name__}: {err}"
+    return False, n_rounds, ""
+
+
 def _encode(games, pilot):
     try:
-        return encoder.encode(games), []
-    except ET.ParseError:
+        return encoder.encode(games), [], []
+    except (ET.ParseError, ValueError):
         if pilot:
             raise
-        # Match the release's exception policy. Never lose a whole batch to one bad XML.
-        good, bad = [], []
+        # Match the release's exception policy and verify any corrupt replay with the original encoder.
+        good, xml_bad, replay_bad = [], [], []
         for log_id, blob in games:
             try:
                 ET.fromstring(gzip.decompress(blob))
             except ET.ParseError:
-                bad.append(log_id)
+                xml_bad.append(log_id)
+                continue
+            try:
+                encoder.encode([(log_id, blob)])
+            except ValueError as fast_err:
+                orig_failed, n_rounds, orig_err = _original_rejects(blob)
+                if not orig_failed:
+                    raise fast_err
+                replay_bad.append(dict(log_id=log_id, rounds=n_rounds, error=str(fast_err),
+                                       original_error=orig_err))
             else:
                 good.append((log_id, blob))
-        if not bad:
+        if not xml_bad and not replay_bad:
             raise
-        return encoder.encode(good) if good else None, bad
+        return encoder.encode(good) if good else None, xml_bad, replay_bad
 
 
 def _chunks(db, plans, chunk_games, pilot, workers, pool):
@@ -109,20 +135,25 @@ def _check_file(path, rows):
 
 def _write_part(engine, local, items, chunks, chunk_games, pilot):
     rows = hands = 0
-    skipped = []
+    skipped, replay_skipped = [], []
     native_error = pending = None
     progress = perf_counter()
     with pq.ParquetWriter(local, SCHEMA, compression="zstd", use_byte_stream_split=PROBS,
                           use_dictionary=["log_id", "player_name", "meld_tiles"]) as writer, \
             ThreadPoolExecutor(max_workers=1) as output:
         for start in range(0, len(items), chunk_games):
-            group, games, (encoded, bad) = next(chunks)
+            group, games, (encoded, bad_xml, bad_replay) = next(chunks)
             if group != items[start:start + chunk_games]:
                 raise ValueError("Input order changed")
-            skipped.extend(bad)
+            skipped.extend(bad_xml)
+            replay_skipped.extend(bad_replay)
+            for bad_item in bad_replay:
+                print("Skipped corrupt replay", bad_item["log_id"], f"({bad_item['rounds']} rounds):",
+                      bad_item["original_error"], flush=True)
             if encoded is None:
                 continue
-            expected = [item for item in group if item[0] not in bad]
+            bad_ids = set(bad_xml) | {item["log_id"] for item in bad_replay}
+            expected = [item for item in group if item[0] not in bad_ids]
             fields = encoded["fields"]
             nrounds = [int(n) for n in encoded["nrounds"]]
             counts = [(key, sum(1 for _ in values)) for key, values in groupby(fields[0])]
@@ -146,7 +177,8 @@ def _write_part(engine, local, items, chunks, chunk_games, pilot):
         if pending is not None:
             pending.result()
     _check_file(local, rows)
-    return dict(games=len(items) - len(skipped), rounds=hands, rows=rows, xml_errors=skipped,
+    return dict(games=len(items) - len(skipped) - len(replay_skipped), rounds=hands, rows=rows,
+                xml_errors=skipped, replay_errors=replay_skipped,
                 native_max_abs_error=native_error, bytes=local.stat().st_size)
 
 
@@ -214,9 +246,18 @@ def _resume(part, identity, items):
     if done["identity"] != identity:
         raise ValueError(f"Different source, model, code or inference settings for {marker}")
     bad = done["xml_errors"]
+    replay_bad = done.get("replay_errors", [])
+    if not isinstance(replay_bad, list) or any(
+            not isinstance(item, dict) or not isinstance(item.get("log_id"), str)
+            or not isinstance(item.get("rounds"), int) or isinstance(item.get("rounds"), bool)
+            or item["rounds"] < 0 for item in replay_bad):
+        raise ValueError(f"Invalid replay_errors format in {marker}")
+    replay_ids = [item["log_id"] for item in replay_bad]
     keys = {item[0] for item in items}
     error = done["native_max_abs_error"]
-    if (len(set(bad)) != len(bad) or not set(bad) <= keys or done["games"] + len(bad) != len(items)
+    if (len(set(bad)) != len(bad) or len(set(replay_ids)) != len(replay_ids)
+            or set(bad) & set(replay_ids) or not (set(bad) | set(replay_ids)) <= keys
+            or done["games"] + len(bad) + len(replay_bad) != len(items)
             or done["rounds"] < done["games"] or done["rows"] < 4 * done["rounds"]
             or (done["games"] and not (error is not None and 0 <= error < TOLERANCE[identity["precision"]]))):
         raise ValueError(f"Invalid counts or native check in {marker}")
@@ -227,14 +268,16 @@ def _resume(part, identity, items):
     return done
 
 
-def _coverage(source, pilot, totals):
+def _coverage(source, pilot, totals, replay_error_games=0, replay_error_rounds=0):
     if pilot:
+        if replay_error_games or replay_error_rounds:
+            raise ValueError("Unexpected replay error in pilot")
         expected = (68, 721, 37400)
     else:
         with (original.HERE / "annual_coverage.csv").open(encoding="utf-8-sig") as file:
             record = next(r for r in csv.DictReader(file) if r["year"] == source.stem)
         expected = (int(record["games"]), int(float(record["rounds"])))
-    actual = (totals["games"], totals["rounds"], totals["rows"])
+    actual = (totals["games"] + replay_error_games, totals["rounds"] + replay_error_rounds, totals["rows"])
     if actual[:len(expected)] != expected:
         raise ValueError(f"Coverage mismatch {actual} vs {expected}")
 
@@ -285,14 +328,21 @@ def run(engine, source: Path, out: Path, limit_blocks=1, workers=2, chunk_games=
     covered = sum(r["identity"]["input_count"] for r in all_done)
     totals = {k: sum(r[k] for r in all_done) for k in COUNTS}
     added = {"new_" + k: sum(r[k] for r in new) for k in COUNTS}
+    xml_error_games = sum(len(r["xml_errors"]) for r in all_done)
+    replay_error_entries = [item for r in all_done for item in r.get("replay_errors", [])]
+    replay_error_games = len(replay_error_entries)
+    replay_error_rounds = sum(item["rounds"] for item in replay_error_entries)
     complete = covered == len(records)
     if complete:
-        _coverage(source, pilot, totals)
+        _coverage(source, pilot, totals, replay_error_games, replay_error_rounds)
     errors = [r["native_max_abs_error"] for r in all_done if r["native_max_abs_error"] is not None]
     report = dict(**totals, **added, complete=complete, shard_complete=covered == assigned,
                   shard=shard, shards=shards, precision=engine.precision, output_dir=str(target),
                   previous_parts=len(verified), new_parts=len(new), input_games=len(records),
-                  xml_errors=covered - totals["games"], native_max_abs_error=max(errors, default=None),
+                  xml_errors=xml_error_games, replay_errors=replay_error_games,
+                  replay_error_rounds=replay_error_rounds,
+                  replay_error_ids=[item["log_id"] for item in replay_error_entries],
+                  native_max_abs_error=max(errors, default=None),
                   native_tolerance=TOLERANCE[engine.precision], seconds=perf_counter() - started,
                   new_seconds=elapsed, games_per_second=added["new_games"] / elapsed if elapsed else None,
                   rows_per_second=added["new_rows"] / elapsed if elapsed else None)

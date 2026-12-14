@@ -2,7 +2,7 @@
 
 ## 最近一次复核
 
-<!-- latest-review --> 2026-12-14 · ACCEPTED · 天凤役种预测加速版通过本机 68 场复核。混合精度在 RTX 4070 Laptop 上重复试跑每秒约 444 局。严格 FP32 通过原误差标准。T4 全库耗时待测。 [验收凭据](../quality_reports/checks/yaku_fast_20261214_01.json)
+<!-- latest-review --> 2026-12-14 · ACCEPTED · 修复天凤坏谱跨编码器隔离与年末局数核账，重建笔记本并通过 2010 坏谱回归及 68 场双精度试跑复核。 [验收凭据](../quality_reports/checks/yaku_fast_20261214_02.json)
 
 ## 当前进度与边界
 
@@ -13,12 +13,11 @@
 - 年度 Elo 分析与两张季度 Elo 单项图已按要求清理。保留逐局数据、季度分析及目损绘图依赖。[云端迁移凭据](../quality_reports/checks/cloud_migration_20261213.json)
 - 麻将使用 M.League 和天凤。已核对[赛程与账号覆盖](../explorations/mahjong_sample_frame/frame.json)，天凤派生表仅覆盖四人凤凰桌半庄。[赛程凭据](../quality_reports/checks/mj_frame_20261213_01.json)
 - 半庄建表、分半与追赶估计、无 AI 重放已完成[本机合成测试](../quality_reports/checks/mj_pipeline_smoke_20261214_01.json)。待按[Colab 运行说明](../scripts/workflow/MAHJONG_COLAB.md)试跑并核对真实样本损耗。样本门槛和 AI 事件仍为候选设定。
-- [天凤役种预测加速版](../notebooks/yaku_predict_fast.ipynb)在本机 RTX 4070 Laptop 上将 68 场样本重复跑至 1,000 场。按[实测速度](../explorations/yaku_speed/benchmark.json)推算，全库用 FP16 混合精度约需 16.5 小时，用 FP32 约需 44.5 小时。FP32 符合原版误差标准，FP16 有 0.82% 的概率值绝对误差达到或超过 0.0001。两种精度分开存储，正式用哪种仍待定。
-- 24 小时目标尚待云端验证。下一步用 Colab T4 试跑 2025 年 1,500 场真实半庄，计入 Drive 写入与回读，检查能否持续达到每秒 305 局。
+- [天凤役种预测加速版](../notebooks/yaku_predict_fast.ipynb)已完成云端测速并确定使用 **FP16** 跑全库（0.82% 概率差 `>= 1e-4`，最大误差 `< 0.003`）：Colab T4 在 2025 年 1,500 场达 259.9 局/秒，Colab L4 在 2009 年全量（7,186 场）达 503.9 局/秒（单卡折算约 14.5 小时）。已修复天凤 2010 年坏谱隔离与年末核账并通过回归复核（[新凭据](../quality_reports/checks/yaku_fast_20261214_02.json)），待在 Colab L4 跑完 2009 至 2025 年全量。
 
 ## 研究决定与独立方案
 
-- [围棋实证设计](../quality_reports/plans/go_ai_shock_design.md)采用年度分层 Bradley-Terry 模型与分样本目损协方差，重复交手作核验，保留逐季追赶分析。
+- [围棋实证设计](../quality_reports/plans/go_ai_shock_design.md)涵盖决策质量、知识传播、受益差异、分布分解、新人学习和竞争结果。可先用本机面板分解改善与人员构成，逐手机制检验需在 Colab 核实实战坐标和候选着估值。[上一版](Archive/design_20261214/quality_reports/plans/go_ai_shock_design.md)
 - [麻将实证设计](../quality_reports/plans/mahjong_ai_shock_design.md)初稿涵盖竞争实力、原有玩家追赶、决策质量、分项技能、知识传播和入桌后的学习。
 
 AI 因果识别仍需训练权限和分配资料。[研究记忆](../PROJECT_MEMORY.md)
