@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "drive_path": "My Drive/Projects/GO_AI/models/mahjong_yaku_v22",
+  "source_origin": "C:\\Users\\42142\\Documents\\ChatGPT\\Mahjong Luck and Learning\\colab",
+  "migrated_at": "2026-12-14T00:05:58Z",
+  "verified_internal_sha256": {
+    "yaku_colab.zip::yaku_predictor/weights/best_ema.pt": "a2319d69648f6d60b3a7269934f1377dee6f35fecfe17a192f2640ee88a18de3",
+    "yaku_colab.zip::colab/inputs/pilot.db": "de5a9ab787e82d21059de3b170d8164289d1e57e7108c377f1dc0932d3119f90"
+  },
+  "file_count": 7,
+  "total_bytes": 19428136,
+  "files": {
+    "yaku_colab.zip": {
+      "size_bytes": 18840589,
+      "sha256": "f19dca6ee09c765099fc1c3146c362ec82e01f6d56bb2a00fcf363ce09a3fc2e",
+      "drive_file_id": "1BDz6YmiAEyJFFVMguHS4QWG5jQb4LqMW",
+      "drive_parent_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T"
+    },
+    "yaku_colab.ipynb": {
+      "size_bytes": 6230,
+      "sha256": "bb6a9c703693b317870ea1bcd3013f2acb07484d6296d6c775cc2fd5ccb9da6f",
+      "drive_file_id": "1qE0A7JJF37xljIboh_DIG-hWa0iktCnO",
+      "drive_parent_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T"
+    },
+    "预测计划.txt": {
+      "size_bytes": 2941,
+      "sha256": "7f208818a43cd2f484d540759b2130e253cb2d95a3f12ebfda7e33601e2d5f78",
+      "drive_file_id": "12MkXZ97wArPVrFizgU85uus9d-fJlTGb",
+      "drive_parent_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T"
+    },
+    "run_predictions.py": {
+      "size_bytes": 7935,
+      "sha256": "a46a2e4992880355bcd4bd4e90ac9655e11c167204ea759596131b1d62d5d871",
+      "drive_file_id": "1721IBXqB6gE1HPVWRFqmeDX8pt5PwWXW",
+      "drive_parent_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T"
+    },
+    "prepare_inputs.py": {
+      "size_bytes": 3612,
+      "sha256": "4696d661efdd029f3597f499f47a588aba22fe4525287bc18da56bf051ef2a2b",
+      "drive_file_id": "1ZHOpdN5L85bm4iz6Ems0wo4SHaWixp_J",
+      "drive_parent_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T"
+    },
+    "annual_coverage.csv": {
+      "size_bytes": 1581,
+      "sha256": "a839050163823d785b54dc6aabf23447c9ab26b72d6ccf8c6225ef4841c7c16d",
+      "drive_file_id": "1d4i8PxnohcHJL6FcRunOUxlwlP96euX_",
+      "drive_parent_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T"
+    },
+    "inputs/pilot.db": {
+      "size_bytes": 565248,
+      "sha256": "de5a9ab787e82d21059de3b170d8164289d1e57e7108c377f1dc0932d3119f90",
+      "drive_file_id": "1V8g2TYiIhc5qx1CyOJiTw2Tq9_veBmcv",
+      "drive_parent_id": "1bkP53yRwf_XLPU4wx4PH00P4YzHkiFGV"
+    }
+  },
+  "drive_folder_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T",
+  "cloud_verified": true
+}
