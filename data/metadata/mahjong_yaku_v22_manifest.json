@@ -54,5 +54,8 @@
     }
   },
   "drive_folder_id": "1_9Cg0buXY90-38TJ0PnCyWQhHarXQM6T",
-  "cloud_verified": true
+  "cloud_verified": true,
+  "colab_notebook_repo_path": "notebooks/yaku_predict.ipynb",
+  "colab_notebook_file_id": "1GqiA_0DN_bSESB-oeIEcsd49aSiIq1Ho",
+  "colab_notebook_url": "https://colab.research.google.com/drive/1GqiA_0DN_bSESB-oeIEcsd49aSiIq1Ho"
 }
