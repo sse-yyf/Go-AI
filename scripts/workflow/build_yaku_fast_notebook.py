@@ -133,28 +133,82 @@ def build(archive_path=None, runtime=None):
     '''.replace("__SHA__", sha).replace("__CODE__", code), folded=True)
 
     cell("执行、核对误差并估算全库耗时", r"""
-    command = [sys.executable, "-u", "-B", str(WORK / "colab/yaku_fast_job.py"),
-               "--out", str(OUTPUT), "--report", str(REPORT), "--mode", MODE,
-               "--raw", str(RAW), "--precision", PRECISION, "--batch-size", str(BATCH_SIZE),
-               "--workers", str(WORKERS), "--chunk-games", str(CHUNK_GAMES),
-               "--shards", str(SHARDS), "--shard", str(SHARD), "--blocks", str(NEW_BLOCKS),
-               "--stress-parts", "1" if MODE == "pilot" else "0", "--years", *map(str, YEARS)]
-    if not CUDA_GRAPHS:
-        command.append("--no-graphs")
-    log(*command)
+    from collections import deque
+    import time
+
+    MAX_DRIVE_RETRIES = 10
+    TRANSIENT_ERRORS = (
+        "FileNotFoundError",
+        "OSError",
+        "IOError",
+        "Transport endpoint",
+        "Input/output error",
+        "TimeoutError",
+        "Stale file handle",
+    )
     env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", PYTHONUNBUFFERED="1", TMPDIR="/content")
     env.pop("YAKU_BUNDLE", None)
-    with subprocess.Popen(command, cwd=WORK, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                          text=True, bufsize=1, env=env) as process:
-        with LOG.open("a", encoding="utf-8", buffering=1) as stream:
+
+    def safe_write_log(text):
+        try:
+            with LOG.open("a", encoding="utf-8", buffering=1) as stream:
+                stream.write(text)
+        except OSError:
+            pass
+
+    remaining_years = list(YEARS)
+    active_year = None
+    for attempt in range(1, MAX_DRIVE_RETRIES + 2):
+        command = [sys.executable, "-u", "-B", str(WORK / "colab/yaku_fast_job.py"),
+                   "--out", str(OUTPUT), "--report", str(REPORT), "--mode", MODE,
+                   "--raw", str(RAW), "--precision", PRECISION, "--batch-size", str(BATCH_SIZE),
+                   "--workers", str(WORKERS), "--chunk-games", str(CHUNK_GAMES),
+                   "--shards", str(SHARDS), "--shard", str(SHARD), "--blocks", str(NEW_BLOCKS),
+                   "--stress-parts", "1" if MODE == "pilot" else "0", "--years", *map(str, remaining_years)]
+        if not CUDA_GRAPHS:
+            command.append("--no-graphs")
+        print(f"=== Attempt {attempt}/{MAX_DRIVE_RETRIES + 1}: years={remaining_years} ===", flush=True)
+        print(*command, flush=True)
+        safe_write_log(f"\n=== Attempt {attempt}/{MAX_DRIVE_RETRIES + 1}: years={remaining_years} ===\n")
+        safe_write_log(" ".join(command) + "\n")
+        tail = deque(maxlen=40)
+        with subprocess.Popen(command, cwd=WORK, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, bufsize=1, env=env) as process:
             for line in process.stdout:
                 print(line, end="", flush=True)
-                stream.write(line)
-        rc = process.wait()
-    log("exit_code=" + str(rc))
-    if rc:
-        raise RuntimeError("运行失败，请查看 " + str(LOG))
+                tail.append(line)
+                safe_write_log(line)
+                if line.startswith("Caching and checking SHA-256 ") and line.strip().endswith(".db"):
+                    stem = line.strip().rsplit(" ", 1)[-1][:-3]
+                    if stem.isdigit():
+                        active_year = int(stem)
+            rc = process.wait()
+        safe_write_log("exit_code=" + str(rc) + "\n")
+        print("exit_code=" + str(rc), flush=True)
+        if rc == 0:
+            break
+        tail_text = "".join(tail)
+        is_transient = any(tok in tail_text for tok in TRANSIENT_ERRORS) or not OUTPUT.is_dir()
+        if MODE != "annual" or attempt > MAX_DRIVE_RETRIES or not is_transient:
+            raise RuntimeError("运行失败，请查看 " + str(LOG))
+        if active_year is not None:
+            remaining_years = [y for y in remaining_years if y >= active_year]
+        wait_s = min(30 * attempt, 120)
+        print(f"检测到 Drive 挂载瞬断或读写异常，等待 {wait_s}s 后恢复并重试（从 {remaining_years[0]} 年续跑）...", flush=True)
+        time.sleep(wait_s)
+        for _ in range(12):
+            if Path("/content/drive/MyDrive").is_dir() and RAW.is_dir() and OUTPUT.is_dir():
+                break
+            if not Path("/content/drive/MyDrive").is_dir():
+                try:
+                    drive.mount("/content/drive", force_remount=True)
+                except Exception:
+                    pass
+            time.sleep(5)
+        if not (RAW.is_dir() and OUTPUT.is_dir()):
+            raise RuntimeError("Google Drive 挂载未能恢复，请手动重新连接后继续")
+
     info = json.loads(REPORT.read_text())
     def show_rate(label, rate):
         hours = rate["projected_hours_by_round"]
