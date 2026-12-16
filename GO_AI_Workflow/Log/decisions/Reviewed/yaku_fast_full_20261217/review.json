@@ -1,0 +1,39 @@
+{
+  "scope": "核验并汇总天凤 2009 至 2025 年 V2.2 役种概率（FP16）全库 17 年计算产出、损耗对账与云端分片完整性。",
+  "previous_receipt": "quality_reports/checks/yaku_fast_20261214_02.json",
+  "command": "Colab L4/T4 (4 sessions): yaku_fast_job.py --mode annual --precision fp16 --batch-size 128 --chunk-games 16 --blocks 0, audited locally by python -B scripts/decisions/audit_tenhou_yaku_full.py",
+  "inputs": {
+    "data/metadata/raw_data_manifest.json": "b07abe0b45de3696783638e945ec67d55ca2eea47e3e53621206ea8264c9f9ae",
+    "data/metadata/mahjong_yaku_v22_manifest.json": "6047cca553f68d8f3a82cb4238af6ea21a5016585f414c8261222415db2f8c00"
+  },
+  "sources": {
+    "scripts/decisions/yaku_fast_run.py": "e82e2c4b3dbc0d6310be7a212479b42c094f7068d94ec86df72a18c0e754d87a",
+    "scripts/decisions/audit_tenhou_yaku_full.py": "f45f2b4c30a6f9dff0e72997085a1f7d7218c4ffce73e660afdf5f2fb163f0af",
+    "notebooks/yaku_predict_fast.ipynb": "763266f60e4b42d066ead57e801c7e996d83d9f61b262efa1bc2b73d175225ce"
+  },
+  "outputs": {
+    "tables/tenhou_yaku_v22_fp16_summary_2009_2025.csv": "7a830408648c4e9c637c87657a1a100bea992bbb489261e01ce24f7bb8030216",
+    "data/metadata/tenhou_yaku_v22_fp16_manifest.json": "0683c7dea1587346cc3d8341d088c8883747c2f57bad6ee683eca68eb6a847d4"
+  },
+  "logs": {
+    "audit.log": "e1b43f3514bb104d0c9eb1dabc74140923245a65f167e3c09752140a494f315c",
+    "colab_2009_2010.log": "dec5baace7a56f9647871caafcba68993bfb6336bfb45376020cc20f734f4d75",
+    "colab_2011_2012.log": "8e1d53cd75071b00e3915d22b82d231e0329adc03f26beb0ccf5c149e7239d59",
+    "colab_2013_2019.log": "19b80afb6dacca0cc0140412255f5afc8781aeced128a23b571906b185902a63",
+    "colab_2020_2025.log": "65c2a15d1e8550f63e34dcccbcaab82ceaef1dc7057d0c51a5cafd98f54b507b"
+  },
+  "exit_code": 0,
+  "reviewed_on": "2026-12-17",
+  "checks": [
+    "全部 17 年（2009 至 2025 年）均有 complete=true 完结报告，与 Drive 目录 My Drive/Projects/GO_AI/runs/mahjong_yaku_v22_fast/fp16/ 下 4,938 对 .parquet/.json 文件逐年一一对应，且与最终 Colab benchmark.json（2020 至 2025 年）数值完全一致。",
+    "全库有效完成 2,465,343 场半庄、26,326,420 小局、1,371,610,737 行（218,622,763,437 字节，约 218.62 GB），另有 2010 年 13 场原始 XML 语法损坏记录在清单外，以及 3 场跨原版与加速版双编码器确认的坏重放（2010022802gm-00a9-0000-7e62f873 6 局、2020071919gm-00a9-0000-a0a61b0b 11 局、2022010616gm-00a9-0000-d4d83e3e 13 局），有效场数与坏重放相加严格等于 annual_coverage.csv 的 2,465,346 场与 26,326,450 局。",
+    "所有 4,938 个分片在 Colab 写入 Drive 时均已通过原版接口抽样误差与逐片 SHA-256 回读验证，17 年内抽检最大原生绝对误差为 0.001272（2017 年，远低于 0.003 FP16 阈值）。"
+  ],
+  "limits": [
+    "全库采用混合精度 FP16 生成（试跑显示约 0.82% 的概率值与 FP32 原版差值达到或超过 0.0001，最大误差约 0.00101，平均约 5.1e-6）。",
+    "4,938 个 Parquet 分片（合计 218.62 GB）保留在 Google Drive（My Drive/Projects/GO_AI/runs/mahjong_yaku_v22_fast/fp16/），未纳入 Git 仓库，本机通过 summary CSV 与 manifest 归档索引。",
+    "本地 audit_tenhou_yaku_full.py 核对了 4 份 Colab 日志、annual_coverage.csv 与云盘文件对数，未在本机通过网络重算 218.62 GB 全量文件 SHA-256（如需全量离线复核可在 Colab CPU 模式运行一次 MODE=verify）。"
+  ],
+  "decision": "ACCEPTED",
+  "summary": "天凤 V2.2 FP16 全库（2009 至 2025 年，4,938 分片、13.72 亿行、218.62 GB）全部完工并核验通过。"
+}

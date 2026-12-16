@@ -1,0 +1,1576 @@
+GPU Tesla T4
+CPU 2 Local SSD free GB 252.95
+Memory ['MemTotal:       13286924 kB', 'MemFree:         8096088 kB', 'MemAvailable:   11501648 kB']
+Run log /content/drive/MyDrive/Projects/GO_AI/runs/yaku_fast_annual_493315789bdd/run.log Output /content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast
+Verified frozen package f19dca6ee09c765099fc1c3146c362ec82e01f6d56bb2a00fcf363ce09a3fc2e
+Verified accelerator 8bc30dc35d25c1ce1de3e4b500b737ad09d59fa299a91c6b8ab7345dedbdf868
+
+=== Attempt 1/11: years=[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] ===
+/usr/bin/python3 -u -B /content/yaku_fast_v22/colab/yaku_fast_job.py --out /content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast --report /content/drive/MyDrive/Projects/GO_AI/runs/yaku_fast_annual_493315789bdd/benchmark.json --mode annual --raw /content/drive/MyDrive/Projects/GO_AI/data/raw/mahjong_amateur/tenhou/source_databases/tenhou-original-xml --precision fp16 --batch-size 128 --workers 6 --chunk-games 16 --shards 1 --shard 0 --blocks 0 --stress-parts 0 --years 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+{'platform': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.14.1+cu130', 'out_root': '/content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast', 'release_coverage_sha256': 'a839050163823d785b54dc6aabf23447c9ab26b72d6ccf8c6225ef4841c7c16d', 'pyarrow': '23.0.1', 'numpy': '2.4.6', 'cuda': '13.0', 'gpu': 'Tesla T4', 'mode': 'annual', 'batch_size': 128, 'chunk_games': 16, 'workers': 6, 'graphs': True, 'target_rounds': 26326450, 'target_games': 2465346, 'pilot_sha256': 'de5a9ab787e82d21059de3b170d8164289d1e57e7108c377f1dc0932d3119f90', 'weights_sha256': 'a2319d69648f6d60b3a7269934f1377dee6f35fecfe17a192f2640ee88a18de3', 'tests': {}}
+Auditing fp16, 68 pilot games. Fused RMSNorm = True
+Running the unmodified V2.2 predictor for all pilot rows
+Original pilot, local SSD {'seconds': 44.745747969000035, 'games': 68, 'rows': 37400, 'rounds': 721, 'rows_per_second': 835.8336087243599, 'games_per_second': 1.5196974704079271, 'rounds_per_second': 16.113262884766403, 'required_rounds_per_second': 304.7042824074074, 'projected_hours_by_round': 453.8436957229469, 'projected_hours_by_game': 450.6280668806469, 'ideal_parallel_workers_24h': 19}
+Exact encoder checks {'rows': 37400, 'events': 139641, 'exact': True, 'single_process_seconds': 1.3973548689999689, 'truncation_checks': 540, 'hidden_hand_swaps': 4}
+pilot.db fp16 shard 0/1 checking input SHA-256
+68 input matches
+0 verified, 1 to compute
+part_0000000.parquet 16/68 input games 9003 rows
+part_0000000.parquet 68 games 37400 rows native max error 0.00024888945770262794 SHA-256 verified
+{
+  "games": 68,
+  "rounds": 721,
+  "rows": 37400,
+  "bytes": 5962357,
+  "new_games": 68,
+  "new_rounds": 721,
+  "new_rows": 37400,
+  "new_bytes": 5962357,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp16",
+  "output_dir": "/content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast/trials/93ef12ec1d9f4403a1a91fdaaf0d8316/fp16/pilot",
+  "previous_parts": 0,
+  "new_parts": 1,
+  "input_games": 68,
+  "xml_errors": 0,
+  "replay_errors": 0,
+  "replay_error_rounds": 0,
+  "replay_error_ids": [],
+  "native_max_abs_error": 0.00024888945770262794,
+  "native_tolerance": 0.003,
+  "seconds": 17.68503142999998,
+  "new_seconds": 17.164553986999977,
+  "games_per_second": 3.961652604052606,
+  "rows_per_second": 2178.9089322289333
+}
+All pilot probability differences {'probabilities': 1645600, 'metadata_columns_equal': 11, 'max_abs': 0.0009078681468963623, 'mean_abs': 5.0954992672022034e-06, 'p999_abs': 0.00020946266886312515, 'above_1e_4': 13277, 'max_limit': 0.003, 'mean_limit': 2e-05}
+pilot.db fp16 shard 0/1 checking input SHA-256
+68 input matches
+1 verified, 0 to compute
+{
+  "games": 68,
+  "rounds": 721,
+  "rows": 37400,
+  "bytes": 5962357,
+  "new_games": 0,
+  "new_rounds": 0,
+  "new_rows": 0,
+  "new_bytes": 0,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp16",
+  "output_dir": "/content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast/trials/93ef12ec1d9f4403a1a91fdaaf0d8316/fp16/pilot",
+  "previous_parts": 1,
+  "new_parts": 0,
+  "input_games": 68,
+  "xml_errors": 0,
+  "replay_errors": 0,
+  "replay_error_rounds": 0,
+  "replay_error_ids": [],
+  "native_max_abs_error": 0.00024888945770262794,
+  "native_tolerance": 0.003,
+  "seconds": 0.13363605099993947,
+  "new_seconds": 0.0,
+  "games_per_second": null,
+  "rows_per_second": null
+}
+Caching and checking SHA-256 2011.db
+2011.db fp16 shard 0/1 checking input SHA-256
+101,461 input matches
+10 previous parts verified
+20 previous parts verified
+30 previous parts verified
+40 previous parts verified
+50 previous parts verified
+60 previous parts verified
+70 previous parts verified
+80 previous parts verified
+89 verified, 114 to compute
+part_0044500.parquet 224/500 input games 126656 rows
+part_0044500.parquet 480/500 input games 269782 rows
+part_0044500.parquet 500 games 280933 rows native max error 0.00016263971138003042 SHA-256 verified
+part_0045000.parquet 256/500 input games 145488 rows
+part_0045000.parquet 500 games 279312 rows native max error 0.00015634254455565433 SHA-256 verified
+part_0045500.parquet 240/500 input games 133104 rows
+part_0045500.parquet 496/500 input games 275028 rows
+part_0045500.parquet 500 games 277124 rows native max error 0.00013378914070127923 SHA-256 verified
+part_0046000.parquet 240/500 input games 136959 rows
+part_0046000.parquet 480/500 input games 274653 rows
+part_0046000.parquet 500 games 285409 rows native max error 0.00024144178771967617 SHA-256 verified
+part_0046500.parquet 240/500 input games 138095 rows
+part_0046500.parquet 480/500 input games 273834 rows
+part_0046500.parquet 500 games 286631 rows native max error 0.0004486850662231978 SHA-256 verified
+part_0047000.parquet 240/500 input games 137290 rows
+part_0047000.parquet 480/500 input games 276729 rows
+part_0047000.parquet 500 games 288276 rows native max error 0.00010933451843264663 SHA-256 verified
+part_0047500.parquet 224/500 input games 131827 rows
+part_0047500.parquet 448/500 input games 261632 rows
+part_0047500.parquet 500 games 289977 rows native max error 0.0001613844585418578 SHA-256 verified
+part_0048000.parquet 240/500 input games 130762 rows
+part_0048000.parquet 480/500 input games 263741 rows
+part_0048000.parquet 500 games 276597 rows native max error 0.00010618843841553316 SHA-256 verified
+part_0048500.parquet 240/500 input games 132823 rows
+part_0048500.parquet 480/500 input games 268087 rows
+part_0048500.parquet 500 games 279311 rows native max error 0.00016924375534055347 SHA-256 verified
+part_0049000.parquet 240/500 input games 135491 rows
+part_0049000.parquet 480/500 input games 269860 rows
+part_0049000.parquet 500 games 281001 rows native max error 0.0001779655113219869 SHA-256 verified
+part_0049500.parquet 240/500 input games 132060 rows
+part_0049500.parquet 480/500 input games 267878 rows
+part_0049500.parquet 500 games 278338 rows native max error 0.0002930025348663601 SHA-256 verified
+part_0050000.parquet 240/500 input games 136019 rows
+part_0050000.parquet 480/500 input games 268219 rows
+part_0050000.parquet 500 games 279308 rows native max error 0.00019555040740965035 SHA-256 verified
+part_0050500.parquet 240/500 input games 130273 rows
+part_0050500.parquet 480/500 input games 262560 rows
+part_0050500.parquet 500 games 274569 rows native max error 0.00012270771026612337 SHA-256 verified
+part_0051000.parquet 240/500 input games 129930 rows
+part_0051000.parquet 480/500 input games 264319 rows
+part_0051000.parquet 500 games 277577 rows native max error 0.0001907064895629862 SHA-256 verified
+part_0051500.parquet 240/500 input games 133118 rows
+part_0051500.parquet 480/500 input games 269412 rows
+part_0051500.parquet 500 games 280823 rows native max error 0.0002185076580047407 SHA-256 verified
+part_0052000.parquet 240/500 input games 136571 rows
+part_0052000.parquet 480/500 input games 273535 rows
+part_0052000.parquet 500 games 285085 rows native max error 0.0001658237400055107 SHA-256 verified
+part_0052500.parquet 240/500 input games 133993 rows
+part_0052500.parquet 480/500 input games 267381 rows
+part_0052500.parquet 500 games 279426 rows native max error 0.0002735550861358571 SHA-256 verified
+part_0053000.parquet 240/500 input games 132446 rows
+part_0053000.parquet 480/500 input games 268151 rows
+part_0053000.parquet 500 games 279658 rows native max error 0.00016354065132140327 SHA-256 verified
+part_0053500.parquet 240/500 input games 132635 rows
+part_0053500.parquet 480/500 input games 268283 rows
+part_0053500.parquet 500 games 279140 rows native max error 9.226393508909858e-05 SHA-256 verified
+part_0054000.parquet 240/500 input games 133645 rows
+part_0054000.parquet 480/500 input games 267863 rows
+part_0054000.parquet 500 games 280033 rows native max error 8.665406799313047e-05 SHA-256 verified
+part_0054500.parquet 240/500 input games 134443 rows
+part_0054500.parquet 480/500 input games 267448 rows
+part_0054500.parquet 500 games 279034 rows native max error 0.00018785901737214394 SHA-256 verified
+part_0055000.parquet 240/500 input games 137497 rows
+part_0055000.parquet 480/500 input games 272939 rows
+part_0055000.parquet 500 games 284060 rows native max error 0.0001543017692565707 SHA-256 verified
+part_0055500.parquet 240/500 input games 134012 rows
+part_0055500.parquet 480/500 input games 263757 rows
+part_0055500.parquet 500 games 274233 rows native max error 0.0001417468833923019 SHA-256 verified
+part_0056000.parquet 240/500 input games 134688 rows
+part_0056000.parquet 496/500 input games 274059 rows
+part_0056000.parquet 500 games 275918 rows native max error 0.0002669443321228204 SHA-256 verified
+part_0056500.parquet 240/500 input games 134764 rows
+part_0056500.parquet 480/500 input games 267816 rows
+part_0056500.parquet 500 games 279093 rows native max error 0.00032205127716067317 SHA-256 verified
+part_0057000.parquet 240/500 input games 135128 rows
+part_0057000.parquet 464/500 input games 266521 rows
+part_0057000.parquet 500 games 285745 rows native max error 0.00012379874801637936 SHA-256 verified
+part_0057500.parquet 224/500 input games 128281 rows
+part_0057500.parquet 464/500 input games 259384 rows
+part_0057500.parquet 500 games 280206 rows native max error 0.00033500163078309386 SHA-256 verified
+part_0058000.parquet 240/500 input games 134207 rows
+part_0058000.parquet 480/500 input games 267600 rows
+part_0058000.parquet 500 games 278905 rows native max error 0.0002256421318054258 SHA-256 verified
+part_0058500.parquet 240/500 input games 135566 rows
+part_0058500.parquet 480/500 input games 271530 rows
+part_0058500.parquet 500 games 281519 rows native max error 0.00010350974273676261 SHA-256 verified
+part_0059000.parquet 240/500 input games 132660 rows
+part_0059000.parquet 464/500 input games 265028 rows
+part_0059000.parquet 500 games 285792 rows native max error 0.00028303705596921525 SHA-256 verified
+part_0059500.parquet 240/500 input games 132552 rows
+part_0059500.parquet 480/500 input games 270572 rows
+part_0059500.parquet 500 games 280395 rows native max error 0.00010815270996095139 SHA-256 verified
+part_0060000.parquet 240/500 input games 134398 rows
+part_0060000.parquet 480/500 input games 265885 rows
+part_0060000.parquet 500 games 276595 rows native max error 0.00010169909667967492 SHA-256 verified
+part_0060500.parquet 240/500 input games 135180 rows
+part_0060500.parquet 480/500 input games 268416 rows
+part_0060500.parquet 500 games 280875 rows native max error 0.00033180292129514344 SHA-256 verified
+part_0061000.parquet 240/500 input games 134812 rows
+part_0061000.parquet 480/500 input games 269585 rows
+part_0061000.parquet 500 games 281830 rows native max error 0.00027208651351928737 SHA-256 verified
+part_0061500.parquet 240/500 input games 135793 rows
+part_0061500.parquet 480/500 input games 272496 rows
+part_0061500.parquet 500 games 283401 rows native max error 0.00027159427833556293 SHA-256 verified
+part_0062000.parquet 240/500 input games 136483 rows
+part_0062000.parquet 480/500 input games 274051 rows
+part_0062000.parquet 500 games 284616 rows native max error 7.636272811895051e-05 SHA-256 verified
+part_0062500.parquet 240/500 input games 134814 rows
+part_0062500.parquet 464/500 input games 264001 rows
+part_0062500.parquet 500 games 283962 rows native max error 0.00014586037445063482 SHA-256 verified
+part_0063000.parquet 240/500 input games 133406 rows
+part_0063000.parquet 480/500 input games 267630 rows
+part_0063000.parquet 500 games 278722 rows native max error 0.00014085544776915038 SHA-256 verified
+part_0063500.parquet 240/500 input games 136827 rows
+part_0063500.parquet 480/500 input games 275715 rows
+part_0063500.parquet 500 games 287194 rows native max error 0.00015775184631350303 SHA-256 verified
+part_0064000.parquet 240/500 input games 136240 rows
+part_0064000.parquet 480/500 input games 272271 rows
+part_0064000.parquet 500 games 283222 rows native max error 0.00016448987579348318 SHA-256 verified
+part_0064500.parquet 240/500 input games 133845 rows
+part_0064500.parquet 480/500 input games 270095 rows
+part_0064500.parquet 500 games 282125 rows native max error 0.00014564351272583487 SHA-256 verified
+part_0065000.parquet 240/500 input games 136219 rows
+part_0065000.parquet 480/500 input games 270768 rows
+part_0065000.parquet 500 games 281117 rows native max error 0.00025479940414430136 SHA-256 verified
+part_0065500.parquet 224/500 input games 127338 rows
+part_0065500.parquet 464/500 input games 264161 rows
+part_0065500.parquet 500 games 285260 rows native max error 0.00017077103805540617 SHA-256 verified
+part_0066000.parquet 240/500 input games 134716 rows
+part_0066000.parquet 480/500 input games 269645 rows
+part_0066000.parquet 500 games 281121 rows native max error 0.00017404196548459483 SHA-256 verified
+part_0066500.parquet 240/500 input games 133429 rows
+part_0066500.parquet 480/500 input games 268426 rows
+part_0066500.parquet 500 games 278561 rows native max error 0.00013905477142334144 SHA-256 verified
+part_0067000.parquet 240/500 input games 135296 rows
+part_0067000.parquet 480/500 input games 272730 rows
+part_0067000.parquet 500 games 283279 rows native max error 0.00020887471294403492 SHA-256 verified
+part_0067500.parquet 224/500 input games 127551 rows
+part_0067500.parquet 464/500 input games 264598 rows
+part_0067500.parquet 500 games 283800 rows native max error 0.0002840859603882029 SHA-256 verified
+part_0068000.parquet 224/500 input games 129253 rows
+part_0068000.parquet 464/500 input games 265848 rows
+part_0068000.parquet 500 games 284994 rows native max error 0.00019662114286422838 SHA-256 verified
+part_0068500.parquet 240/500 input games 135245 rows
+part_0068500.parquet 480/500 input games 271791 rows
+part_0068500.parquet 500 games 283273 rows native max error 0.0002912356243133518 SHA-256 verified
+part_0069000.parquet 224/500 input games 127452 rows
+part_0069000.parquet 448/500 input games 256700 rows
+part_0069000.parquet 500 games 286684 rows native max error 0.00040065867424010637 SHA-256 verified
+part_0069500.parquet 240/500 input games 135213 rows
+part_0069500.parquet 464/500 input games 264027 rows
+part_0069500.parquet 500 games 284220 rows native max error 0.00020553873443607262 SHA-256 verified
+part_0070000.parquet 224/500 input games 129401 rows
+part_0070000.parquet 464/500 input games 264517 rows
+part_0070000.parquet 500 games 283418 rows native max error 0.00015868233108518037 SHA-256 verified
+part_0070500.parquet 240/500 input games 136358 rows
+part_0070500.parquet 480/500 input games 272258 rows
+part_0070500.parquet 500 games 282764 rows native max error 0.00020139134216312637 SHA-256 verified
+part_0071000.parquet 240/500 input games 135979 rows
+part_0071000.parquet 480/500 input games 268861 rows
+part_0071000.parquet 500 games 279917 rows native max error 0.0006126479339599866 SHA-256 verified
+part_0071500.parquet 224/500 input games 128134 rows
+part_0071500.parquet 464/500 input games 263138 rows
+part_0071500.parquet 500 games 283483 rows native max error 0.0002669063053131193 SHA-256 verified
+part_0072000.parquet 240/500 input games 133728 rows
+part_0072000.parquet 480/500 input games 268156 rows
+part_0072000.parquet 500 games 279687 rows native max error 0.00024999507904055474 SHA-256 verified
+part_0072500.parquet 240/500 input games 136335 rows
+part_0072500.parquet 480/500 input games 272962 rows
+part_0072500.parquet 500 games 283647 rows native max error 0.00012412634277347845 SHA-256 verified
+part_0073000.parquet 240/500 input games 136145 rows
+part_0073000.parquet 464/500 input games 265816 rows
+part_0073000.parquet 500 games 289224 rows native max error 0.0002117307968139137 SHA-256 verified
+part_0073500.parquet 240/500 input games 134678 rows
+part_0073500.parquet 480/500 input games 270568 rows
+part_0073500.parquet 500 games 281821 rows native max error 0.0001516430368423416 SHA-256 verified
+part_0074000.parquet 240/500 input games 135666 rows
+part_0074000.parquet 480/500 input games 271455 rows
+part_0074000.parquet 500 games 283356 rows native max error 9.704590415954284e-05 SHA-256 verified
+part_0074500.parquet 240/500 input games 136464 rows
+part_0074500.parquet 480/500 input games 266681 rows
+part_0074500.parquet 500 games 277406 rows native max error 0.00026873001003266395 SHA-256 verified
+part_0075000.parquet 240/500 input games 133166 rows
+part_0075000.parquet 480/500 input games 267280 rows
+part_0075000.parquet 500 games 279054 rows native max error 0.0001178532638549945 SHA-256 verified
+part_0075500.parquet 240/500 input games 135181 rows
+part_0075500.parquet 480/500 input games 269188 rows
+part_0075500.parquet 500 games 279796 rows native max error 0.00014549288368226332 SHA-256 verified
+part_0076000.parquet 224/500 input games 130036 rows
+part_0076000.parquet 464/500 input games 266211 rows
+part_0076000.parquet 500 games 287998 rows native max error 0.00032922865295414994 SHA-256 verified
+part_0076500.parquet 240/500 input games 132491 rows
+part_0076500.parquet 480/500 input games 268714 rows
+part_0076500.parquet 500 games 280758 rows native max error 0.00016738009071348703 SHA-256 verified
+part_0077000.parquet 224/500 input games 129468 rows
+part_0077000.parquet 464/500 input games 265777 rows
+part_0077000.parquet 500 games 286141 rows native max error 0.0001489683990478774 SHA-256 verified
+part_0077500.parquet 240/500 input games 135143 rows
+part_0077500.parquet 480/500 input games 269312 rows
+part_0077500.parquet 500 games 280192 rows native max error 0.00010773675346376077 SHA-256 verified
+part_0078000.parquet 240/500 input games 134229 rows
+part_0078000.parquet 464/500 input games 265525 rows
+part_0078000.parquet 500 games 285254 rows native max error 0.00022410301017761203 SHA-256 verified
+part_0078500.parquet 240/500 input games 136595 rows
+part_0078500.parquet 480/500 input games 273783 rows
+part_0078500.parquet 500 games 284385 rows native max error 0.00014197408676142054 SHA-256 verified
+part_0079000.parquet 240/500 input games 136074 rows
+part_0079000.parquet 480/500 input games 268847 rows
+part_0079000.parquet 500 games 280295 rows native max error 0.0003047543087005833 SHA-256 verified
+part_0079500.parquet 240/500 input games 137569 rows
+part_0079500.parquet 480/500 input games 274722 rows
+part_0079500.parquet 500 games 286338 rows native max error 0.0001732160224914292 SHA-256 verified
+part_0080000.parquet 224/500 input games 128445 rows
+part_0080000.parquet 464/500 input games 265331 rows
+part_0080000.parquet 500 games 284462 rows native max error 0.00014782133483881577 SHA-256 verified
+part_0080500.parquet 240/500 input games 134955 rows
+part_0080500.parquet 480/500 input games 269342 rows
+part_0080500.parquet 500 games 279240 rows native max error 0.00024703093338007687 SHA-256 verified
+part_0081000.parquet 240/500 input games 133759 rows
+part_0081000.parquet 480/500 input games 268734 rows
+part_0081000.parquet 500 games 280360 rows native max error 7.719475078582505e-05 SHA-256 verified
+part_0081500.parquet 240/500 input games 133998 rows
+part_0081500.parquet 480/500 input games 267371 rows
+part_0081500.parquet 500 games 279147 rows native max error 6.93803176879948e-05 SHA-256 verified
+part_0082000.parquet 240/500 input games 136295 rows
+part_0082000.parquet 480/500 input games 269906 rows
+part_0082000.parquet 500 games 280432 rows native max error 0.00016008045005799776 SHA-256 verified
+part_0082500.parquet 240/500 input games 137526 rows
+part_0082500.parquet 480/500 input games 271564 rows
+part_0082500.parquet 500 games 282834 rows native max error 6.368884849547451e-05 SHA-256 verified
+part_0083000.parquet 224/500 input games 130445 rows
+part_0083000.parquet 448/500 input games 260613 rows
+part_0083000.parquet 500 games 288549 rows native max error 0.00017124013519287384 SHA-256 verified
+part_0083500.parquet 240/500 input games 135753 rows
+part_0083500.parquet 480/500 input games 270168 rows
+part_0083500.parquet 500 games 281480 rows native max error 0.00028624446487424127 SHA-256 verified
+part_0084000.parquet 240/500 input games 136645 rows
+part_0084000.parquet 480/500 input games 272745 rows
+part_0084000.parquet 500 games 284006 rows native max error 0.00013437468719484924 SHA-256 verified
+part_0084500.parquet 224/500 input games 126358 rows
+part_0084500.parquet 464/500 input games 262880 rows
+part_0084500.parquet 500 games 282985 rows native max error 0.00010423311996460294 SHA-256 verified
+part_0085000.parquet 240/500 input games 134468 rows
+part_0085000.parquet 480/500 input games 267469 rows
+part_0085000.parquet 500 games 277910 rows native max error 0.00018554227256772915 SHA-256 verified
+part_0085500.parquet 240/500 input games 136652 rows
+part_0085500.parquet 480/500 input games 271429 rows
+part_0085500.parquet 500 games 282708 rows native max error 0.0001618156051635955 SHA-256 verified
+part_0086000.parquet 224/500 input games 127791 rows
+part_0086000.parquet 464/500 input games 265747 rows
+part_0086000.parquet 500 games 286050 rows native max error 0.00019865874290464491 SHA-256 verified
+part_0086500.parquet 240/500 input games 134093 rows
+part_0086500.parquet 480/500 input games 265830 rows
+part_0086500.parquet 500 games 275744 rows native max error 0.00012804331207272313 SHA-256 verified
+part_0087000.parquet 240/500 input games 130958 rows
+part_0087000.parquet 480/500 input games 264745 rows
+part_0087000.parquet 500 games 275913 rows native max error 0.00022759910583491916 SHA-256 verified
+part_0087500.parquet 240/500 input games 132620 rows
+part_0087500.parquet 480/500 input games 267864 rows
+part_0087500.parquet 500 games 278683 rows native max error 0.00018594104385372123 SHA-256 verified
+part_0088000.parquet 240/500 input games 133721 rows
+part_0088000.parquet 480/500 input games 271012 rows
+part_0088000.parquet 500 games 283166 rows native max error 0.00027059591674805095 SHA-256 verified
+part_0088500.parquet 240/500 input games 132982 rows
+part_0088500.parquet 480/500 input games 268291 rows
+part_0088500.parquet 500 games 280174 rows native max error 0.0003596308784484803 SHA-256 verified
+part_0089000.parquet 224/500 input games 127947 rows
+part_0089000.parquet 464/500 input games 260872 rows
+part_0089000.parquet 500 games 280310 rows native max error 0.00012640681457519454 SHA-256 verified
+part_0089500.parquet 240/500 input games 132928 rows
+part_0089500.parquet 480/500 input games 267886 rows
+part_0089500.parquet 500 games 279062 rows native max error 9.42202339172249e-05 SHA-256 verified
+part_0090000.parquet 240/500 input games 136398 rows
+part_0090000.parquet 480/500 input games 273665 rows
+part_0090000.parquet 500 games 285140 rows native max error 0.00041379900932314584 SHA-256 verified
+part_0090500.parquet 240/500 input games 133692 rows
+part_0090500.parquet 480/500 input games 266758 rows
+part_0090500.parquet 500 games 278127 rows native max error 7.901122665404658e-05 SHA-256 verified
+part_0091000.parquet 240/500 input games 135126 rows
+part_0091000.parquet 480/500 input games 267848 rows
+part_0091000.parquet 500 games 279114 rows native max error 0.00011424690246580882 SHA-256 verified
+part_0091500.parquet 240/500 input games 132509 rows
+part_0091500.parquet 480/500 input games 264257 rows
+part_0091500.parquet 500 games 275782 rows native max error 7.47909736633634e-05 SHA-256 verified
+part_0092000.parquet 240/500 input games 136015 rows
+part_0092000.parquet 464/500 input games 266619 rows
+part_0092000.parquet 500 games 286483 rows native max error 0.00012115365982057202 SHA-256 verified
+part_0092500.parquet 240/500 input games 132381 rows
+part_0092500.parquet 480/500 input games 272635 rows
+part_0092500.parquet 500 games 284730 rows native max error 0.0001360366516113265 SHA-256 verified
+part_0093000.parquet 240/500 input games 135225 rows
+part_0093000.parquet 480/500 input games 266909 rows
+part_0093000.parquet 500 games 277632 rows native max error 0.00013108683586121606 SHA-256 verified
+part_0093500.parquet 240/500 input games 136199 rows
+part_0093500.parquet 464/500 input games 266564 rows
+part_0093500.parquet 500 games 287298 rows native max error 0.00016700203323366525 SHA-256 verified
+part_0094000.parquet 240/500 input games 134721 rows
+part_0094000.parquet 464/500 input games 264763 rows
+part_0094000.parquet 500 games 285238 rows native max error 0.0001649183616637684 SHA-256 verified
+part_0094500.parquet 240/500 input games 131528 rows
+part_0094500.parquet 480/500 input games 266276 rows
+part_0094500.parquet 500 games 277682 rows native max error 0.00024344783782959123 SHA-256 verified
+part_0095000.parquet 240/500 input games 133829 rows
+part_0095000.parquet 480/500 input games 266537 rows
+part_0095000.parquet 500 games 277395 rows native max error 9.943856430050246e-05 SHA-256 verified
+part_0095500.parquet 240/500 input games 133783 rows
+part_0095500.parquet 480/500 input games 268789 rows
+part_0095500.parquet 500 games 278958 rows native max error 0.00022344191169737515 SHA-256 verified
+part_0096000.parquet 240/500 input games 135368 rows
+part_0096000.parquet 480/500 input games 270774 rows
+part_0096000.parquet 500 games 281837 rows native max error 0.00016636838912964524 SHA-256 verified
+part_0096500.parquet 240/500 input games 132561 rows
+part_0096500.parquet 480/500 input games 267529 rows
+part_0096500.parquet 500 games 278033 rows native max error 0.0002815992431640657 SHA-256 verified
+part_0097000.parquet 240/500 input games 136481 rows
+part_0097000.parquet 480/500 input games 269972 rows
+part_0097000.parquet 500 games 281165 rows native max error 5.618732833861939e-05 SHA-256 verified
+part_0097500.parquet 240/500 input games 133737 rows
+part_0097500.parquet 480/500 input games 266218 rows
+part_0097500.parquet 500 games 277998 rows native max error 0.00011298752593991157 SHA-256 verified
+part_0098000.parquet 240/500 input games 134840 rows
+part_0098000.parquet 480/500 input games 268295 rows
+part_0098000.parquet 500 games 279365 rows native max error 0.00034206887245180617 SHA-256 verified
+part_0098500.parquet 240/500 input games 136308 rows
+part_0098500.parquet 480/500 input games 271114 rows
+part_0098500.parquet 500 games 282697 rows native max error 0.00037317384719848246 SHA-256 verified
+part_0099000.parquet 240/500 input games 132749 rows
+part_0099000.parquet 480/500 input games 266728 rows
+part_0099000.parquet 500 games 277810 rows native max error 0.00012820267868041135 SHA-256 verified
+part_0099500.parquet 240/500 input games 134785 rows
+part_0099500.parquet 480/500 input games 268689 rows
+part_0099500.parquet 500 games 280551 rows native max error 0.00021731833839416792 SHA-256 verified
+part_0100000.parquet 240/500 input games 130904 rows
+part_0100000.parquet 480/500 input games 266105 rows
+part_0100000.parquet 500 games 277730 rows native max error 0.00017780430793762347 SHA-256 verified
+part_0100500.parquet 240/500 input games 132667 rows
+part_0100500.parquet 480/500 input games 267953 rows
+part_0100500.parquet 500 games 279231 rows native max error 0.00028645306777952406 SHA-256 verified
+part_0101000.parquet 240/461 input games 134329 rows
+part_0101000.parquet 461 games 258076 rows native max error 9.09351079463952e-05 SHA-256 verified
+{
+  "games": 101461,
+  "rounds": 1097433,
+  "rows": 57187018,
+  "bytes": 9113833454,
+  "new_games": 56961,
+  "new_rounds": 615758,
+  "new_rows": 32064500,
+  "new_bytes": 5111022206,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp16",
+  "output_dir": "/content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast/fp16/2011",
+  "previous_parts": 89,
+  "new_parts": 114,
+  "input_games": 101461,
+  "xml_errors": 0,
+  "replay_errors": 0,
+  "replay_error_rounds": 0,
+  "replay_error_ids": [],
+  "native_max_abs_error": 0.0006126479339599866,
+  "native_tolerance": 0.003,
+  "seconds": 2811.309391698,
+  "new_seconds": 2491.2351057019996,
+  "games_per_second": 22.8645621883002,
+  "rows_per_second": 12870.92491857151
+}
+New parts including verified Drive writes {'seconds': 2491.2351057019996, 'games': 56961, 'rows': 32064500, 'rounds': 615758, 'rows_per_second': 12870.92491857151, 'games_per_second': 22.8645621883002, 'rounds_per_second': 247.16976675169602, 'required_rounds_per_second': 304.7042824074074, 'projected_hours_by_round': 29.586558558046615, 'projected_hours_by_game': 29.951080090383492, 'ideal_parallel_workers_24h': 2}
+Caching and checking SHA-256 2012.db
+2012.db fp16 shard 0/1 checking input SHA-256
+117,689 input matches
+0 verified, 236 to compute
+part_0000000.parquet 208/500 input games 116403 rows
+part_0000000.parquet 448/500 input games 250979 rows
+part_0000000.parquet 500 games 280333 rows native max error 0.00012517854690552443 SHA-256 verified
+part_0000500.parquet 224/500 input games 130017 rows
+part_0000500.parquet 448/500 input games 257948 rows
+part_0000500.parquet 500 games 284942 rows native max error 0.00012875115680693883 SHA-256 verified
+part_0001000.parquet 240/500 input games 133520 rows
+part_0001000.parquet 480/500 input games 268308 rows
+part_0001000.parquet 500 games 279661 rows native max error 0.00040836282730105644 SHA-256 verified
+part_0001500.parquet 240/500 input games 131729 rows
+part_0001500.parquet 480/500 input games 265701 rows
+part_0001500.parquet 500 games 276318 rows native max error 0.00011656766319273482 SHA-256 verified
+part_0002000.parquet 224/500 input games 128404 rows
+part_0002000.parquet 464/500 input games 264878 rows
+part_0002000.parquet 500 games 284927 rows native max error 0.0001809538269043065 SHA-256 verified
+part_0002500.parquet 240/500 input games 133300 rows
+part_0002500.parquet 480/500 input games 267095 rows
+part_0002500.parquet 500 games 278069 rows native max error 0.00014415977096560173 SHA-256 verified
+part_0003000.parquet 240/500 input games 131200 rows
+part_0003000.parquet 480/500 input games 264112 rows
+part_0003000.parquet 500 games 274395 rows native max error 0.00014516584777829467 SHA-256 verified
+part_0003500.parquet 240/500 input games 136019 rows
+part_0003500.parquet 480/500 input games 270292 rows
+part_0003500.parquet 500 games 282429 rows native max error 0.00010255293273930821 SHA-256 verified
+part_0004000.parquet 240/500 input games 134838 rows
+part_0004000.parquet 480/500 input games 267698 rows
+part_0004000.parquet 500 games 279651 rows native max error 0.00021198500442509705 SHA-256 verified
+part_0004500.parquet 240/500 input games 135659 rows
+part_0004500.parquet 480/500 input games 269092 rows
+part_0004500.parquet 500 games 279900 rows native max error 0.00023500870561599108 SHA-256 verified
+part_0005000.parquet 224/500 input games 128601 rows
+part_0005000.parquet 464/500 input games 265041 rows
+part_0005000.parquet 500 games 285505 rows native max error 7.324821329117437e-05 SHA-256 verified
+part_0005500.parquet 240/500 input games 132160 rows
+part_0005500.parquet 480/500 input games 264965 rows
+part_0005500.parquet 500 games 276208 rows native max error 0.00011559610939027021 SHA-256 verified
+part_0006000.parquet 240/500 input games 132892 rows
+part_0006000.parquet 480/500 input games 265854 rows
+part_0006000.parquet 500 games 276650 rows native max error 0.00010034247970580612 SHA-256 verified
+part_0006500.parquet 224/500 input games 127014 rows
+part_0006500.parquet 464/500 input games 260087 rows
+part_0006500.parquet 500 games 279446 rows native max error 0.00014866015815734324 SHA-256 verified
+part_0007000.parquet 224/500 input games 127067 rows
+part_0007000.parquet 464/500 input games 258941 rows
+part_0007000.parquet 500 games 277912 rows native max error 0.0003730803928375104 SHA-256 verified
+part_0007500.parquet 240/500 input games 137290 rows
+part_0007500.parquet 480/500 input games 271728 rows
+part_0007500.parquet 500 games 282236 rows native max error 0.0001786735000610662 SHA-256 verified
+part_0008000.parquet 240/500 input games 131240 rows
+part_0008000.parquet 480/500 input games 262034 rows
+part_0008000.parquet 500 games 273781 rows native max error 0.00030419965529442095 SHA-256 verified
+part_0008500.parquet 240/500 input games 133995 rows
+part_0008500.parquet 480/500 input games 265908 rows
+part_0008500.parquet 500 games 277445 rows native max error 0.00021655291748046146 SHA-256 verified
+part_0009000.parquet 240/500 input games 132953 rows
+part_0009000.parquet 480/500 input games 266061 rows
+part_0009000.parquet 500 games 276664 rows native max error 0.00012177951622011074 SHA-256 verified
+part_0009500.parquet 240/500 input games 133653 rows
+part_0009500.parquet 480/500 input games 269298 rows
+part_0009500.parquet 500 games 281676 rows native max error 0.00017626472473142307 SHA-256 verified
+part_0010000.parquet 240/500 input games 133719 rows
+part_0010000.parquet 480/500 input games 265952 rows
+part_0010000.parquet 500 games 276258 rows native max error 0.00021215567016596992 SHA-256 verified
+part_0010500.parquet 240/500 input games 132106 rows
+part_0010500.parquet 480/500 input games 269997 rows
+part_0010500.parquet 500 games 282042 rows native max error 0.00014099907875059214 SHA-256 verified
+part_0011000.parquet 240/500 input games 137134 rows
+part_0011000.parquet 480/500 input games 269423 rows
+part_0011000.parquet 500 games 280754 rows native max error 7.250078392029291e-05 SHA-256 verified
+part_0011500.parquet 240/500 input games 131836 rows
+part_0011500.parquet 480/500 input games 266466 rows
+part_0011500.parquet 500 games 277463 rows native max error 0.00018513995552063567 SHA-256 verified
+part_0012000.parquet 240/500 input games 135766 rows
+part_0012000.parquet 480/500 input games 271230 rows
+part_0012000.parquet 500 games 282656 rows native max error 0.00028196699523930224 SHA-256 verified
+part_0012500.parquet 240/500 input games 134459 rows
+part_0012500.parquet 480/500 input games 269812 rows
+part_0012500.parquet 500 games 281384 rows native max error 0.00014581645584110792 SHA-256 verified
+part_0013000.parquet 240/500 input games 133056 rows
+part_0013000.parquet 496/500 input games 271950 rows
+part_0013000.parquet 500 games 274271 rows native max error 6.28387250900253e-05 SHA-256 verified
+part_0013500.parquet 240/500 input games 134451 rows
+part_0013500.parquet 480/500 input games 269731 rows
+part_0013500.parquet 500 games 280376 rows native max error 0.00016056768989564096 SHA-256 verified
+part_0014000.parquet 240/500 input games 133128 rows
+part_0014000.parquet 480/500 input games 264819 rows
+part_0014000.parquet 500 games 276506 rows native max error 0.0002069270401000578 SHA-256 verified
+part_0014500.parquet 240/500 input games 133773 rows
+part_0014500.parquet 480/500 input games 269681 rows
+part_0014500.parquet 500 games 281429 rows native max error 0.00016008273315432087 SHA-256 verified
+part_0015000.parquet 224/500 input games 128152 rows
+part_0015000.parquet 464/500 input games 263463 rows
+part_0015000.parquet 500 games 283481 rows native max error 0.00017715650558469687 SHA-256 verified
+part_0015500.parquet 240/500 input games 135864 rows
+part_0015500.parquet 480/500 input games 272045 rows
+part_0015500.parquet 500 games 283889 rows native max error 0.0001850771522521888 SHA-256 verified
+part_0016000.parquet 240/500 input games 134477 rows
+part_0016000.parquet 480/500 input games 268955 rows
+part_0016000.parquet 500 games 280647 rows native max error 0.00024140421962737246 SHA-256 verified
+part_0016500.parquet 240/500 input games 129806 rows
+part_0016500.parquet 480/500 input games 261712 rows
+part_0016500.parquet 500 games 273871 rows native max error 0.00033622383880616 SHA-256 verified
+part_0017000.parquet 240/500 input games 134474 rows
+part_0017000.parquet 480/500 input games 267602 rows
+part_0017000.parquet 500 games 279276 rows native max error 0.00029254433631897836 SHA-256 verified
+part_0017500.parquet 240/500 input games 132619 rows
+part_0017500.parquet 480/500 input games 270380 rows
+part_0017500.parquet 500 games 282059 rows native max error 0.00017862075042723857 SHA-256 verified
+part_0018000.parquet 240/500 input games 131063 rows
+part_0018000.parquet 480/500 input games 263573 rows
+part_0018000.parquet 500 games 274546 rows native max error 0.00013344658660890962 SHA-256 verified
+part_0018500.parquet 240/500 input games 132165 rows
+part_0018500.parquet 480/500 input games 269760 rows
+part_0018500.parquet 500 games 281441 rows native max error 0.0001392317790984976 SHA-256 verified
+part_0019000.parquet 240/500 input games 131189 rows
+part_0019000.parquet 496/500 input games 269947 rows
+part_0019000.parquet 500 games 271913 rows native max error 0.00014212023544310504 SHA-256 verified
+part_0019500.parquet 240/500 input games 134339 rows
+part_0019500.parquet 480/500 input games 266876 rows
+part_0019500.parquet 500 games 277768 rows native max error 8.470304870600298e-05 SHA-256 verified
+part_0020000.parquet 240/500 input games 136708 rows
+part_0020000.parquet 480/500 input games 275214 rows
+part_0020000.parquet 500 games 285658 rows native max error 0.00010517484283448231 SHA-256 verified
+part_0020500.parquet 224/500 input games 132824 rows
+part_0020500.parquet 464/500 input games 266816 rows
+part_0020500.parquet 500 games 287499 rows native max error 0.00012740238571162799 SHA-256 verified
+part_0021000.parquet 240/500 input games 133615 rows
+part_0021000.parquet 480/500 input games 269199 rows
+part_0021000.parquet 500 games 281206 rows native max error 0.0004950613231659018 SHA-256 verified
+part_0021500.parquet 240/500 input games 136232 rows
+part_0021500.parquet 480/500 input games 274396 rows
+part_0021500.parquet 500 games 285925 rows native max error 0.00024250062942510198 SHA-256 verified
+part_0022000.parquet 240/500 input games 135019 rows
+part_0022000.parquet 480/500 input games 269820 rows
+part_0022000.parquet 500 games 279794 rows native max error 6.856234359742253e-05 SHA-256 verified
+part_0022500.parquet 240/500 input games 132716 rows
+part_0022500.parquet 480/500 input games 266649 rows
+part_0022500.parquet 500 games 277700 rows native max error 0.00012909991455078984 SHA-256 verified
+part_0023000.parquet 240/500 input games 132641 rows
+part_0023000.parquet 480/500 input games 263878 rows
+part_0023000.parquet 500 games 274661 rows native max error 0.00044214137840270507 SHA-256 verified
+part_0023500.parquet 240/500 input games 133695 rows
+part_0023500.parquet 480/500 input games 269186 rows
+part_0023500.parquet 500 games 279443 rows native max error 9.40571002960161e-05 SHA-256 verified
+part_0024000.parquet 224/500 input games 131436 rows
+part_0024000.parquet 464/500 input games 264886 rows
+part_0024000.parquet 500 games 286004 rows native max error 9.917496109013157e-05 SHA-256 verified
+part_0024500.parquet 240/500 input games 132822 rows
+part_0024500.parquet 480/500 input games 270084 rows
+part_0024500.parquet 500 games 281651 rows native max error 0.00016713881301877453 SHA-256 verified
+part_0025000.parquet 224/500 input games 130890 rows
+part_0025000.parquet 464/500 input games 269466 rows
+part_0025000.parquet 500 games 289356 rows native max error 0.00011979665660857841 SHA-256 verified
+part_0025500.parquet 240/500 input games 135930 rows
+part_0025500.parquet 480/500 input games 268840 rows
+part_0025500.parquet 500 games 280220 rows native max error 0.0001569894752502382 SHA-256 verified
+part_0026000.parquet 240/500 input games 131293 rows
+part_0026000.parquet 480/500 input games 266833 rows
+part_0026000.parquet 500 games 278092 rows native max error 0.0001878993721008415 SHA-256 verified
+part_0026500.parquet 240/500 input games 135592 rows
+part_0026500.parquet 480/500 input games 269206 rows
+part_0026500.parquet 500 games 280829 rows native max error 6.378600692746872e-05 SHA-256 verified
+part_0027000.parquet 240/500 input games 133462 rows
+part_0027000.parquet 480/500 input games 269774 rows
+part_0027000.parquet 500 games 282430 rows native max error 7.897687816618704e-05 SHA-256 verified
+part_0027500.parquet 240/500 input games 134767 rows
+part_0027500.parquet 480/500 input games 268019 rows
+part_0027500.parquet 500 games 279957 rows native max error 0.0002441928596496057 SHA-256 verified
+part_0028000.parquet 240/500 input games 131189 rows
+part_0028000.parquet 480/500 input games 264125 rows
+part_0028000.parquet 500 games 275393 rows native max error 0.00012189170837406671 SHA-256 verified
+part_0028500.parquet 240/500 input games 135310 rows
+part_0028500.parquet 480/500 input games 266847 rows
+part_0028500.parquet 500 games 279105 rows native max error 0.00023004793739317408 SHA-256 verified
+part_0029000.parquet 240/500 input games 133616 rows
+part_0029000.parquet 480/500 input games 265253 rows
+part_0029000.parquet 500 games 276892 rows native max error 5.9574577331522605e-05 SHA-256 verified
+part_0029500.parquet 240/500 input games 134167 rows
+part_0029500.parquet 480/500 input games 269009 rows
+part_0029500.parquet 500 games 279541 rows native max error 0.00011691953277592759 SHA-256 verified
+part_0030000.parquet 240/500 input games 138481 rows
+part_0030000.parquet 480/500 input games 273521 rows
+part_0030000.parquet 500 games 283740 rows native max error 0.00015333663177491408 SHA-256 verified
+part_0030500.parquet 240/500 input games 130481 rows
+part_0030500.parquet 480/500 input games 264176 rows
+part_0030500.parquet 500 games 275261 rows native max error 0.00017294840621950858 SHA-256 verified
+part_0031000.parquet 240/500 input games 133620 rows
+part_0031000.parquet 480/500 input games 268844 rows
+part_0031000.parquet 500 games 280607 rows native max error 0.00012108501815799588 SHA-256 verified
+part_0031500.parquet 240/500 input games 133912 rows
+part_0031500.parquet 480/500 input games 268283 rows
+part_0031500.parquet 500 games 279025 rows native max error 0.0003049377002716236 SHA-256 verified
+part_0032000.parquet 240/500 input games 132849 rows
+part_0032000.parquet 480/500 input games 268249 rows
+part_0032000.parquet 500 games 278998 rows native max error 9.958988952640802e-05 SHA-256 verified
+part_0032500.parquet 240/500 input games 133398 rows
+part_0032500.parquet 496/500 input games 271432 rows
+part_0032500.parquet 500 games 273402 rows native max error 0.00025688451385497135 SHA-256 verified
+part_0033000.parquet 240/500 input games 132754 rows
+part_0033000.parquet 480/500 input games 270566 rows
+part_0033000.parquet 500 games 281052 rows native max error 0.00029058460235598105 SHA-256 verified
+part_0033500.parquet 240/500 input games 129790 rows
+part_0033500.parquet 480/500 input games 263555 rows
+part_0033500.parquet 500 games 275081 rows native max error 0.00031237031936648396 SHA-256 verified
+part_0034000.parquet 240/500 input games 132832 rows
+part_0034000.parquet 480/500 input games 266141 rows
+part_0034000.parquet 500 games 278301 rows native max error 0.0002785900993347301 SHA-256 verified
+part_0034500.parquet 240/500 input games 136401 rows
+part_0034500.parquet 480/500 input games 271917 rows
+part_0034500.parquet 500 games 283469 rows native max error 0.00013359794235234812 SHA-256 verified
+part_0035000.parquet 240/500 input games 134391 rows
+part_0035000.parquet 480/500 input games 270745 rows
+part_0035000.parquet 500 games 282323 rows native max error 0.0001928237743377692 SHA-256 verified
+part_0035500.parquet 240/500 input games 136039 rows
+part_0035500.parquet 480/500 input games 267910 rows
+part_0035500.parquet 500 games 278656 rows native max error 0.00016247607803343556 SHA-256 verified
+part_0036000.parquet 240/500 input games 135998 rows
+part_0036000.parquet 480/500 input games 267116 rows
+part_0036000.parquet 500 games 278617 rows native max error 0.00011925117683408981 SHA-256 verified
+part_0036500.parquet 240/500 input games 134518 rows
+part_0036500.parquet 480/500 input games 270748 rows
+part_0036500.parquet 500 games 280711 rows native max error 0.00017586060142515958 SHA-256 verified
+part_0037000.parquet 224/500 input games 130296 rows
+part_0037000.parquet 464/500 input games 267102 rows
+part_0037000.parquet 500 games 287074 rows native max error 0.00021212741088871834 SHA-256 verified
+part_0037500.parquet 240/500 input games 136470 rows
+part_0037500.parquet 480/500 input games 271607 rows
+part_0037500.parquet 500 games 282840 rows native max error 0.00014711806678774364 SHA-256 verified
+part_0038000.parquet 224/500 input games 130098 rows
+part_0038000.parquet 464/500 input games 264059 rows
+part_0038000.parquet 500 games 284267 rows native max error 0.0001773373470306261 SHA-256 verified
+part_0038500.parquet 240/500 input games 136173 rows
+part_0038500.parquet 480/500 input games 268137 rows
+part_0038500.parquet 500 games 279823 rows native max error 0.0001351540451050015 SHA-256 verified
+part_0039000.parquet 240/500 input games 133406 rows
+part_0039000.parquet 480/500 input games 269071 rows
+part_0039000.parquet 500 games 279588 rows native max error 0.00020049043655390175 SHA-256 verified
+part_0039500.parquet 224/500 input games 128489 rows
+part_0039500.parquet 464/500 input games 262478 rows
+part_0039500.parquet 500 games 283915 rows native max error 9.644754791260368e-05 SHA-256 verified
+part_0040000.parquet 240/500 input games 133973 rows
+part_0040000.parquet 480/500 input games 269837 rows
+part_0040000.parquet 500 games 281645 rows native max error 0.0001863744964599734 SHA-256 verified
+part_0040500.parquet 240/500 input games 132703 rows
+part_0040500.parquet 480/500 input games 266519 rows
+part_0040500.parquet 500 games 277366 rows native max error 0.000269092517852787 SHA-256 verified
+part_0041000.parquet 240/500 input games 133585 rows
+part_0041000.parquet 480/500 input games 266339 rows
+part_0041000.parquet 500 games 278070 rows native max error 0.0001732272148132208 SHA-256 verified
+part_0041500.parquet 240/500 input games 130542 rows
+part_0041500.parquet 480/500 input games 265144 rows
+part_0041500.parquet 500 games 277053 rows native max error 0.00012420993041994954 SHA-256 verified
+part_0042000.parquet 240/500 input games 136073 rows
+part_0042000.parquet 480/500 input games 269789 rows
+part_0042000.parquet 500 games 280443 rows native max error 0.00011816082382198889 SHA-256 verified
+part_0042500.parquet 240/500 input games 130378 rows
+part_0042500.parquet 480/500 input games 262766 rows
+part_0042500.parquet 500 games 273759 rows native max error 6.682014846803863e-05 SHA-256 verified
+part_0043000.parquet 240/500 input games 134125 rows
+part_0043000.parquet 480/500 input games 271890 rows
+part_0043000.parquet 500 games 283026 rows native max error 0.000122080272674574 SHA-256 verified
+part_0043500.parquet 240/500 input games 130596 rows
+part_0043500.parquet 480/500 input games 260337 rows
+part_0043500.parquet 500 games 271874 rows native max error 0.00014590321350099744 SHA-256 verified
+part_0044000.parquet 240/500 input games 131098 rows
+part_0044000.parquet 480/500 input games 263711 rows
+part_0044000.parquet 500 games 275317 rows native max error 0.00018203990745546683 SHA-256 verified
+part_0044500.parquet 224/500 input games 127444 rows
+part_0044500.parquet 464/500 input games 262454 rows
+part_0044500.parquet 500 games 282113 rows native max error 0.00023988812828062978 SHA-256 verified
+part_0045000.parquet 240/500 input games 135760 rows
+part_0045000.parquet 480/500 input games 273705 rows
+part_0045000.parquet 500 games 284789 rows native max error 0.00012886474990847496 SHA-256 verified
+part_0045500.parquet 224/500 input games 128237 rows
+part_0045500.parquet 448/500 input games 258185 rows
+part_0045500.parquet 500 games 288508 rows native max error 0.0001017614479065232 SHA-256 verified
+part_0046000.parquet 240/500 input games 134211 rows
+part_0046000.parquet 480/500 input games 267507 rows
+part_0046000.parquet 500 games 279677 rows native max error 0.00020097885894776457 SHA-256 verified
+part_0046500.parquet 240/500 input games 138285 rows
+part_0046500.parquet 480/500 input games 274884 rows
+part_0046500.parquet 500 games 286264 rows native max error 0.00014683774566648378 SHA-256 verified
+part_0047000.parquet 224/500 input games 129435 rows
+part_0047000.parquet 464/500 input games 267090 rows
+part_0047000.parquet 500 games 287953 rows native max error 5.7386711120654965e-05 SHA-256 verified
+part_0047500.parquet 224/500 input games 128252 rows
+part_0047500.parquet 464/500 input games 264664 rows
+part_0047500.parquet 500 games 283690 rows native max error 0.0003791446495056139 SHA-256 verified
+part_0048000.parquet 240/500 input games 133590 rows
+part_0048000.parquet 480/500 input games 265229 rows
+part_0048000.parquet 500 games 275693 rows native max error 0.000208264400482161 SHA-256 verified
+part_0048500.parquet 240/500 input games 132385 rows
+part_0048500.parquet 480/500 input games 266920 rows
+part_0048500.parquet 500 games 277828 rows native max error 0.00011268202590941634 SHA-256 verified
+part_0049000.parquet 240/500 input games 134504 rows
+part_0049000.parquet 480/500 input games 266490 rows
+part_0049000.parquet 500 games 277453 rows native max error 0.00016201454925535153 SHA-256 verified
+part_0049500.parquet 240/500 input games 134275 rows
+part_0049500.parquet 480/500 input games 267128 rows
+part_0049500.parquet 500 games 278809 rows native max error 0.00016478911209105718 SHA-256 verified
+part_0050000.parquet 240/500 input games 132788 rows
+part_0050000.parquet 480/500 input games 266906 rows
+part_0050000.parquet 500 games 277695 rows native max error 0.00021609611129758122 SHA-256 verified
+part_0050500.parquet 240/500 input games 135827 rows
+part_0050500.parquet 480/500 input games 269848 rows
+part_0050500.parquet 500 games 281003 rows native max error 0.00010477492141724998 SHA-256 verified
+part_0051000.parquet 240/500 input games 135314 rows
+part_0051000.parquet 480/500 input games 272026 rows
+part_0051000.parquet 500 games 284276 rows native max error 0.0003022317123413387 SHA-256 verified
+part_0051500.parquet 240/500 input games 133408 rows
+part_0051500.parquet 480/500 input games 267491 rows
+part_0051500.parquet 500 games 278439 rows native max error 0.00020282994651793507 SHA-256 verified
+part_0052000.parquet 224/500 input games 129730 rows
+part_0052000.parquet 464/500 input games 267782 rows
+part_0052000.parquet 500 games 288565 rows native max error 0.00043956977081299753 SHA-256 verified
+part_0052500.parquet 240/500 input games 135011 rows
+part_0052500.parquet 480/500 input games 271174 rows
+part_0052500.parquet 500 games 282186 rows native max error 0.00023035870742793563 SHA-256 verified
+part_0053000.parquet 240/500 input games 131414 rows
+part_0053000.parquet 480/500 input games 266043 rows
+part_0053000.parquet 500 games 277150 rows native max error 0.000221062230110175 SHA-256 verified
+part_0053500.parquet 224/500 input games 127660 rows
+part_0053500.parquet 464/500 input games 264034 rows
+part_0053500.parquet 500 games 285280 rows native max error 0.0005812965698241968 SHA-256 verified
+part_0054000.parquet 240/500 input games 134442 rows
+part_0054000.parquet 480/500 input games 272139 rows
+part_0054000.parquet 500 games 282363 rows native max error 0.00015508728027341379 SHA-256 verified
+part_0054500.parquet 240/500 input games 134959 rows
+part_0054500.parquet 480/500 input games 270993 rows
+part_0054500.parquet 500 games 282659 rows native max error 0.0002825231018066532 SHA-256 verified
+part_0055000.parquet 224/500 input games 128029 rows
+part_0055000.parquet 464/500 input games 262808 rows
+part_0055000.parquet 500 games 281470 rows native max error 0.00015258515930177685 SHA-256 verified
+part_0055500.parquet 240/500 input games 135794 rows
+part_0055500.parquet 480/500 input games 268439 rows
+part_0055500.parquet 500 games 279690 rows native max error 0.00020311883544921194 SHA-256 verified
+part_0056000.parquet 240/500 input games 133227 rows
+part_0056000.parquet 480/500 input games 268065 rows
+part_0056000.parquet 500 games 278941 rows native max error 0.00025641923141483947 SHA-256 verified
+part_0056500.parquet 224/500 input games 127158 rows
+part_0056500.parquet 464/500 input games 263943 rows
+part_0056500.parquet 500 games 284300 rows native max error 0.0001641230869293131 SHA-256 verified
+part_0057000.parquet 224/500 input games 129012 rows
+part_0057000.parquet 464/500 input games 265798 rows
+part_0057000.parquet 500 games 287316 rows native max error 0.0007993038215637349 SHA-256 verified
+part_0057500.parquet 240/500 input games 134382 rows
+part_0057500.parquet 480/500 input games 270920 rows
+part_0057500.parquet 500 games 283054 rows native max error 0.00012765036773676464 SHA-256 verified
+part_0058000.parquet 224/500 input games 127074 rows
+part_0058000.parquet 464/500 input games 261831 rows
+part_0058000.parquet 500 games 283155 rows native max error 0.00012219714355465872 SHA-256 verified
+part_0058500.parquet 240/500 input games 134835 rows
+part_0058500.parquet 480/500 input games 267696 rows
+part_0058500.parquet 500 games 279076 rows native max error 0.00016246913146972242 SHA-256 verified
+part_0059000.parquet 240/500 input games 136335 rows
+part_0059000.parquet 480/500 input games 270943 rows
+part_0059000.parquet 500 games 282271 rows native max error 8.011200714108657e-05 SHA-256 verified
+part_0059500.parquet 224/500 input games 128164 rows
+part_0059500.parquet 464/500 input games 263715 rows
+part_0059500.parquet 500 games 283594 rows native max error 4.7851142406463154e-05 SHA-256 verified
+part_0060000.parquet 240/500 input games 135149 rows
+part_0060000.parquet 480/500 input games 272267 rows
+part_0060000.parquet 500 games 284222 rows native max error 0.00016552987289430998 SHA-256 verified
+part_0060500.parquet 240/500 input games 136262 rows
+part_0060500.parquet 464/500 input games 266052 rows
+part_0060500.parquet 500 games 286756 rows native max error 0.0007647828979492344 SHA-256 verified
+part_0061000.parquet 240/500 input games 134199 rows
+part_0061000.parquet 480/500 input games 270480 rows
+part_0061000.parquet 500 games 282923 rows native max error 0.00012624325942994785 SHA-256 verified
+part_0061500.parquet 240/500 input games 137121 rows
+part_0061500.parquet 480/500 input games 272219 rows
+part_0061500.parquet 500 games 283464 rows native max error 0.00011960417556766689 SHA-256 verified
+part_0062000.parquet 240/500 input games 131086 rows
+part_0062000.parquet 496/500 input games 270042 rows
+part_0062000.parquet 500 games 272261 rows native max error 0.00016157763576507556 SHA-256 verified
+part_0062500.parquet 224/500 input games 127847 rows
+part_0062500.parquet 464/500 input games 264709 rows
+part_0062500.parquet 500 games 285888 rows native max error 6.86403961182025e-05 SHA-256 verified
+part_0063000.parquet 240/500 input games 138187 rows
+part_0063000.parquet 480/500 input games 274079 rows
+part_0063000.parquet 500 games 285127 rows native max error 0.0001770866699218887 SHA-256 verified
+part_0063500.parquet 240/500 input games 130909 rows
+part_0063500.parquet 480/500 input games 266672 rows
+part_0063500.parquet 500 games 277610 rows native max error 0.0001467720146179352 SHA-256 verified
+part_0064000.parquet 240/500 input games 133561 rows
+part_0064000.parquet 480/500 input games 267795 rows
+part_0064000.parquet 500 games 279540 rows native max error 0.0001692079467773555 SHA-256 verified
+part_0064500.parquet 240/500 input games 131962 rows
+part_0064500.parquet 480/500 input games 264610 rows
+part_0064500.parquet 500 games 275895 rows native max error 0.00011751483154298636 SHA-256 verified
+part_0065000.parquet 240/500 input games 136702 rows
+part_0065000.parquet 480/500 input games 273829 rows
+part_0065000.parquet 500 games 284479 rows native max error 7.893509292600243e-05 SHA-256 verified
+part_0065500.parquet 240/500 input games 132974 rows
+part_0065500.parquet 480/500 input games 270640 rows
+part_0065500.parquet 500 games 281143 rows native max error 0.00020491151428225773 SHA-256 verified
+part_0066000.parquet 240/500 input games 137393 rows
+part_0066000.parquet 480/500 input games 272482 rows
+part_0066000.parquet 500 games 284634 rows native max error 0.00013464039421079432 SHA-256 verified
+part_0066500.parquet 240/500 input games 132905 rows
+part_0066500.parquet 480/500 input games 270778 rows
+part_0066500.parquet 500 games 282120 rows native max error 0.00024943688964840227 SHA-256 verified
+part_0067000.parquet 240/500 input games 131320 rows
+part_0067000.parquet 480/500 input games 267880 rows
+part_0067000.parquet 500 games 279588 rows native max error 0.00016609329223632452 SHA-256 verified
+part_0067500.parquet 240/500 input games 136301 rows
+part_0067500.parquet 480/500 input games 270928 rows
+part_0067500.parquet 500 games 282133 rows native max error 0.00044715251922605725 SHA-256 verified
+part_0068000.parquet 240/500 input games 133180 rows
+part_0068000.parquet 480/500 input games 268742 rows
+part_0068000.parquet 500 games 279627 rows native max error 0.0002555863246917478 SHA-256 verified
+part_0068500.parquet 240/500 input games 132322 rows
+part_0068500.parquet 480/500 input games 264315 rows
+part_0068500.parquet 500 games 274857 rows native max error 0.00010603091096877959 SHA-256 verified
+part_0069000.parquet 240/500 input games 135581 rows
+part_0069000.parquet 480/500 input games 272210 rows
+part_0069000.parquet 500 games 283499 rows native max error 3.7169359207153696e-05 SHA-256 verified
+part_0069500.parquet 224/500 input games 131481 rows
+part_0069500.parquet 464/500 input games 264500 rows
+part_0069500.parquet 500 games 283363 rows native max error 9.281682586670392e-05 SHA-256 verified
+part_0070000.parquet 240/500 input games 134597 rows
+part_0070000.parquet 480/500 input games 269195 rows
+part_0070000.parquet 500 games 279694 rows native max error 0.00019647573852543676 SHA-256 verified
+part_0070500.parquet 240/500 input games 134698 rows
+part_0070500.parquet 480/500 input games 272531 rows
+part_0070500.parquet 500 games 283837 rows native max error 0.0004150918617248367 SHA-256 verified
+part_0071000.parquet 224/500 input games 128196 rows
+part_0071000.parquet 448/500 input games 257887 rows
+part_0071000.parquet 500 games 286481 rows native max error 0.00018736510086059255 SHA-256 verified
+part_0071500.parquet 240/500 input games 134325 rows
+part_0071500.parquet 480/500 input games 272768 rows
+part_0071500.parquet 500 games 284403 rows native max error 0.0001506073684692799 SHA-256 verified
+part_0072000.parquet 240/500 input games 135690 rows
+part_0072000.parquet 480/500 input games 271525 rows
+part_0072000.parquet 500 games 282948 rows native max error 8.723391532899916e-05 SHA-256 verified
+part_0072500.parquet 240/500 input games 137019 rows
+part_0072500.parquet 480/500 input games 269989 rows
+part_0072500.parquet 500 games 279367 rows native max error 0.00010908491134642428 SHA-256 verified
+part_0073000.parquet 224/500 input games 127650 rows
+part_0073000.parquet 464/500 input games 264056 rows
+part_0073000.parquet 500 games 283279 rows native max error 0.00015061955642703406 SHA-256 verified
+part_0073500.parquet 240/500 input games 136801 rows
+part_0073500.parquet 464/500 input games 266559 rows
+part_0073500.parquet 500 games 286804 rows native max error 0.00014446790313715763 SHA-256 verified
+part_0074000.parquet 240/500 input games 132712 rows
+part_0074000.parquet 480/500 input games 267322 rows
+part_0074000.parquet 500 games 278512 rows native max error 0.00016718503189083744 SHA-256 verified
+part_0074500.parquet 240/500 input games 130790 rows
+part_0074500.parquet 464/500 input games 260628 rows
+part_0074500.parquet 500 games 281150 rows native max error 0.00020394075775143072 SHA-256 verified
+part_0075000.parquet 240/500 input games 133294 rows
+part_0075000.parquet 480/500 input games 271287 rows
+part_0075000.parquet 500 games 283175 rows native max error 0.00013241465377811235 SHA-256 verified
+part_0075500.parquet 240/500 input games 133826 rows
+part_0075500.parquet 464/500 input games 263113 rows
+part_0075500.parquet 500 games 284097 rows native max error 0.0001258779678344757 SHA-256 verified
+part_0076000.parquet 240/500 input games 136189 rows
+part_0076000.parquet 480/500 input games 272249 rows
+part_0076000.parquet 500 games 283178 rows native max error 0.0002504446525573578 SHA-256 verified
+part_0076500.parquet 240/500 input games 136130 rows
+part_0076500.parquet 480/500 input games 267877 rows
+part_0076500.parquet 500 games 278151 rows native max error 0.00012933843803403233 SHA-256 verified
+part_0077000.parquet 224/500 input games 131352 rows
+part_0077000.parquet 464/500 input games 267909 rows
+part_0077000.parquet 500 games 288397 rows native max error 0.0004207346668243517 SHA-256 verified
+part_0077500.parquet 240/500 input games 136433 rows
+part_0077500.parquet 480/500 input games 272468 rows
+part_0077500.parquet 500 games 284527 rows native max error 5.470901298521014e-05 SHA-256 verified
+part_0078000.parquet 240/500 input games 137018 rows
+part_0078000.parquet 480/500 input games 269684 rows
+part_0078000.parquet 500 games 280592 rows native max error 4.511220550534878e-05 SHA-256 verified
+part_0078500.parquet 240/500 input games 136837 rows
+part_0078500.parquet 464/500 input games 267717 rows
+part_0078500.parquet 500 games 288915 rows native max error 0.00014252185058594158 SHA-256 verified
+part_0079000.parquet 240/500 input games 132489 rows
+part_0079000.parquet 480/500 input games 266165 rows
+part_0079000.parquet 500 games 277263 rows native max error 0.00023722391700742307 SHA-256 verified
+part_0079500.parquet 224/500 input games 128068 rows
+part_0079500.parquet 464/500 input games 265073 rows
+part_0079500.parquet 500 games 286417 rows native max error 9.546805572507866e-05 SHA-256 verified
+part_0080000.parquet 240/500 input games 133758 rows
+part_0080000.parquet 480/500 input games 265463 rows
+part_0080000.parquet 500 games 277404 rows native max error 0.00020377814579009002 SHA-256 verified
+part_0080500.parquet 224/500 input games 128136 rows
+part_0080500.parquet 464/500 input games 262958 rows
+part_0080500.parquet 500 games 284543 rows native max error 0.00022304607009893118 SHA-256 verified
+part_0081000.parquet 240/500 input games 137084 rows
+part_0081000.parquet 464/500 input games 267021 rows
+part_0081000.parquet 500 games 288097 rows native max error 0.00016783374786377703 SHA-256 verified
+part_0081500.parquet 240/500 input games 137589 rows
+part_0081500.parquet 480/500 input games 271831 rows
+part_0081500.parquet 500 games 283151 rows native max error 0.00015870346832280724 SHA-256 verified
+part_0082000.parquet 224/500 input games 127418 rows
+part_0082000.parquet 448/500 input games 256898 rows
+part_0082000.parquet 500 games 285503 rows native max error 7.396136093140715e-05 SHA-256 verified
+part_0082500.parquet 240/500 input games 135343 rows
+part_0082500.parquet 480/500 input games 268584 rows
+part_0082500.parquet 500 games 281342 rows native max error 5.636748981474593e-05 SHA-256 verified
+part_0083000.parquet 240/500 input games 133032 rows
+part_0083000.parquet 480/500 input games 271359 rows
+part_0083000.parquet 500 games 282091 rows native max error 9.487638568878021e-05 SHA-256 verified
+part_0083500.parquet 224/500 input games 127889 rows
+part_0083500.parquet 464/500 input games 264786 rows
+part_0083500.parquet 500 games 284497 rows native max error 6.44968376159738e-05 SHA-256 verified
+part_0084000.parquet 240/500 input games 130769 rows
+part_0084000.parquet 480/500 input games 265528 rows
+part_0084000.parquet 500 games 277301 rows native max error 0.0001225278320312606 SHA-256 verified
+part_0084500.parquet 240/500 input games 137841 rows
+part_0084500.parquet 480/500 input games 268987 rows
+part_0084500.parquet 500 games 279530 rows native max error 0.00012365683746340395 SHA-256 verified
+part_0085000.parquet 240/500 input games 133835 rows
+part_0085000.parquet 480/500 input games 269453 rows
+part_0085000.parquet 500 games 279942 rows native max error 0.00026532315635680037 SHA-256 verified
+part_0085500.parquet 240/500 input games 133075 rows
+part_0085500.parquet 480/500 input games 267819 rows
+part_0085500.parquet 500 games 279352 rows native max error 0.0001964054679870486 SHA-256 verified
+part_0086000.parquet 240/500 input games 136526 rows
+part_0086000.parquet 480/500 input games 274231 rows
+part_0086000.parquet 500 games 285335 rows native max error 0.00020065253448486864 SHA-256 verified
+part_0086500.parquet 240/500 input games 132564 rows
+part_0086500.parquet 480/500 input games 267435 rows
+part_0086500.parquet 500 games 278377 rows native max error 0.000216079744339015 SHA-256 verified
+part_0087000.parquet 240/500 input games 130423 rows
+part_0087000.parquet 480/500 input games 265526 rows
+part_0087000.parquet 500 games 277717 rows native max error 0.0004299566307067737 SHA-256 verified
+part_0087500.parquet 240/500 input games 135676 rows
+part_0087500.parquet 480/500 input games 267657 rows
+part_0087500.parquet 500 games 278769 rows native max error 0.00012786026763911273 SHA-256 verified
+part_0088000.parquet 240/500 input games 135481 rows
+part_0088000.parquet 464/500 input games 265646 rows
+part_0088000.parquet 500 games 286500 rows native max error 8.280768203738909e-05 SHA-256 verified
+part_0088500.parquet 240/500 input games 132596 rows
+part_0088500.parquet 480/500 input games 270011 rows
+part_0088500.parquet 500 games 282311 rows native max error 0.0005939823265075361 SHA-256 verified
+part_0089000.parquet 224/500 input games 127855 rows
+part_0089000.parquet 464/500 input games 261890 rows
+part_0089000.parquet 500 games 282218 rows native max error 0.00028862733745574354 SHA-256 verified
+part_0089500.parquet 224/500 input games 128467 rows
+part_0089500.parquet 464/500 input games 263507 rows
+part_0089500.parquet 500 games 284780 rows native max error 0.00010308283996585121 SHA-256 verified
+part_0090000.parquet 224/500 input games 128010 rows
+part_0090000.parquet 464/500 input games 259273 rows
+part_0090000.parquet 500 games 279979 rows native max error 0.00033506470489502727 SHA-256 verified
+part_0090500.parquet 240/500 input games 135695 rows
+part_0090500.parquet 480/500 input games 268399 rows
+part_0090500.parquet 500 games 279551 rows native max error 0.00016130288887022948 SHA-256 verified
+part_0091000.parquet 240/500 input games 138513 rows
+part_0091000.parquet 480/500 input games 276310 rows
+part_0091000.parquet 500 games 287710 rows native max error 0.0002018993682861847 SHA-256 verified
+part_0091500.parquet 240/500 input games 135448 rows
+part_0091500.parquet 480/500 input games 270387 rows
+part_0091500.parquet 500 games 282005 rows native max error 0.0001737670249938872 SHA-256 verified
+part_0092000.parquet 240/500 input games 134309 rows
+part_0092000.parquet 480/500 input games 269797 rows
+part_0092000.parquet 500 games 282380 rows native max error 0.00010886641311647072 SHA-256 verified
+part_0092500.parquet 240/500 input games 130338 rows
+part_0092500.parquet 480/500 input games 262659 rows
+part_0092500.parquet 500 games 273190 rows native max error 0.0003403339061737176 SHA-256 verified
+part_0093000.parquet 240/500 input games 133063 rows
+part_0093000.parquet 480/500 input games 267417 rows
+part_0093000.parquet 500 games 278866 rows native max error 0.00020698674774166648 SHA-256 verified
+part_0093500.parquet 240/500 input games 133479 rows
+part_0093500.parquet 480/500 input games 269152 rows
+part_0093500.parquet 500 games 280627 rows native max error 0.0003122278251648236 SHA-256 verified
+part_0094000.parquet 240/500 input games 129627 rows
+part_0094000.parquet 480/500 input games 266345 rows
+part_0094000.parquet 500 games 278100 rows native max error 9.029812240601842e-05 SHA-256 verified
+part_0094500.parquet 240/500 input games 131869 rows
+part_0094500.parquet 480/500 input games 264583 rows
+part_0094500.parquet 500 games 275723 rows native max error 0.00023005263900754969 SHA-256 verified
+part_0095000.parquet 240/500 input games 136777 rows
+part_0095000.parquet 480/500 input games 269837 rows
+part_0095000.parquet 500 games 280745 rows native max error 0.00027823617553712765 SHA-256 verified
+part_0095500.parquet 240/500 input games 134292 rows
+part_0095500.parquet 480/500 input games 269378 rows
+part_0095500.parquet 500 games 279960 rows native max error 0.00022735720062261322 SHA-256 verified
+part_0096000.parquet 224/500 input games 127200 rows
+part_0096000.parquet 464/500 input games 257702 rows
+part_0096000.parquet 500 games 278107 rows native max error 0.00019121642494202007 SHA-256 verified
+part_0096500.parquet 240/500 input games 130199 rows
+part_0096500.parquet 480/500 input games 263466 rows
+part_0096500.parquet 500 games 275035 rows native max error 3.315819931026809e-05 SHA-256 verified
+part_0097000.parquet 240/500 input games 133362 rows
+part_0097000.parquet 480/500 input games 270512 rows
+part_0097000.parquet 500 games 280776 rows native max error 0.00016224201965331364 SHA-256 verified
+part_0097500.parquet 224/500 input games 128441 rows
+part_0097500.parquet 464/500 input games 262969 rows
+part_0097500.parquet 500 games 282469 rows native max error 0.0002416943778991154 SHA-256 verified
+part_0098000.parquet 240/500 input games 133337 rows
+part_0098000.parquet 480/500 input games 270580 rows
+part_0098000.parquet 500 games 282289 rows native max error 0.00012484021377567878 SHA-256 verified
+part_0098500.parquet 240/500 input games 130630 rows
+part_0098500.parquet 480/500 input games 264695 rows
+part_0098500.parquet 500 games 276408 rows native max error 0.00022727246856690808 SHA-256 verified
+part_0099000.parquet 224/500 input games 127164 rows
+part_0099000.parquet 464/500 input games 258700 rows
+part_0099000.parquet 500 games 278953 rows native max error 0.0002102126483917166 SHA-256 verified
+part_0099500.parquet 240/500 input games 132722 rows
+part_0099500.parquet 464/500 input games 261058 rows
+part_0099500.parquet 500 games 280649 rows native max error 0.00024041318511963672 SHA-256 verified
+part_0100000.parquet 240/500 input games 136372 rows
+part_0100000.parquet 480/500 input games 271159 rows
+part_0100000.parquet 500 games 281978 rows native max error 5.7124996185292654e-05 SHA-256 verified
+part_0100500.parquet 224/500 input games 127361 rows
+part_0100500.parquet 464/500 input games 262598 rows
+part_0100500.parquet 500 games 282462 rows native max error 0.00021767310333253853 SHA-256 verified
+part_0101000.parquet 240/500 input games 134446 rows
+part_0101000.parquet 480/500 input games 271117 rows
+part_0101000.parquet 500 games 281374 rows native max error 0.00027351117515564405 SHA-256 verified
+part_0101500.parquet 240/500 input games 133974 rows
+part_0101500.parquet 480/500 input games 269918 rows
+part_0101500.parquet 500 games 280809 rows native max error 0.0001826153602599856 SHA-256 verified
+part_0102000.parquet 240/500 input games 133095 rows
+part_0102000.parquet 480/500 input games 267192 rows
+part_0102000.parquet 500 games 278653 rows native max error 0.0001754679718017349 SHA-256 verified
+part_0102500.parquet 240/500 input games 133611 rows
+part_0102500.parquet 480/500 input games 266389 rows
+part_0102500.parquet 500 games 277457 rows native max error 0.0001687265930175874 SHA-256 verified
+part_0103000.parquet 240/500 input games 133943 rows
+part_0103000.parquet 480/500 input games 267852 rows
+part_0103000.parquet 500 games 281108 rows native max error 0.00018502607345582955 SHA-256 verified
+part_0103500.parquet 224/500 input games 127155 rows
+part_0103500.parquet 464/500 input games 259967 rows
+part_0103500.parquet 500 games 278815 rows native max error 0.00023452624654769771 SHA-256 verified
+part_0104000.parquet 224/500 input games 127883 rows
+part_0104000.parquet 464/500 input games 263100 rows
+part_0104000.parquet 500 games 283731 rows native max error 0.0001752317276000892 SHA-256 verified
+part_0104500.parquet 240/500 input games 135497 rows
+part_0104500.parquet 464/500 input games 265837 rows
+part_0104500.parquet 500 games 285892 rows native max error 0.00011968765640257839 SHA-256 verified
+part_0105000.parquet 224/500 input games 126207 rows
+part_0105000.parquet 464/500 input games 260414 rows
+part_0105000.parquet 500 games 280978 rows native max error 0.00011381556320189112 SHA-256 verified
+part_0105500.parquet 224/500 input games 128250 rows
+part_0105500.parquet 464/500 input games 261523 rows
+part_0105500.parquet 500 games 282035 rows native max error 0.00013986189270021043 SHA-256 verified
+part_0106000.parquet 240/500 input games 133022 rows
+part_0106000.parquet 480/500 input games 265185 rows
+part_0106000.parquet 500 games 275837 rows native max error 0.00021768416595457918 SHA-256 verified
+part_0106500.parquet 240/500 input games 135393 rows
+part_0106500.parquet 464/500 input games 264779 rows
+part_0106500.parquet 500 games 285637 rows native max error 0.00017270310211181528 SHA-256 verified
+part_0107000.parquet 240/500 input games 133226 rows
+part_0107000.parquet 480/500 input games 266221 rows
+part_0107000.parquet 500 games 277089 rows native max error 0.00015953806304930263 SHA-256 verified
+part_0107500.parquet 240/500 input games 136534 rows
+part_0107500.parquet 480/500 input games 270612 rows
+part_0107500.parquet 500 games 282650 rows native max error 0.00031319157028197875 SHA-256 verified
+part_0108000.parquet 240/500 input games 131940 rows
+part_0108000.parquet 480/500 input games 266739 rows
+part_0108000.parquet 500 games 278330 rows native max error 0.00012531702041629345 SHA-256 verified
+part_0108500.parquet 224/500 input games 130600 rows
+part_0108500.parquet 464/500 input games 264442 rows
+part_0108500.parquet 500 games 284742 rows native max error 0.00015461190795895696 SHA-256 verified
+part_0109000.parquet 240/500 input games 134484 rows
+part_0109000.parquet 480/500 input games 270471 rows
+part_0109000.parquet 500 games 281026 rows native max error 0.00012413063049315776 SHA-256 verified
+part_0109500.parquet 240/500 input games 136870 rows
+part_0109500.parquet 480/500 input games 268598 rows
+part_0109500.parquet 500 games 279976 rows native max error 0.0001903183746337911 SHA-256 verified
+part_0110000.parquet 224/500 input games 127543 rows
+part_0110000.parquet 464/500 input games 265042 rows
+part_0110000.parquet 500 games 284103 rows native max error 0.00010937020111079221 SHA-256 verified
+part_0110500.parquet 240/500 input games 136060 rows
+part_0110500.parquet 480/500 input games 271840 rows
+part_0110500.parquet 500 games 283153 rows native max error 0.00030616378784176224 SHA-256 verified
+part_0111000.parquet 240/500 input games 137441 rows
+part_0111000.parquet 480/500 input games 275652 rows
+part_0111000.parquet 500 games 286252 rows native max error 0.0001264168281555067 SHA-256 verified
+part_0111500.parquet 224/500 input games 129233 rows
+part_0111500.parquet 464/500 input games 263012 rows
+part_0111500.parquet 500 games 283812 rows native max error 0.0001285896987914814 SHA-256 verified
+part_0112000.parquet 240/500 input games 133896 rows
+part_0112000.parquet 480/500 input games 266773 rows
+part_0112000.parquet 500 games 278208 rows native max error 0.0003147088584899982 SHA-256 verified
+part_0112500.parquet 240/500 input games 135392 rows
+part_0112500.parquet 480/500 input games 270168 rows
+part_0112500.parquet 500 games 281052 rows native max error 0.0001790152435302561 SHA-256 verified
+part_0113000.parquet 240/500 input games 131891 rows
+part_0113000.parquet 480/500 input games 265665 rows
+part_0113000.parquet 500 games 276036 rows native max error 0.00010091714096072124 SHA-256 verified
+part_0113500.parquet 240/500 input games 136743 rows
+part_0113500.parquet 480/500 input games 273315 rows
+part_0113500.parquet 500 games 285193 rows native max error 0.00017297150802614292 SHA-256 verified
+part_0114000.parquet 240/500 input games 133324 rows
+part_0114000.parquet 480/500 input games 267542 rows
+part_0114000.parquet 500 games 280215 rows native max error 0.00020159237670899777 SHA-256 verified
+part_0114500.parquet 224/500 input games 127615 rows
+part_0114500.parquet 464/500 input games 265807 rows
+part_0114500.parquet 500 games 286445 rows native max error 0.0002154701728820374 SHA-256 verified
+part_0115000.parquet 240/500 input games 130301 rows
+part_0115000.parquet 480/500 input games 266885 rows
+part_0115000.parquet 500 games 277655 rows native max error 0.00043044440460204836 SHA-256 verified
+part_0115500.parquet 240/500 input games 133592 rows
+part_0115500.parquet 480/500 input games 269072 rows
+part_0115500.parquet 500 games 280745 rows native max error 0.00016389118576048967 SHA-256 verified
+part_0116000.parquet 240/500 input games 136335 rows
+part_0116000.parquet 480/500 input games 274099 rows
+part_0116000.parquet 500 games 285166 rows native max error 8.950086212156094e-05 SHA-256 verified
+part_0116500.parquet 224/500 input games 128231 rows
+part_0116500.parquet 448/500 input games 257816 rows
+part_0116500.parquet 500 games 285785 rows native max error 7.9898010253876e-05 SHA-256 verified
+part_0117000.parquet 240/500 input games 133468 rows
+part_0117000.parquet 480/500 input games 264750 rows
+part_0117000.parquet 500 games 276205 rows native max error 8.285685729980674e-05 SHA-256 verified
+part_0117500.parquet 189 games 107355 rows native max error 0.0005003567142486398 SHA-256 verified
+{
+  "games": 117689,
+  "rounds": 1270402,
+  "rows": 66122654,
+  "bytes": 10541489382,
+  "new_games": 117689,
+  "new_rounds": 1270402,
+  "new_rows": 66122654,
+  "new_bytes": 10541489382,
+  "complete": true,
+  "shard_complete": true,
+  "shard": 0,
+  "shards": 1,
+  "precision": "fp16",
+  "output_dir": "/content/drive/MyDrive/Projects/GO_AI/runs/mahjong_yaku_v22_fast/fp16/2012",
+  "previous_parts": 0,
+  "new_parts": 236,
+  "input_games": 117689,
+  "xml_errors": 0,
+  "replay_errors": 0,
+  "replay_error_rounds": 0,
+  "replay_error_ids": [],
+  "native_max_abs_error": 0.0007993038215637349,
+  "native_tolerance": 0.003,
+  "seconds": 5147.427113518999,
+  "new_seconds": 5143.794223409001,
+  "games_per_second": 22.87980329080947,
+  "rows_per_second": 12854.840440366186
+}
+New parts including verified Drive writes {'seconds': 5143.794223409001, 'games': 117689, 'rows': 66122654, 'rounds': 1270402, 'rows_per_second': 12854.840440366186, 'games_per_second': 22.87980329080947, 'rounds_per_second': 246.97760929441947, 'required_rounds_per_second': 304.7042824074074, 'projected_hours_by_round': 29.609577964049937, 'projected_hours_by_game': 29.931128542893383, 'ideal_parallel_workers_24h': 2}
+Caching and checking SHA-256 2013.db
+2013.db fp16 shard 0/1 checking input SHA-256
+132,329 input matches
+0 verified, 265 to compute
+part_0000000.parquet 192/500 input games 108136 rows
+part_0000000.parquet 416/500 input games 237847 rows
+part_0000000.parquet 500 games 287438 rows native max error 0.0002689779491424349 SHA-256 verified
+part_0000500.parquet 240/500 input games 136691 rows
+part_0000500.parquet 480/500 input games 268595 rows
+part_0000500.parquet 500 games 280251 rows native max error 0.00013409498596195224 SHA-256 verified
+part_0001000.parquet 240/500 input games 134678 rows
+part_0001000.parquet 480/500 input games 269782 rows
+part_0001000.parquet 500 games 279937 rows native max error 0.00015811722564695874 SHA-256 verified
+part_0001500.parquet 240/500 input games 134725 rows
+part_0001500.parquet 480/500 input games 269150 rows
+part_0001500.parquet 500 games 280009 rows native max error 0.00018476189041138902 SHA-256 verified
+part_0002000.parquet 240/500 input games 130092 rows
+part_0002000.parquet 480/500 input games 265682 rows
+part_0002000.parquet 500 games 276785 rows native max error 0.00016406106185917757 SHA-256 verified
+part_0002500.parquet 240/500 input games 136430 rows
+part_0002500.parquet 480/500 input games 273375 rows
+part_0002500.parquet 500 games 284789 rows native max error 0.00011896028709412754 SHA-256 verified
+part_0003000.parquet 240/500 input games 136301 rows
+part_0003000.parquet 480/500 input games 271769 rows
+part_0003000.parquet 500 games 283136 rows native max error 0.0003435912857055745 SHA-256 verified
+part_0003500.parquet 240/500 input games 134852 rows
+part_0003500.parquet 480/500 input games 265996 rows
+part_0003500.parquet 500 games 278171 rows native max error 0.00016698247528076915 SHA-256 verified
+part_0004000.parquet 240/500 input games 135270 rows
+part_0004000.parquet 480/500 input games 271472 rows
+part_0004000.parquet 500 games 283039 rows native max error 0.00021422129821779823 SHA-256 verified
+part_0004500.parquet 240/500 input games 135196 rows
+part_0004500.parquet 480/500 input games 269073 rows
+part_0004500.parquet 500 games 279758 rows native max error 0.00013520813179018765 SHA-256 verified
+part_0005000.parquet 240/500 input games 133243 rows
+part_0005000.parquet 480/500 input games 270853 rows
+part_0005000.parquet 500 games 282982 rows native max error 0.00033468215179444094 SHA-256 verified
+part_0005500.parquet 240/500 input games 131376 rows
+part_0005500.parquet 480/500 input games 266183 rows
+part_0005500.parquet 500 games 277329 rows native max error 0.00017847307586671413 SHA-256 verified
+part_0006000.parquet 240/500 input games 136744 rows
+part_0006000.parquet 480/500 input games 274498 rows
+part_0006000.parquet 500 games 286754 rows native max error 8.793641662596663e-05 SHA-256 verified
+part_0006500.parquet 240/500 input games 134996 rows
+part_0006500.parquet 480/500 input games 269685 rows
+part_0006500.parquet 500 games 281331 rows native max error 0.0001589324874877729 SHA-256 verified
+part_0007000.parquet 224/500 input games 129266 rows
+part_0007000.parquet 464/500 input games 263245 rows
+part_0007000.parquet 500 games 283852 rows native max error 0.00014545481491090584 SHA-256 verified
+part_0007500.parquet 240/500 input games 136698 rows
+part_0007500.parquet 480/500 input games 273056 rows
+part_0007500.parquet 500 games 283822 rows native max error 0.0001417980995178647 SHA-256 verified
+part_0008000.parquet 224/500 input games 129971 rows
+part_0008000.parquet 464/500 input games 268246 rows
+part_0008000.parquet 500 games 288107 rows native max error 0.0001530545520782578 SHA-256 verified
+part_0008500.parquet 224/500 input games 130177 rows
+part_0008500.parquet 464/500 input games 264873 rows
+part_0008500.parquet 500 games 284905 rows native max error 0.00016851885223390095 SHA-256 verified
+part_0009000.parquet 240/500 input games 132531 rows
+part_0009000.parquet 480/500 input games 264983 rows
+part_0009000.parquet 500 games 276575 rows native max error 0.00018379131317136643 SHA-256 verified
+part_0009500.parquet 240/500 input games 129759 rows
+part_0009500.parquet 480/500 input games 268181 rows
+part_0009500.parquet 500 games 278154 rows native max error 0.00016308886909482956 SHA-256 verified
+part_0010000.parquet 224/500 input games 127719 rows
+part_0010000.parquet 464/500 input games 263392 rows
+part_0010000.parquet 500 games 283975 rows native max error 0.0003282276039123788 SHA-256 verified
+part_0010500.parquet 240/500 input games 134724 rows
+part_0010500.parquet 480/500 input games 269368 rows
+part_0010500.parquet 500 games 280337 rows native max error 0.0003001245880126513 SHA-256 verified
+part_0011000.parquet 240/500 input games 136662 rows
+part_0011000.parquet 480/500 input games 271483 rows
+part_0011000.parquet 500 games 281834 rows native max error 0.0003563857612610133 SHA-256 verified
+part_0011500.parquet 240/500 input games 134202 rows
+part_0011500.parquet 480/500 input games 265728 rows
+part_0011500.parquet 500 games 277357 rows native max error 0.00014682551574707325 SHA-256 verified
+part_0012000.parquet 224/500 input games 128899 rows
+part_0012000.parquet 464/500 input games 265466 rows
+part_0012000.parquet 500 games 287237 rows native max error 0.0001560968780517369 SHA-256 verified
+part_0012500.parquet 240/500 input games 130581 rows
+part_0012500.parquet 480/500 input games 265022 rows
+part_0012500.parquet 500 games 276808 rows native max error 0.00013820877075196303 SHA-256 verified
+part_0013000.parquet 240/500 input games 135186 rows
+part_0013000.parquet 480/500 input games 271187 rows
+part_0013000.parquet 500 games 282366 rows native max error 0.000263150575637805 SHA-256 verified
+part_0013500.parquet 240/500 input games 134019 rows
+part_0013500.parquet 480/500 input games 268339 rows
+part_0013500.parquet 500 games 279152 rows native max error 0.0001467066688537466 SHA-256 verified
+part_0014000.parquet 240/500 input games 129458 rows
+part_0014000.parquet 480/500 input games 264047 rows
+part_0014000.parquet 500 games 274673 rows native max error 8.512196540833017e-05 SHA-256 verified
+part_0014500.parquet 224/500 input games 128639 rows
+part_0014500.parquet 464/500 input games 261280 rows
+part_0014500.parquet 500 games 281956 rows native max error 0.000195627859115588 SHA-256 verified
+part_0015000.parquet 240/500 input games 135354 rows
+part_0015000.parquet 480/500 input games 267458 rows
+part_0015000.parquet 500 games 278348 rows native max error 0.00020812307357787052 SHA-256 verified
+part_0015500.parquet 240/500 input games 136137 rows
+part_0015500.parquet 480/500 input games 268844 rows
+part_0015500.parquet 500 games 280948 rows native max error 0.00025135049629210204 SHA-256 verified
+part_0016000.parquet 240/500 input games 132001 rows
+part_0016000.parquet 480/500 input games 263686 rows
+part_0016000.parquet 500 games 276775 rows native max error 0.00011496908950803242 SHA-256 verified
+part_0016500.parquet 240/500 input games 130438 rows
+part_0016500.parquet 480/500 input games 265622 rows
+part_0016500.parquet 500 games 276564 rows native max error 8.89327945709506e-05 SHA-256 verified
+part_0017000.parquet 240/500 input games 134792 rows
+part_0017000.parquet 480/500 input games 271546 rows
+part_0017000.parquet 500 games 282549 rows native max error 0.0002212807464599953 SHA-256 verified
+part_0017500.parquet 240/500 input games 133982 rows
+part_0017500.parquet 480/500 input games 266492 rows
+part_0017500.parquet 500 games 277522 rows native max error 0.000476041769027713 SHA-256 verified
+part_0018000.parquet 240/500 input games 136194 rows
+part_0018000.parquet 480/500 input games 270795 rows
+part_0018000.parquet 500 games 282053 rows native max error 0.0001291896171570217 SHA-256 verified
+part_0018500.parquet 240/500 input games 131174 rows
+part_0018500.parquet 480/500 input games 264499 rows
+part_0018500.parquet 500 games 276014 rows native max error 9.65676269530924e-05 SHA-256 verified
+part_0019000.parquet 240/500 input games 130076 rows
+part_0019000.parquet 480/500 input games 262246 rows
+part_0019000.parquet 500 games 273042 rows native max error 0.00016695045471193382 SHA-256 verified
+part_0019500.parquet 240/500 input games 132820 rows
+part_0019500.parquet 480/500 input games 265951 rows
+part_0019500.parquet 500 games 276996 rows native max error 3.586199450492794e-05 SHA-256 verified
+part_0020000.parquet 240/500 input games 136610 rows
+part_0020000.parquet 480/500 input games 268838 rows
+part_0020000.parquet 500 games 279123 rows native max error 0.00012515611839292173 SHA-256 verified
+part_0020500.parquet 240/500 input games 136223 rows
+part_0020500.parquet 480/500 input games 270482 rows
+part_0020500.parquet 500 games 282687 rows native max error 0.00018510000801086335 SHA-256 verified
+part_0021000.parquet 240/500 input games 129702 rows
+part_0021000.parquet 480/500 input games 260349 rows
+part_0021000.parquet 500 games 271445 rows native max error 0.00046108906173703 SHA-256 verified
+part_0021500.parquet 224/500 input games 131215 rows
+part_0021500.parquet 464/500 input games 265579 rows
+part_0021500.parquet 500 games 287420 rows native max error 0.00010319888496398977 SHA-256 verified
+part_0022000.parquet 240/500 input games 136179 rows
+part_0022000.parquet 480/500 input games 271805 rows
+part_0022000.parquet 500 games 282207 rows native max error 0.0001105182037353103 SHA-256 verified
+part_0022500.parquet 240/500 input games 136243 rows
+part_0022500.parquet 480/500 input games 271759 rows
+part_0022500.parquet 500 games 283742 rows native max error 8.24213809967056e-05 SHA-256 verified
+part_0023000.parquet 240/500 input games 127849 rows
+part_0023000.parquet 480/500 input games 262034 rows
+part_0023000.parquet 500 games 272932 rows native max error 0.00036472778511048576 SHA-256 verified
+part_0023500.parquet 240/500 input games 134038 rows
+part_0023500.parquet 480/500 input games 266700 rows
+part_0023500.parquet 500 games 277561 rows native max error 6.104324913025483e-05 SHA-256 verified
+part_0024000.parquet 240/500 input games 134842 rows
+part_0024000.parquet 480/500 input games 268711 rows
+part_0024000.parquet 500 games 280563 rows native max error 0.00011144087600711838 SHA-256 verified
+part_0024500.parquet 240/500 input games 135743 rows
+part_0024500.parquet 480/500 input games 269192 rows
+part_0024500.parquet 500 games 280686 rows native max error 0.00018948648071287488 SHA-256 verified
+part_0025000.parquet 240/500 input games 132167 rows
+part_0025000.parquet 480/500 input games 264974 rows
+part_0025000.parquet 500 games 276283 rows native max error 0.0002667500734329087 SHA-256 verified
+part_0025500.parquet 224/500 input games 129482 rows
+part_0025500.parquet 464/500 input games 264975 rows
+part_0025500.parquet 500 games 283323 rows native max error 0.00015372927474976983 SHA-256 verified
+part_0026000.parquet 240/500 input games 134459 rows
+part_0026000.parquet 480/500 input games 272161 rows
+part_0026000.parquet 500 games 284050 rows native max error 0.00010790085124970372 SHA-256 verified
+part_0026500.parquet 240/500 input games 133880 rows
+part_0026500.parquet 480/500 input games 267558 rows
+part_0026500.parquet 500 games 279056 rows native max error 0.00023566534805297135 SHA-256 verified
+part_0027000.parquet 240/500 input games 131475 rows
+part_0027000.parquet 480/500 input games 268478 rows
+part_0027000.parquet 500 games 279968 rows native max error 8.991237258915152e-05 SHA-256 verified
+part_0027500.parquet 240/500 input games 134040 rows
+part_0027500.parquet 480/500 input games 269008 rows
+part_0027500.parquet 500 games 280351 rows native max error 0.0001165164566040433 SHA-256 verified
+part_0028000.parquet 240/500 input games 137227 rows
+part_0028000.parquet 480/500 input games 274139 rows
+part_0028000.parquet 500 games 284946 rows native max error 0.0001689278144836326 SHA-256 verified
+part_0028500.parquet 240/500 input games 134499 rows
+part_0028500.parquet 496/500 input games 272650 rows
+part_0028500.parquet 500 games 274930 rows native max error 0.00034108898735046855 SHA-256 verified
+part_0029000.parquet 240/500 input games 134175 rows
+part_0029000.parquet 480/500 input games 269745 rows
+part_0029000.parquet 500 games 280224 rows native max error 0.0001186562767029331 SHA-256 verified
+part_0029500.parquet 224/500 input games 130245 rows
+part_0029500.parquet 464/500 input games 263464 rows
+part_0029500.parquet 500 games 286246 rows native max error 9.173114967347962e-05 SHA-256 verified
+part_0030000.parquet 224/500 input games 128625 rows
+part_0030000.parquet 464/500 input games 260599 rows
+part_0030000.parquet 500 games 280168 rows native max error 0.00015697398757935632 SHA-256 verified
+part_0030500.parquet 240/500 input games 134117 rows
+part_0030500.parquet 480/500 input games 264811 rows
+part_0030500.parquet 500 games 276360 rows native max error 0.00017061095046999597 SHA-256 verified
+part_0031000.parquet 240/500 input games 133416 rows
+part_0031000.parquet 480/500 input games 268735 rows
+part_0031000.parquet 500 games 279388 rows native max error 0.00011047220611570818 SHA-256 verified
+part_0031500.parquet 240/500 input games 132636 rows
+part_0031500.parquet 480/500 input games 267198 rows
+part_0031500.parquet 500 games 277970 rows native max error 0.000151584716796882 SHA-256 verified
+part_0032000.parquet 240/500 input games 136703 rows
+part_0032000.parquet 480/500 input games 270619 rows
+part_0032000.parquet 500 games 281636 rows native max error 0.00022953001403813733 SHA-256 verified
+part_0032500.parquet 240/500 input games 132935 rows
+part_0032500.parquet 480/500 input games 266923 rows
+part_0032500.parquet 500 games 279364 rows native max error 0.00023768877792362808 SHA-256 verified
+part_0033000.parquet 240/500 input games 134616 rows
+part_0033000.parquet 480/500 input games 270315 rows
+part_0033000.parquet 500 games 281480 rows native max error 9.071534347532273e-05 SHA-256 verified
+part_0033500.parquet 240/500 input games 131674 rows
+part_0033500.parquet 480/500 input games 262747 rows
+part_0033500.parquet 500 games 275109 rows native max error 9.066075706481991e-05 SHA-256 verified
+part_0034000.parquet 240/500 input games 129791 rows
+part_0034000.parquet 480/500 input games 263811 rows
+part_0034000.parquet 500 games 274724 rows native max error 0.00030639756393430195 SHA-256 verified
+part_0034500.parquet 240/500 input games 133997 rows
+part_0034500.parquet 480/500 input games 269598 rows
+part_0034500.parquet 500 games 281022 rows native max error 0.00015956962394714225 SHA-256 verified
+part_0035000.parquet 240/500 input games 135279 rows
+part_0035000.parquet 480/500 input games 272342 rows
+part_0035000.parquet 500 games 284523 rows native max error 9.508537292479691e-05 SHA-256 verified
+part_0035500.parquet 240/500 input games 133526 rows
+part_0035500.parquet 480/500 input games 271975 rows
+part_0035500.parquet 500 games 282138 rows native max error 0.0004059451522827606 SHA-256 verified
+part_0036000.parquet 240/500 input games 134678 rows
+part_0036000.parquet 480/500 input games 268411 rows
+part_0036000.parquet 500 games 279893 rows native max error 0.0002657653141021621 SHA-256 verified
+part_0036500.parquet 240/500 input games 135454 rows
+part_0036500.parquet 480/500 input games 267537 rows
+part_0036500.parquet 500 games 280167 rows native max error 0.00012583195114135304 SHA-256 verified
+part_0037000.parquet 240/500 input games 135398 rows
+part_0037000.parquet 480/500 input games 270860 rows
+part_0037000.parquet 500 games 281976 rows native max error 9.243584060669718e-05 SHA-256 verified
+part_0037500.parquet 240/500 input games 134451 rows
+part_0037500.parquet 480/500 input games 269872 rows
+part_0037500.parquet 500 games 279817 rows native max error 0.0002882026138305571 SHA-256 verified
+part_0038000.parquet 240/500 input games 130656 rows
+part_0038000.parquet 464/500 input games 260319 rows
+part_0038000.parquet 500 games 281688 rows native max error 0.00017749113082887735 SHA-256 verified
+part_0038500.parquet 240/500 input games 134669 rows
+part_0038500.parquet 480/500 input games 270209 rows
+part_0038500.parquet 500 games 281465 rows native max error 0.00028260908889765624 SHA-256 verified
+part_0039000.parquet 240/500 input games 132431 rows
+part_0039000.parquet 480/500 input games 269404 rows
+part_0039000.parquet 500 games 279733 rows native max error 9.55222511291598e-05 SHA-256 verified
+part_0039500.parquet 240/500 input games 133614 rows
+part_0039500.parquet 480/500 input games 270389 rows
+part_0039500.parquet 500 games 281389 rows native max error 9.056684970856765e-05 SHA-256 verified
+part_0040000.parquet 224/500 input games 129547 rows
+part_0040000.parquet 464/500 input games 260457 rows
+part_0040000.parquet 500 games 281186 rows native max error 6.696833229064003e-05 SHA-256 verified
+part_0040500.parquet 240/500 input games 134091 rows
+part_0040500.parquet 480/500 input games 267325 rows
+part_0040500.parquet 500 games 279435 rows native max error 7.425951862334579e-05 SHA-256 verified
+part_0041000.parquet 240/500 input games 130628 rows
+part_0041000.parquet 480/500 input games 266054 rows
+part_0041000.parquet 500 games 278434 rows native max error 0.00017953527069092257 SHA-256 verified
+part_0041500.parquet 240/500 input games 137575 rows
+part_0041500.parquet 480/500 input games 269508 rows
+part_0041500.parquet 500 games 281884 rows native max error 0.0004025811119079403 SHA-256 verified
+part_0042000.parquet 240/500 input games 131754 rows
+part_0042000.parquet 480/500 input games 269508 rows
+part_0042000.parquet 500 games 280827 rows native max error 0.0001747807426452086 SHA-256 verified
+part_0042500.parquet 240/500 input games 135910 rows
+part_0042500.parquet 480/500 input games 270487 rows
+part_0042500.parquet 500 games 282283 rows native max error 0.00021579299163820842 SHA-256 verified
+part_0043000.parquet 224/500 input games 127974 rows
+part_0043000.parquet 464/500 input games 263793 rows
+part_0043000.parquet 500 games 284627 rows native max error 0.00016033665084835835 SHA-256 verified
+part_0043500.parquet 224/500 input games 128482 rows
+part_0043500.parquet 464/500 input games 262342 rows
+part_0043500.parquet 500 games 280552 rows native max error 0.00010673801898955504 SHA-256 verified
+part_0044000.parquet 240/500 input games 135114 rows
+part_0044000.parquet 480/500 input games 265978 rows
+part_0044000.parquet 500 games 276962 rows native max error 0.00019137116813661148 SHA-256 verified
+part_0044500.parquet 240/500 input games 136009 rows
+part_0044500.parquet 464/500 input games 267004 rows
+part_0044500.parquet 500 games 285203 rows native max error 0.0001597318458557151 SHA-256 verified
+part_0045000.parquet 240/500 input games 132253 rows
+part_0045000.parquet 480/500 input games 265321 rows
+part_0045000.parquet 500 games 275104 rows native max error 0.00014976559829715796 SHA-256 verified
+part_0045500.parquet 240/500 input games 134396 rows
+part_0045500.parquet 480/500 input games 268336 rows
+part_0045500.parquet 500 games 279086 rows native max error 0.0002208307552337696 SHA-256 verified
+part_0046000.parquet 240/500 input games 132542 rows
+part_0046000.parquet 480/500 input games 266390 rows
+part_0046000.parquet 500 games 277000 rows native max error 0.00010063262367249193 SHA-256 verified
+part_0046500.parquet 240/500 input games 135662 rows
+part_0046500.parquet 480/500 input games 268858 rows
+part_0046500.parquet 500 games 281011 rows native max error 0.00017733514785767124 SHA-256 verified
+part_0047000.parquet 240/500 input games 135188 rows
+part_0047000.parquet 480/500 input games 268439 rows
+part_0047000.parquet 500 games 280617 rows native max error 0.00014965015792844927 SHA-256 verified
+part_0047500.parquet 240/500 input games 134257 rows
+part_0047500.parquet 480/500 input games 272462 rows
+part_0047500.parquet 500 games 284111 rows native max error 0.00019922200775146504 SHA-256 verified
+part_0048000.parquet 240/500 input games 134532 rows
+part_0048000.parquet 464/500 input games 263898 rows
+part_0048000.parquet 500 games 283808 rows native max error 4.504391479487335e-05 SHA-256 verified
+part_0048500.parquet 240/500 input games 134320 rows
+part_0048500.parquet 480/500 input games 267794 rows
+part_0048500.parquet 500 games 277763 rows native max error 0.00014658482360840885 SHA-256 verified
+part_0049000.parquet 240/500 input games 134343 rows
+part_0049000.parquet 480/500 input games 269225 rows
+part_0049000.parquet 500 games 280578 rows native max error 0.00014687815856934128 SHA-256 verified
+part_0049500.parquet 240/500 input games 129772 rows
+part_0049500.parquet 480/500 input games 263010 rows
+part_0049500.parquet 500 games 274681 rows native max error 0.00011233807373045579 SHA-256 verified
+part_0050000.parquet 240/500 input games 133879 rows
+part_0050000.parquet 480/500 input games 267196 rows
+part_0050000.parquet 500 games 277809 rows native max error 9.30050430297813e-05 SHA-256 verified
+part_0050500.parquet 240/500 input games 130918 rows
+part_0050500.parquet 480/500 input games 265758 rows
+part_0050500.parquet 500 games 277620 rows native max error 0.00015887763023375578 SHA-256 verified
+part_0051000.parquet 240/500 input games 135045 rows
+part_0051000.parquet 480/500 input games 270412 rows
+part_0051000.parquet 500 games 280804 rows native max error 0.0001278810119628715 SHA-256 verified
+part_0051500.parquet 240/500 input games 132366 rows
+part_0051500.parquet 480/500 input games 266043 rows
+part_0051500.parquet 500 games 277631 rows native max error 9.109092521669693e-05 SHA-256 verified
+part_0052000.parquet 224/500 input games 130904 rows
+part_0052000.parquet 464/500 input games 263147 rows
+part_0052000.parquet 500 games 279914 rows native max error 0.00013454681015012682 SHA-256 verified
+part_0052500.parquet 240/500 input games 134726 rows
+part_0052500.parquet 480/500 input games 269890 rows
+part_0052500.parquet 500 games 280934 rows native max error 0.00010719620895383031 SHA-256 verified
+part_0053000.parquet 240/500 input games 133957 rows
+part_0053000.parquet 480/500 input games 268962 rows
+part_0053000.parquet 500 games 280837 rows native max error 0.0002540899133682273 SHA-256 verified
+part_0053500.parquet 240/500 input games 134353 rows
+part_0053500.parquet 480/500 input games 269579 rows
+part_0053500.parquet 500 games 279715 rows native max error 0.0002948085479736462 SHA-256 verified
+part_0054000.parquet 240/500 input games 137805 rows
+part_0054000.parquet 480/500 input games 269477 rows
+part_0054000.parquet 500 games 281412 rows native max error 7.329769134523101e-05 SHA-256 verified
+part_0054500.parquet 240/500 input games 134485 rows
+part_0054500.parquet 480/500 input games 266748 rows
+part_0054500.parquet 500 games 278095 rows native max error 0.00012505788230898762 SHA-256 verified
+part_0055000.parquet 240/500 input games 131022 rows
+part_0055000.parquet 480/500 input games 266853 rows
+part_0055000.parquet 500 games 276717 rows native max error 9.489514923094466e-05 SHA-256 verified
+part_0055500.parquet 240/500 input games 135543 rows
+part_0055500.parquet 480/500 input games 269229 rows
+part_0055500.parquet 500 games 280556 rows native max error 0.0002217089424133567 SHA-256 verified
+part_0056000.parquet 240/500 input games 134040 rows
+part_0056000.parquet 480/500 input games 267567 rows
+part_0056000.parquet 500 games 278472 rows native max error 0.00013240615081788754 SHA-256 verified
+part_0056500.parquet 240/500 input games 135422 rows
+part_0056500.parquet 480/500 input games 269239 rows
+part_0056500.parquet 500 games 280521 rows native max error 0.00023640730285645617 SHA-256 verified
+part_0057000.parquet 240/500 input games 132783 rows
+part_0057000.parquet 480/500 input games 267638 rows
+part_0057000.parquet 500 games 278201 rows native max error 0.00026216756820679477 SHA-256 verified
+part_0057500.parquet 240/500 input games 130939 rows
+part_0057500.parquet 480/500 input games 261822 rows
+part_0057500.parquet 500 games 273907 rows native max error 0.00010802308654789261 SHA-256 verified
+part_0058000.parquet 224/500 input games 130367 rows
+part_0058000.parquet 464/500 input games 267300 rows
+part_0058000.parquet 500 games 286852 rows native max error 0.00023271697425841786 SHA-256 verified
+part_0058500.parquet 240/500 input games 136082 rows
+part_0058500.parquet 480/500 input games 269014 rows
+part_0058500.parquet 500 games 280295 rows native max error 9.305305480955539e-05 SHA-256 verified
+part_0059000.parquet 240/500 input games 134277 rows
+part_0059000.parquet 480/500 input games 271092 rows
+part_0059000.parquet 500 games 282013 rows native max error 0.00020232192707062002 SHA-256 verified
+part_0059500.parquet 240/500 input games 134435 rows
+part_0059500.parquet 480/500 input games 271894 rows
+part_0059500.parquet 500 games 282680 rows native max error 0.00018162419891354364 SHA-256 verified
+part_0060000.parquet 240/500 input games 136914 rows
+part_0060000.parquet 480/500 input games 273713 rows
+part_0060000.parquet 500 games 285467 rows native max error 0.00012515152168274257 SHA-256 verified
+part_0060500.parquet 240/500 input games 136010 rows
+part_0060500.parquet 480/500 input games 271156 rows
+part_0060500.parquet 500 games 281837 rows native max error 6.588714981081711e-05 SHA-256 verified
+part_0061000.parquet 240/500 input games 134773 rows
+part_0061000.parquet 480/500 input games 266382 rows
+part_0061000.parquet 500 games 277121 rows native max error 0.000105605762481642 SHA-256 verified

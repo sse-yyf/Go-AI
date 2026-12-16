@@ -2,7 +2,7 @@
 
 ## 最近一次复核
 
-<!-- latest-review --> 2026-12-14 · ACCEPTED · 修复天凤坏谱跨编码器隔离与年末局数核账，重建笔记本并通过 2010 坏谱回归及 68 场双精度试跑复核。 [验收凭据](../quality_reports/checks/yaku_fast_20261214_02.json)
+<!-- latest-review --> 2026-12-17 · ACCEPTED · 天凤 V2.2 FP16 全库（2009 至 2025 年，4,938 分片、13.72 亿行、218.62 GB）全部完工并核验通过。 [验收凭据](../quality_reports/checks/yaku_fast_full_20261217.json)
 
 ## 当前进度与边界
 
@@ -13,7 +13,7 @@
 - 年度 Elo 分析与两张季度 Elo 单项图已按要求清理。保留逐局数据、季度分析及目损绘图依赖。[云端迁移凭据](../quality_reports/checks/cloud_migration_20261213.json)
 - 麻将使用 M.League 和天凤。已核对[赛程与账号覆盖](../explorations/mahjong_sample_frame/frame.json)，天凤派生表仅覆盖四人凤凰桌半庄。[赛程凭据](../quality_reports/checks/mj_frame_20261213_01.json)
 - 半庄建表、分半与追赶估计、无 AI 重放已完成[本机合成测试](../quality_reports/checks/mj_pipeline_smoke_20261214_01.json)。待按[Colab 运行说明](../scripts/workflow/MAHJONG_COLAB.md)试跑并核对真实样本损耗。样本门槛和 AI 事件仍为候选设定。
-- [天凤役种预测加速版](../notebooks/yaku_predict_fast.ipynb)已完成云端测速并确定使用 **FP16** 跑全库（0.82% 概率差 `>= 1e-4`，最大误差 `< 0.003`）：Colab T4 在 2025 年 1,500 场达 259.9 局/秒，Colab L4 在 2009 年全量（7,186 场）达 503.9 局/秒（单卡折算约 14.5 小时）。已修复天凤 2010 年坏谱隔离与年末核账并通过回归复核（[新凭据](../quality_reports/checks/yaku_fast_20261214_02.json)），待在 Colab L4 跑完 2009 至 2025 年全量。
+- [天凤役种预测加速版](../notebooks/yaku_predict_fast.ipynb)已完成 2009 至 2025 年 FP16 全库推理并验收（4,938 个分片、2,465,343 场有效半庄、1,371,610,737 行、218.62 GB 存云端，另精确记录 13 场 XML 异常与 3 场双编码器确认坏重放，最大原生误差 0.001272）。[年度汇总表](../tables/tenhou_yaku_v22_fp16_summary_2009_2025.csv) · [全库清单](../data/metadata/tenhou_yaku_v22_fp16_manifest.json) · [验收凭据](../quality_reports/checks/yaku_fast_full_20261217.json)
 
 ## 研究决定与独立方案
 

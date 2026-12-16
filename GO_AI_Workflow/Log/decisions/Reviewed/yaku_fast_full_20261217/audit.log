@@ -1,0 +1,19 @@
+﻿PASS 2009: parts= 15 games=7,186/7,186 rows=4,016,869 gb=0.64 xml_err=0 rep_err=0 max_err=0.000330
+PASS 2010: parts=142 games=70,548/70,549 rows=39,392,868 gb=6.28 xml_err=13 rep_err=1 max_err=0.000727
+PASS 2011: parts=203 games=101,461/101,461 rows=57,187,018 gb=9.11 xml_err=0 rep_err=0 max_err=0.000613
+PASS 2012: parts=236 games=117,689/117,689 rows=66,122,654 gb=10.54 xml_err=0 rep_err=0 max_err=0.000799
+PASS 2013: parts=265 games=132,329/132,329 rows=74,179,536 gb=11.83 xml_err=0 rep_err=0 max_err=0.000642
+PASS 2014: parts=284 games=141,818/141,818 rows=79,475,447 gb=12.67 xml_err=0 rep_err=0 max_err=0.000684
+PASS 2015: parts=306 games=152,816/152,816 rows=85,301,540 gb=13.60 xml_err=0 rep_err=0 max_err=0.000827
+PASS 2016: parts=320 games=159,914/159,914 rows=89,077,441 gb=14.20 xml_err=0 rep_err=0 max_err=0.000529
+PASS 2017: parts=339 games=169,454/169,454 rows=94,392,064 gb=15.04 xml_err=0 rep_err=0 max_err=0.001272
+PASS 2018: parts=348 games=173,557/173,557 rows=96,457,572 gb=15.37 xml_err=0 rep_err=0 max_err=0.000661
+PASS 2019: parts=344 games=171,649/171,649 rows=95,283,116 gb=15.19 xml_err=0 rep_err=0 max_err=0.000738
+PASS 2020: parts=438 games=218,857/218,858 rows=121,836,794 gb=19.42 xml_err=0 rep_err=1 max_err=0.000661
+PASS 2021: parts=375 games=187,327/187,327 rows=104,226,457 gb=16.61 xml_err=0 rep_err=0 max_err=0.000625
+PASS 2022: parts=336 games=167,639/167,640 rows=93,109,341 gb=14.84 xml_err=0 rep_err=1 max_err=0.000622
+PASS 2023: parts=338 games=168,789/168,789 rows=93,300,260 gb=14.87 xml_err=0 rep_err=0 max_err=0.000778
+PASS 2024: parts=369 games=184,425/184,425 rows=101,346,367 gb=16.16 xml_err=0 rep_err=0 max_err=0.000504
+PASS 2025: parts=280 games=139,885/139,885 rows=76,905,393 gb=12.26 xml_err=0 rep_err=0 max_err=0.000803
+PASS 17/17 years audited: parts=4,938, valid_games=2,465,343/2,465,346, rows=1,371,610,737, size=218.62 GB, max_err=0.001272
+exit_code=0
