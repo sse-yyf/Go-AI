@@ -1,0 +1,150 @@
+$ C:\Users\42142\AppData\Local\anaconda3\python.exe -B -m unittest -v scripts.clean.test_mj_panel scripts.ratings.test_mj_strength scripts.decisions.test_mj_replay scripts.workflow.test_mahjong_pipeline
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpswpjpf22\raw\mahjong_pro\mleague\database.duckdb
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpswpjpf22\raw\mahjong_pro\mleague\database.duckdb
+mleague 2020 {'scanned': 3, 'kept': 1, 'reasons': {'ok': 1, 'not_regular': 1, 'invalid_participant_count': 1}, 'warnings': {'foul_play': 1, 'restarted': 1, 'score_tie': 1, 'penalty': 1}}
+Check coverage versus prior schedule mleague 2020 kept minus reference -179
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpc6pj_b8u\raw\mahjong_amateur\tenhou\source_databases\tenhou-original-xml\2018.db
+tenhou 2018 {'scanned': 366, 'kept': 365, 'reasons': {'ok': 365, 'missing_blob': 1}, 'warnings': {'source_error_flag': 1}}
+Check coverage versus prior schedule tenhou 2018 kept minus reference -173192
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpc6pj_b8u\raw\mahjong_amateur\tenhou\source_databases\tenhou-original-xml\2019.db
+tenhou 2019 {'scanned': 366, 'kept': 365, 'reasons': {'ok': 365, 'missing_blob': 1}, 'warnings': {'source_error_flag': 1}}
+Check coverage versus prior schedule tenhou 2019 kept minus reference -171284
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpc6pj_b8u\raw\mahjong_amateur\tenhou\source_databases\tenhou-original-xml\2020.db
+tenhou 2020 {'scanned': 366, 'kept': 365, 'reasons': {'ok': 365, 'missing_blob': 1}, 'warnings': {'source_error_flag': 1}}
+Check coverage versus prior schedule tenhou 2020 kept minus reference -218493
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpc6pj_b8u\raw\mahjong_amateur\tenhou\source_databases\tenhou-original-xml\2021.db
+tenhou 2021 {'scanned': 366, 'kept': 365, 'reasons': {'ok': 365, 'missing_blob': 1}, 'warnings': {'source_error_flag': 1}}
+Check coverage versus prior schedule tenhou 2021 kept minus reference -186962
+Verified, skipping tenhou 2018
+Check coverage versus prior schedule tenhou 2018 kept minus reference -173192
+Verified, skipping tenhou 2019
+Check coverage versus prior schedule tenhou 2019 kept minus reference -171284
+Verified, skipping tenhou 2020
+Check coverage versus prior schedule tenhou 2020 kept minus reference -218493
+Verified, skipping tenhou 2021
+Check coverage versus prior schedule tenhou 2021 kept minus reference -186962
+Calculating observed histories tenhou 2018 2021
+tenhou baseline players 12 split Spearman -0.5384615384615385
+tenhou follow-up pairs 5484
+player bootstrap 2 / 2
+pair bootstrap 2 / 2
+Period tenhou 2018 threshold 4
+2018 split 2 / 3 ok 2
+2018 split 3 / 3 ok 3
+2018 pl 2 / 2 ok 2
+2018 fixed_player 2 / 2 ok 2
+2018 fixed_distribution 2 / 2 ok 2
+2018 narrowing 2 / 2 ok 2
+2018 bootstrap 2 / 2 ok 2
+Period tenhou 2018Q1 threshold 2
+2018Q1 split 2 / 3 ok 2
+2018Q1 split 3 / 3 ok 3
+2018Q1 pl 2 / 2 ok 2
+2018Q1 fixed_player 2 / 2 ok 2
+2018Q1 fixed_distribution 2 / 2 ok 2
+2018Q1 narrowing 2 / 2 ok 2
+2018Q1 bootstrap 2 / 2 ok 2
+Period tenhou 2018Q2 threshold 2
+2018Q2 split 2 / 3 ok 2
+2018Q2 split 3 / 3 ok 3
+2018Q2 pl 2 / 2 ok 2
+2018Q2 fixed_player 2 / 2 ok 2
+2018Q2 fixed_distribution 2 / 2 ok 2
+2018Q2 narrowing 2 / 2 ok 2
+2018Q2 bootstrap 2 / 2 ok 2
+Period tenhou 2018Q3 threshold 2
+2018Q3 split 2 / 3 ok 2
+2018Q3 split 3 / 3 ok 3
+2018Q3 pl 2 / 2 ok 2
+2018Q3 fixed_player 2 / 2 ok 2
+2018Q3 fixed_distribution 2 / 2 ok 2
+2018Q3 narrowing 2 / 2 ok 2
+2018Q3 bootstrap 2 / 2 ok 2
+Period tenhou 2018Q4 threshold 2
+2018Q4 split 2 / 3 ok 2
+2018Q4 split 3 / 3 ok 3
+2018Q4 pl 2 / 2 ok 2
+2018Q4 fixed_player 2 / 2 ok 2
+2018Q4 fixed_distribution 2 / 2 ok 2
+2018Q4 narrowing 2 / 2 ok 2
+2018Q4 bootstrap 2 / 2 ok 2
+Period tenhou 2018 threshold 4
+2018 split 3 / 3 ok 3
+Period tenhou 2018Q1 threshold 2
+Period tenhou 2018Q2 threshold 2
+Period tenhou 2018Q3 threshold 2
+Period tenhou 2018Q4 threshold 2
+Period tenhou 2018 threshold 4
+Period tenhou 2018Q1 threshold 2
+Period tenhou 2018Q2 threshold 2
+Period tenhou 2018Q3 threshold 2
+Period tenhou 2018Q4 threshold 2
+tenhou 2018 whole games selected 12
+Copy and verify C:\Users\42142\Documents\ChatGPT\GO AI\tmpc6pj_b8u\raw\mahjong_amateur\tenhou\source_databases\tenhou-original-xml\2018.db
+tenhou 2018 progress 7 / 12 issues 0
+tenhou 2018 progress 12 / 12 issues 0
+Verified logits_tenhou_to_2021_min_8.csv 40
+Verified replay_tenhou_2018.csv 1
+Verified retention_tenhou_to_2021_min_8.csv 30
+Verified sample_flow_tenhou_2018_2019_2020_2021.csv 12
+Verified strength_tenhou_tenhou_2018_both_4_2.csv 30
+tenhou 2018 whole games selected 12
+tenhou 2018 progress 7 / 12 issues 0
+tenhou 2018 progress 12 / 12 issues 0
+test_double_ron_and_riichi (scripts.clean.test_mj_panel.PanelTest.test_double_ron_and_riichi) ... ok
+test_draw_deposit_and_incomplete_covariates (scripts.clean.test_mj_panel.PanelTest.test_draw_deposit_and_incomplete_covariates) ... ok
+test_early_bust_and_terminal_draw (scripts.clean.test_mj_panel.PanelTest.test_early_bust_and_terminal_draw) ... ok
+test_league (scripts.clean.test_mj_panel.PanelTest.test_league) ... ok
+test_league_terminal_deposit (scripts.clean.test_mj_panel.PanelTest.test_league_terminal_deposit) ... ok
+test_names_seats_and_ties (scripts.clean.test_mj_panel.PanelTest.test_names_seats_and_ties) ... ok
+test_reasons (scripts.clean.test_mj_panel.PanelTest.test_reasons) ... ok
+test_source_controls (scripts.clean.test_mj_panel.PanelTest.test_source_controls) ... ok
+test_bootstrap_weight_equals_literal_duplicates (scripts.ratings.test_mj_strength.StrengthTests.test_bootstrap_weight_equals_literal_duplicates) ... ok
+test_components_and_seat_aliasing (scripts.ratings.test_mj_strength.StrengthTests.test_components_and_seat_aliasing) ... ok
+test_covariance_and_opponents_on_eligible_players (scripts.ratings.test_mj_strength.StrengthTests.test_covariance_and_opponents_on_eligible_players) ... ok
+test_insufficient_common_and_invalid_input (scripts.ratings.test_mj_strength.StrengthTests.test_insufficient_common_and_invalid_input) ... ok
+test_production_split_counts (scripts.ratings.test_mj_strength.StrengthTests.test_production_split_counts) ... ok
+test_resume_and_simulation_targets (scripts.ratings.test_mj_strength.StrengthTests.test_resume_and_simulation_targets) ... ok
+test_simulation_pair_probabilities (scripts.ratings.test_mj_strength.StrengthTests.test_simulation_pair_probabilities) ... ok
+test_sparse_and_dense_equal_all_pairs (scripts.ratings.test_mj_strength.StrengthTests.test_sparse_and_dense_equal_all_pairs) ... ok
+test_whole_table_validation (scripts.ratings.test_mj_strength.StrengthTests.test_whole_table_validation) ... ok
+test_censoring_and_future_invariance (scripts.decisions.test_mj_replay.ReplayTests.test_censoring_and_future_invariance) ... ok
+test_chi_with_kuikae (scripts.decisions.test_mj_replay.ReplayTests.test_chi_with_kuikae) ... ok
+test_error_codes (scripts.decisions.test_mj_replay.ReplayTests.test_error_codes) ... ok
+test_independent_shapes (scripts.decisions.test_mj_replay.ReplayTests.test_independent_shapes) ... ok
+test_league (scripts.decisions.test_mj_replay.ReplayTests.test_league) ... ok
+test_league_tsumo_and_ankan (scripts.decisions.test_mj_replay.ReplayTests.test_league_tsumo_and_ankan) ... ok
+test_nonminimum_and_positive_loss (scripts.decisions.test_mj_replay.ReplayTests.test_nonminimum_and_positive_loss) ... ok
+test_pon_and_subsequent_discard (scripts.decisions.test_mj_replay.ReplayTests.test_pon_and_subsequent_discard) ... ok
+test_riichi_and_genbutsu (scripts.decisions.test_mj_replay.ReplayTests.test_riichi_and_genbutsu) ... ok
+test_rotated_initial_east (scripts.decisions.test_mj_replay.ReplayTests.test_rotated_initial_east) ... ok
+test_roundtrip (scripts.decisions.test_mj_replay.ReplayTests.test_roundtrip) ... ok
+test_south_threshold (scripts.decisions.test_mj_replay.ReplayTests.test_south_threshold) ... ok
+test_event_direction (scripts.workflow.test_mahjong_pipeline.Pipeline.test_event_direction) ... ok
+test_league_and_invalid_hash (scripts.workflow.test_mahjong_pipeline.Pipeline.test_league_and_invalid_hash) ... ok
+test_pipeline (scripts.workflow.test_mahjong_pipeline.Pipeline.test_pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 15.870s
+
+OK
+M.League 2018-2025 _mleague reasons={'ok': 1600, 'not_regular': 316} flags={'foul_play': 16, 'negative_score': 407, 'score_tie': 15, 'terminal_deposit': 106, 'penalty': 4, 'restarted': 4}
+$ C:\Users\42142\AppData\Local\anaconda3\python.exe -u -B -m scripts.clean.mahjong_panel --run-dir C:\Users\42142\AppData\Local\Temp\tmplglnc7b7\run --raw-dir G:\My Drive\Projects\GO_AI\data\raw --scratch C:\Users\42142\AppData\Local\Temp\tmplglnc7b7\scratch --platform mleague --years 2020 --limit 12
+2026-12-17T00:17:49Z __main__ ['C:\\Users\\42142\\Documents\\ChatGPT\\GO AI\\scripts\\clean\\mahjong_panel.py', '--run-dir', 'C:\\Users\\42142\\AppData\\Local\\Temp\\tmplglnc7b7\\run', '--raw-dir', 'G:\\My Drive\\Projects\\GO_AI\\data\\raw', '--scratch', 'C:\\Users\\42142\\AppData\\Local\\Temp\\tmplglnc7b7\\scratch', '--platform', 'mleague', '--years', '2020', '--limit', '12'] CPUs 20 free_bytes 387327676416
+Copy and verify G:\My Drive\Projects\GO_AI\data\raw\mahjong_pro\mleague\database.duckdb
+mleague 2020 {'scanned': 12, 'kept': 12, 'reasons': {'ok': 12}, 'warnings': {'terminal_deposit': 1, 'negative_score': 5}}
+exit_code=0
+$ C:\Users\42142\AppData\Local\anaconda3\python.exe -u -B -m scripts.decisions.mahjong_replay --run-dir C:\Users\42142\AppData\Local\Temp\tmplglnc7b7\run --raw-dir G:\My Drive\Projects\GO_AI\data\raw --scratch C:\Users\42142\AppData\Local\Temp\tmplglnc7b7\scratch --platform mleague --years 2020 --prefix-every 1
+2026-12-17T00:17:51Z __main__ ['C:\\Users\\42142\\Documents\\ChatGPT\\GO AI\\scripts\\decisions\\mahjong_replay.py', '--run-dir', 'C:\\Users\\42142\\AppData\\Local\\Temp\\tmplglnc7b7\\run', '--raw-dir', 'G:\\My Drive\\Projects\\GO_AI\\data\\raw', '--scratch', 'C:\\Users\\42142\\AppData\\Local\\Temp\\tmplglnc7b7\\scratch', '--platform', 'mleague', '--years', '2020', '--prefix-every', '1'] CPUs 20 free_bytes 387327655936
+mleague 2020 whole games selected 12
+Copy and verify G:\My Drive\Projects\GO_AI\data\raw\mahjong_pro\mleague\database.duckdb
+mleague 2020 progress 12 / 12 issues 0
+exit_code=0
+--- replay_mleague_2020.csv ---
+platform,year,source_games,excluded,checked_games,replayed,opp_efficiency,verified_hands,opp_call,opp_riichi,opp_push_fold,opp_defense,opp_endgame,selected,decision_rows
+mleague,2020,12,0,12,12,1453,7935,2069,361,1651,1467,2345,12,10004
+--- sample_flow_mleague_2020.csv ---
+platform,year,scanned,schedule_games,difference_from_schedule,limit,kept,excluded,category,reason,games
+mleague,2020,12,180,-168,12,12,0,exclusive,ok,12
+mleague,2020,12,180,-168,12,12,0,nonexclusive,negative_score,5
+mleague,2020,12,180,-168,12,12,0,nonexclusive,terminal_deposit,1

@@ -222,6 +222,20 @@ def _block(block):
     return [_tile(d+suit) for digits, suit in groups for d in digits]
 
 
+def _ankan_tiles(tile, block):
+    """Expand compact underscore ankan notation while retaining full 4-tile blocks."""
+    vis = _block(block)
+    require(len(vis) in (2, 4) and all(t // 4 == tile // 4 for t in vis), "invalid_ankan")
+    if len(vis) == 4:
+        return vis
+    require(isinstance(block, str) and block.startswith("_") and block.endswith("_"), "invalid_ankan")
+    k = tile // 4
+    # Each suit's 5 contains exactly one red five (4*k) and three ordinary fives (4*k+1).
+    full = [4 * k, 4 * k + 1, 4 * k + 1, 4 * k + 1] if k in (4, 13, 22) else [4 * k + 1] * 4
+    require(all(vis.count(t) <= full.count(t) for t in vis), "invalid_ankan")
+    return full
+
+
 def mleague_rounds(payload):
     meta, events = payload
     players = {pid: int(wind[0])-1 for kid, rnd, honba, dep, oya, pid, wind, score in meta
@@ -259,6 +273,8 @@ def mleague_rounds(payload):
                 kyoku.events.append(Event(order, "dora", tile=_tile(tile)))
                 continue
             require(actor >= 0, "missing_actor")
+            if kind == "tsumo" and isinstance(tile, str):
+                tile = tile.removeprefix("t")
             tile = _tile(tile)
             consumed = []
             after = None
@@ -266,8 +282,10 @@ def mleague_rounds(payload):
                 require(bool(hand) and declare is not None, "missing_after_hand")
                 after = tuple(map(_tile, hand))
             elif kind in ("chi", "pon", "daiminkan", "ankan"):
-                consumed = _block(block)
-                if kind != "ankan":
+                if kind == "ankan":
+                    consumed = _ankan_tiles(tile, block)
+                else:
+                    consumed = _block(block)
                     require(tile in consumed, "called_tile_not_in_block")
                     consumed.remove(tile)
             elif kind == "shominkan":

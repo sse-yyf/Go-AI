@@ -163,6 +163,27 @@ class PanelTest(unittest.TestCase):
             db.execute("UPDATE game_player_result SET rank=1 WHERE player_id=4")
         self.assertEqual(next(games("mleague", self.path, 2020))[2], "league_rank_mismatch")
 
+    def test_league_terminal_deposit(self):
+        write_league(self.path)
+        with duckdb.connect(str(self.path)) as db:
+            db.execute("DELETE FROM foul_play")
+            db.execute("ALTER TABLE game_player_result ALTER league_points TYPE DOUBLE")
+            db.execute("DELETE FROM game_player_result WHERE game_id=15")
+            db.executemany(
+                "INSERT INTO game_player_result VALUES (15, ?, ?, ?, ?, ?, 0)",
+                [(2, 12, 1, 35900, 57.9), (3, 13, 2, 26900, 6.9),
+                 (4, 14, 3, 21000, -19.0), (1, 11, 4, 14200, -45.8)],
+            )
+        gid, rows, reason, flags = next(games("mleague", self.path, 2020))
+        self.assertEqual((gid, reason), ("15", "ok"))
+        self.assertIn("terminal_deposit", flags)
+        self.assertNotIn("league_points_mismatch", flags)
+        self.assertNotIn("league_points_nonzero_sum", flags)
+        self.assertEqual([r["final_score"] for r in rows], [35900, 26900, 21000, 14200])
+        with duckdb.connect(str(self.path)) as db:
+            db.execute("UPDATE game_player_result SET league_points=55.9 WHERE game_id=15 AND player_id=2")
+        self.assertEqual(next(games("mleague", self.path, 2020))[2], "invalid_score_total")
+
 
 if __name__ == "__main__":
     unittest.main()

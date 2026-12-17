@@ -1,0 +1,41 @@
+{
+  "previous_receipt": "quality_reports/checks/mj_pipeline_smoke_20261214_01.json",
+  "inputs": {
+    "data/metadata/raw_data_manifest.json": "b07abe0b45de3696783638e945ec67d55ca2eea47e3e53621206ea8264c9f9ae",
+    "quality_reports/plans/mahjong_ai_shock_design.md": "1c4a4644073193a71703cb47d19b9777d8429f17e217a8438fec419b8e3913a0",
+    "quality_reports/checks/mj_pipeline_smoke_20261214_01.json": "513b4568aaa2808e71c8257aed382e4e10c411892674b14cd57ad451a6e647e5"
+  },
+  "command": "python -B -m unittest -v scripts.clean.test_mj_panel scripts.ratings.test_mj_strength scripts.decisions.test_mj_replay scripts.workflow.test_mahjong_pipeline and real-data M.League 2020 limit-12 pilot",
+  "scope": "修复 Colab 试跑 mj_pilot_01 暴露的 M.League 真实数据三项格式兼容问题，完成本机全套单元测试与真实 2020 赛季试跑核验，并同步更新笔记本。",
+  "sources": {
+    "scripts/clean/mj_panel.py": "46ccfaa0bfea2568d30652a188c67d993d6eff066b414cd0d6003bb9b4aecf85",
+    "scripts/clean/test_mj_panel.py": "d9d5e6e11accd1dc96dd8af1bb82153a24bfb45b9fa57a724fc8bc59b94e1299",
+    "scripts/decisions/mj_adapters.py": "b46e5983915eab0cbfebdaaafbff26a892a08867ab82ee589630dfb46e552b04",
+    "scripts/decisions/test_mj_replay.py": "3c3bf3ff2c68989c2f22ccddde84692dbad7267f41a5897bc536beb54b1ba998"
+  },
+  "outputs": {
+    "notebooks/mahjong_runner.ipynb": "49cba387d99f2e316c532f6c417446f9f3fcbe8a3ccbeee20fdbe6188e5d5709"
+  },
+  "checks": [
+    "全部 32 项麻将单元测试通过，涵盖新增的 M.League 终局供托校验、自摸 t 前缀及暗杠 _0m5m_ 解析与异常拦截测试。",
+    "真实 M.League 数据库 2018 至 2025 常规赛全部 1,600 场均通过面板校验（含 106 场终局供托），0 场联赛点数不符或无效总分排除。",
+    "真实 M.League 2020 赛季前 12 场端到端试跑：建表 12 选 12 保留，重放 12 选 12 通过（10,004 条决策、7,935 次手牌核对、0 条问题记录）。",
+    "同步更新并核验 notebooks/mahjong_runner.ipynb 与 Google Drive 副本 SHA-256 一致，试跑目录切换为 mj_pilot_02。"
+  ],
+  "limits": [
+    "全量 2018 至 2025 赛季完整重放与天凤全样本阶段一至三正式估计仍待 Colab 大内存 CPU 批次 mj_main_01 执行。",
+    "全库结构重放扫描中 2018 至 2025 年共 9 场对应真实赛场记录的犯规（7 场少牌、1 场多牌、1 场误吃）按设计保留至 issues.parquet 排除。"
+  ],
+  "summary": "修复 M.League 自摸 t 前缀、暗杠 _XX_ 与终局供托校验，通过 32 项单元测试及 2020 赛季 12 场真机试跑。",
+  "exit_code": 0,
+  "decision": "ACCEPTED",
+  "reviewed_on": "2026-12-17",
+  "logs": {
+    "run.log": "d45d6423847d96e362816ebb29785d8cb6b7527389b4a19cd08412d056bb29e2"
+  },
+  "run_id": "mj_pipeline_fix_20261217_01",
+  "stage": "clean",
+  "archive": "GO_AI_Workflow/Log/clean/Reviewed/mj_pipeline_fix_20261217_01",
+  "review_sha256": "f42f4d785bf0a9da8dcef8a601cc7d5bd72032de897905a97fcea656af429b5f",
+  "archive_verified": true
+}

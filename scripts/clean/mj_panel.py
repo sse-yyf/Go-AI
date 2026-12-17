@@ -320,8 +320,13 @@ def _league_rows(entries, year, flags):
     if any(r["oya_player_id"] != head["player_id"] for r in entries):
         raise Exclude("opening_dealer_mismatch")
     scores = [r["score"] for r in entries]
-    if None in scores or sum(scores) != 100000:
+    if None in scores:
         raise Exclude("invalid_score_total")
+    deposit = 100000 - sum(scores)
+    if deposit < 0 or deposit % 1000 != 0:
+        raise Exclude("invalid_score_total")
+    if deposit > 0:
+        flags.add("terminal_deposit")
     if len(set(scores)) < 4:
         flags.add("score_tie")
     if min(scores) < 0:
@@ -350,8 +355,11 @@ def _league_rows(entries, year, flags):
         index = r["rank"] - 1
         tied = scores.count(r["score"])
         bonus = sum((50, 10, -10, -30)[index:index + tied]) / tied
-        expected = r["score"] / 1000 - 30 + bonus
+        deposit_points = (deposit / 1000 / tied) if (deposit > 0 and r["rank"] == 1) else 0.0
+        expected = r["score"] / 1000 - 30 + bonus + deposit_points
         if not math.isclose(float(r["league_points"]), expected, abs_tol=0.051):
+            if deposit > 0:
+                raise Exclude("invalid_score_total")
             flags.add("league_points_mismatch")
         rows.append(dict(
             platform="mleague", year=year, game_id=str(r["id"]), start_time=r["d"].isoformat(),
@@ -364,6 +372,8 @@ def _league_rows(entries, year, flags):
             penalty_league_points=float(r["penalty_league_points"]),
             joined_season_year=r["joined_season_year"]))
     if not math.isclose(sum(row["league_points"] for row in rows), 0, abs_tol=1e-5):
+        if deposit > 0:
+            raise Exclude("invalid_score_total")
         flags.add("league_points_nonzero_sum")
     return rows
 

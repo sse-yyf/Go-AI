@@ -194,6 +194,64 @@ class ReplayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "after_hand_mismatch"):
                 mj.replay_mleague(data, True)
 
+    def test_league_tsumo_and_ankan(self):
+        hands = [
+            ["1m", "2m", "3m", "0m", "5m", "5m", "1p", "2p", "3p", "1s", "2s", "3s", "6z"],
+            ["7m", "8m", "9m", "4p", "5p", "6p", "4s", "5s", "6s", "3z", "3z", "7z", "7z"],
+            ["1m", "2m", "3m", "7p", "8p", "9p", "7s", "8s", "9s", "4z", "4z", "1z", "1z"],
+            ["4m", "6m", "7m", "7p", "8p", "9p", "7s", "8s", "9s", "5z", "5z", "1z", "1z"],
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"ankan_tsumo.duckdb"
+            with duckdb.connect(str(path)) as db:
+                db.execute("CREATE TABLE game(id INT, season_stage_id INT)")
+                db.execute("CREATE TABLE season_stage(id INT, stage VARCHAR, league_season_id INT)")
+                db.execute("CREATE TABLE league_season(id INT, start_year INT)")
+                db.execute("CREATE TABLE kyoku(id INT, game_id INT, round VARCHAR, honba_count INT, "
+                           "kyotaku_count INT, oya_player_id INT)")
+                db.execute("CREATE TABLE kyoku_player_result(kyoku_id INT, player_id INT, "
+                           "player_wind VARCHAR, score INT)")
+                db.execute("CREATE TABLE event(id INT, kyoku_id INT, type VARCHAR, event_order INT)")
+                db.execute("CREATE TABLE player_state(event_id INT, player_id INT, hand VARCHAR[])")
+                cols = dict(haipai="actor_player_id INT, hand VARCHAR[]",
+                            draw="actor_player_id INT, tile VARCHAR, wall_remaining_count INT",
+                            discard="actor_player_id INT, tile VARCHAR, is_reach_declaration BOOLEAN",
+                            dora_indicator="dora_type VARCHAR, dora_indicator_tile VARCHAR",
+                            agari="actor_player_id INT, target_player_id INT, agari_tile VARCHAR")
+                for action in ("chi", "pon", "daiminkan", "ankan", "shominkan"):
+                    cols[action] = "actor_player_id INT, tile VARCHAR, block VARCHAR, target_player_id INT"
+                for action, fields in cols.items():
+                    db.execute(f"CREATE TABLE {action}_event(event_id INT, {fields})")
+                db.execute("INSERT INTO game VALUES (22, 1)")
+                db.execute("INSERT INTO season_stage VALUES (1, 'regular', 2)")
+                db.execute("INSERT INTO league_season VALUES (2, 2020)")
+                db.execute("INSERT INTO kyoku VALUES (1, 22, '1z1', 0, 0, 11)")
+                for i, hand in enumerate(hands):
+                    db.execute("INSERT INTO kyoku_player_result VALUES (1, ?, ?, ?)", [11+i, f"{i+1}z", 25000])
+                    db.execute("INSERT INTO event VALUES (?, 1, 'haipai', ?)", [i+1, i+1])
+                    db.execute("INSERT INTO haipai_event VALUES (?, ?, ?)", [i+1, 11+i, hand])
+                db.execute("INSERT INTO event VALUES (5,1,'dora_indicator',5), (6,1,'draw',6), "
+                           "(7,1,'ankan',7), (8,1,'draw',8), (9,1,'discard',9), "
+                           "(10,1,'draw',10), (11,1,'tsumo',11)")
+                db.execute("INSERT INTO dora_indicator_event VALUES (5,'omote','2z')")
+                db.execute("INSERT INTO draw_event VALUES (6,11,'5m',69), (8,11,'6z',68), (10,12,'7z',67)")
+                db.execute("INSERT INTO ankan_event VALUES (7,11,'5m','_0m5m_',NULL)")
+                db.execute("INSERT INTO discard_event VALUES (9,11,'1m',false)")
+                db.execute("INSERT INTO player_state VALUES (9,11,?)",
+                           [["2m", "3m", "1p", "2p", "3p", "1s", "2s", "3s", "6z", "6z"]])
+                db.execute("INSERT INTO agari_event VALUES (11,12,NULL,'t7z')")
+            [(_, data)] = mj.iter_mleague(path, 2020, {"22"})
+            rows = mj.replay_mleague(data, True)
+            self.assertEqual(len(rows), 1)
+            self.assertTrue(rows[0]["prefix_checked"] and rows[0]["hand_verified"])
+            self.assertEqual(rows[0]["melds"], ["0:ankan:None:0m5m5m5m"])
+            with duckdb.connect(str(path)) as db:
+                db.execute("UPDATE event SET type='ron' WHERE id=11")
+                db.execute("UPDATE agari_event SET target_player_id=11 WHERE event_id=11")
+            [(_, bad)] = mj.iter_mleague(path, 2020, {"22"})
+            with self.assertRaisesRegex(ValueError, "bad_tile"):
+                mj.replay_mleague(bad, False)
+
     def test_independent_shapes(self):
         import random
         from mahjong.shanten import Shanten
